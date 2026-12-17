@@ -1,0 +1,31 @@
+name: Resource problem
+description: A broken link, a lecture that does not match its Day, a wrong label, or different access
+title: "[Resource] "
+labels: ["resource"]
+body:
+  - type: input
+    id: id
+    attributes:
+      label: Resource ID and week
+      description: For example "W05V3, Week 5". Use the row ID from the Resources table.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Problem
+      options:
+        - Link is broken or moved
+        - Content does not match the Day
+        - Verification label is wrong
+        - Access differs from the table (paid, region, login)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you saw. If you found a replacement, give its address.
+    validations:
+      required: true

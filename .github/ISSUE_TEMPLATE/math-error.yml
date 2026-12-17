@@ -1,0 +1,26 @@
+name: Mathematical error
+description: A wrong or unclear Task, Check line, explanation or example
+title: "[Math] Week N, Day N: "
+labels: ["math"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Week and Day, for example "Week 7, Day 4"
+    validations:
+      required: true
+  - type: textarea
+    id: found
+    attributes:
+      label: What is wrong or unclear
+      description: Quote the line if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: working
+    attributes:
+      label: Your working
+      description: Show how you got your answer, by hand or by a short script.
+    validations:
+      required: false

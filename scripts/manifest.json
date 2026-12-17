@@ -1,0 +1,164 @@
+{
+ "docs": [
+  {
+   "file": "docs/key-idea-and-strengths.md",
+   "shift": 2,
+   "h1": null,
+   "anchor0": null
+  },
+  {
+   "file": "docs/why-learn-this.md",
+   "shift": 3,
+   "h1": null,
+   "anchor0": "guide-why-learn"
+  },
+  {
+   "file": "docs/teaching-guide.md",
+   "shift": 3,
+   "h1": null,
+   "anchor0": "guide-teacher"
+  },
+  {
+   "file": "docs/design-decisions.md",
+   "shift": 3,
+   "h1": null,
+   "anchor0": "guide-design-decisions"
+  },
+  {
+   "file": "docs/how-to-read-the-plan.md",
+   "shift": 2,
+   "h1": "How to read the plan",
+   "anchor0": "guide-study-allocation"
+  },
+  {
+   "file": "docs/course-map.md",
+   "shift": 2,
+   "h1": null,
+   "anchor0": "guide-week-course-map"
+  },
+  {
+   "file": "docs/conventions.md",
+   "shift": 2,
+   "h1": null,
+   "anchor0": "guide-conventions-and-resource-use"
+  },
+  {
+   "file": "docs/resource-verification.md",
+   "shift": 3,
+   "h1": null,
+   "anchor0": "guide-source-verification"
+  }
+ ],
+ "glue": "---\n\n## Weekly plans\n\nThe 18 weekly plans follow in order. Each week uses the same layout.",
+ "weeks": [
+  {
+   "file": "weeks/week-01-foundations-and-notation.md",
+   "n": 1,
+   "title": "Foundations and Notation",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-02-linear-algebra-i.md",
+   "n": 2,
+   "title": "Linear Algebra I",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-03-linear-algebra-ii.md",
+   "n": 3,
+   "title": "Linear Algebra II",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-04-single-variable-calculus-and-numerical-error.md",
+   "n": 4,
+   "title": "Single-Variable Calculus and Numerical Error",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-05-multivariable-calculus.md",
+   "n": 5,
+   "title": "Multivariable Calculus",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-06-matrix-calculus-and-computation.md",
+   "n": 6,
+   "title": "Matrix Calculus and Computation",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-07-ordinary-differential-equations-and-difference-equations.md",
+   "n": 7,
+   "title": "Ordinary Differential Equations and Difference Equations",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-08-probability-i.md",
+   "n": 8,
+   "title": "Probability I",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-09-probability-ii.md",
+   "n": 9,
+   "title": "Probability II",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-10-statistics-and-information.md",
+   "n": 10,
+   "title": "Statistics and Information",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-11-optimization.md",
+   "n": 11,
+   "title": "Optimization",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-12-stochastic-processes-and-estimation.md",
+   "n": 12,
+   "title": "Stochastic Processes and Estimation",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-13-decision-theory-and-policy-gradients.md",
+   "n": 13,
+   "title": "Decision Theory and Policy Gradients",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-14-discrete-mathematics-i.md",
+   "n": 14,
+   "title": "Discrete Mathematics I",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-15-discrete-mathematics-ii.md",
+   "n": 15,
+   "title": "Discrete Mathematics II",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-16-geometry-and-rigid-transformations.md",
+   "n": 16,
+   "title": "Geometry and Rigid Transformations",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-17-fourier-i.md",
+   "n": 17,
+   "title": "Fourier I",
+   "shift": 2
+  },
+  {
+   "file": "weeks/week-18-fourier-ii.md",
+   "n": 18,
+   "title": "Fourier II",
+   "shift": 2
+  }
+ ],
+ "trailing_newline": true
+}
