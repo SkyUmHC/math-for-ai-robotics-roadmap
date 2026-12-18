@@ -16,15 +16,25 @@
 
 ### 1. Why perpendicular unit vectors are worth having
 
-A set of vectors $q_1,\dots,q_n$ is **orthonormal** if $q_i\cdot q_j=0$ for $i\neq j$ and $q_i\cdot q_i=1$. Put them in the columns of $Q$. Entry $(i,j)$ of $Q^\top Q$ is $q_i\cdot q_j$, so
-$$Q^\top Q=I.$$
-Three things become easy.
+> **Definition 3.14 (Orthonormal set, orthogonal matrix).** Vectors $q_1,\dots,q_n\in\mathbb{R}^m$ are orthonormal if $q_i\cdot q_j=0$ for $i\neq j$ and $q_i\cdot q_i=1$. A matrix $Q\in\mathbb{R}^{m\times n}$ has orthonormal columns if its columns are orthonormal. A square matrix with orthonormal columns is called an orthogonal matrix.
 
-- **Coordinates are dot products.** If $b=c_1q_1+\dots+c_nq_n$, take the dot product with $q_j$: all terms vanish except $c_j\,q_j\cdot q_j=c_j$. So $c_j=q_j\cdot b$, with no system to solve.
-- **Lengths are kept.** $\lVert Qx\rVert^2=x^\top Q^\top Qx=x^\top x=\lVert x\rVert^2$.
-- **Least squares is trivial.** With $A=Q$ the normal equations read $Q^\top Q\hat{x}=Q^\top b$, that is $\hat{x}=Q^\top b$, and the projection matrix is $P=Q(Q^\top Q)^{-1}Q^\top=QQ^\top$. Projecting onto the span is the sum of the Day 1 projections onto each $q_j$.
+Entry $(i,j)$ of $Q^\top Q$ is $q_i\cdot q_j$, so orthonormal columns mean exactly $Q^\top Q=I$. Three things become easy.
 
-Given an arbitrary independent set $a_1,\dots,a_n$, Gram-Schmidt builds such a $Q$ with the same span.
+> **Proposition 3.15 (Orthonormal columns).** Let $Q\in\mathbb{R}^{m\times n}$ have orthonormal columns $q_1,\dots,q_n$. Then:
+>
+> (i) $Q^\top Q=I_n$, and the columns are linearly independent;
+>
+> (ii) if $b=c_1q_1+\dots+c_nq_n$, then $c_j=q_j\cdot b$ for each $j$;
+>
+> (iii) $\lVert Qx\rVert=\lVert x\rVert$ and $(Qx)\cdot(Qy)=x\cdot y$ for all $x,y\in\mathbb{R}^n$;
+>
+> (iv) the least-squares solution of $Qx=b$ is $\hat{x}=Q^\top b$, and the projection matrix onto $C(Q)$ is $QQ^\top$;
+>
+> (v) if $m=n$, then $Q^{-1}=Q^\top$, so also $QQ^\top=I$.
+
+*Proof.* (i) is the remark above; if $Qx=0$ then $x=Q^\top Qx=0$. (ii) Take the dot product of $b$ with $q_j$: all terms vanish except $c_j\,q_j\cdot q_j=c_j$. (iii) $(Qx)\cdot(Qy)=x^\top Q^\top Qy=x^\top y$; take $y=x$ for the length. (iv) With $A=Q$ the normal equations read $Q^\top Q\hat{x}=Q^\top b$, that is $\hat{x}=Q^\top b$, and $P=Q(Q^\top Q)^{-1}Q^\top=QQ^\top$ (Proposition 3.13). (v) By (i) a square $Q$ has independent columns, so it is invertible; multiply $Q^\top Q=I$ on the right by $Q^{-1}$. $\square$
+
+So coordinates are dot products, with no system to solve; lengths and angles are kept; and projecting onto the span is the sum of the Day 1 projections onto each $q_j$, since $QQ^\top b=\sum_j(q_j\cdot b)\,q_j$. Given an arbitrary independent set $a_1,\dots,a_n$, Gram-Schmidt builds such a $Q$ with the same span.
 
 ### 2. The recipe
 
@@ -38,9 +48,13 @@ In words: subtract the projection onto the earlier $q$'s, then normalise.
 
 *Figure 3.3. Gram-Schmidt on $a_1=(3,1)^\top$ and $a_2=(1,2)^\top$. The dashed remainder $a_2'$ is perpendicular to $q_1$; scaling it to length $1$ gives $q_2$.*
 
-**Why it works.** Suppose $q_1,\dots,q_{k-1}$ are already orthonormal. For $i<k$,
+> **Theorem 3.16 (Gram-Schmidt).** Let $a_1,\dots,a_n\in\mathbb{R}^m$ be linearly independent. Then every remainder $a_k'$ of the recipe is nonzero, the vectors $q_1,\dots,q_n$ are orthonormal, and for each $k=1,\dots,n$,
+>
+> $$\operatorname{span}\{q_1,\dots,q_k\}=\operatorname{span}\{a_1,\dots,a_k\}.$$
+
+*Proof.* Induction on $k$. For $k=1$, $a_1\neq0$ (an independent set contains no zero vector), so $q_1=a_1/\lVert a_1\rVert$ is a unit vector spanning the same line. Suppose the statement holds for $k-1$. For $i<k$,
 $$q_i\cdot a_k'=q_i\cdot a_k-\sum_{j<k}(q_j\cdot a_k)\,(q_i\cdot q_j)=q_i\cdot a_k-q_i\cdot a_k=0,$$
-because only the term $j=i$ survives. So $a_k'$ is perpendicular to all earlier $q$'s. It is not zero when $a_k$ is not in the span of $a_1,\dots,a_{k-1}$ (which is the same as the span of $q_1,\dots,q_{k-1}$), so it can be normalised. At every step the span of the first $k$ $q$'s equals the span of the first $k$ $a$'s.
+because only the term $j=i$ survives. So $a_k'$ is perpendicular to all earlier $q$'s. If $a_k'$ were zero, $a_k$ would lie in $\operatorname{span}\{q_1,\dots,q_{k-1}\}=\operatorname{span}\{a_1,\dots,a_{k-1}\}$, contradicting independence; so $q_k=a_k'/\lVert a_k'\rVert$ is a unit vector perpendicular to $q_1,\dots,q_{k-1}$. Finally $q_k$ is a combination of $a_k$ and $q_1,\dots,q_{k-1}$, and $a_k=a_k'+\sum_{j<k}(q_j\cdot a_k)q_j$ is a combination of $q_1,\dots,q_k$, so the two spans agree. $\square$
 
 ### 3. Worked example A (rational numbers)
 
@@ -62,7 +76,15 @@ So $q_2=\tfrac{1}{\sqrt{10}}(-1,3)^\top$. Check: $q_1\cdot q_2=\tfrac{-3+3}{10}=
 
 Rearrange the recipe. Since $a_k=a_k'+\sum_{j<k}(q_j\cdot a_k)q_j$ and $a_k'=\lVert a_k'\rVert\,q_k$,
 $$a_k=r_{1k}q_1+\dots+r_{k-1,k}q_{k-1}+r_{kk}q_k,\qquad r_{jk}=q_j\cdot a_k\ (j<k),\quad r_{kk}=\lVert a_k'\rVert>0.$$
-Each $a_k$ uses only $q_1,\dots,q_k$, so as a matrix equation $A=QR$ with $R$ **upper triangular**: the entries below the diagonal are zero. Because $Q^\top Q=I$, you can also read off $R=Q^\top A$, that is $r_{ij}=q_i\cdot a_j$ for every $i\le j$. (The entries below the diagonal are $q_i\cdot a_j$ with $i>j$, which are zero because $a_j$ lies in the span of $q_1,\dots,q_j$.)
+Each $a_k$ uses only $q_1,\dots,q_k$, so as a matrix equation $A=QR$ with $R$ **upper triangular**: the entries below the diagonal are zero.
+
+> **Theorem 3.17 (QR factorisation).** Let $A\in\mathbb{R}^{m\times n}$ have linearly independent columns $a_1,\dots,a_n$. Then
+>
+> $$A=QR,$$
+>
+> where $Q\in\mathbb{R}^{m\times n}$ has orthonormal columns with $C(Q)=C(A)$, and $R\in\mathbb{R}^{n\times n}$ is upper triangular with positive diagonal entries. The entries are $r_{ij}=q_i\cdot a_j$ for $i\le j$, so $R=Q^\top A$, and $R$ is invertible.
+
+*Proof.* Take $q_1,\dots,q_n$ from Theorem 3.16 and $R$ from the display above; column $k$ of $QR$ is $\sum_{j\le k}r_{jk}q_j=a_k$, so $A=QR$, and $C(Q)=C(A)$ is the case $k=n$ of Theorem 3.16. Multiplying $A=QR$ on the left by $Q^\top$ gives $Q^\top A=R$, that is $r_{ij}=q_i\cdot a_j$ for every $i,j$; for $i>j$ this is zero because $a_j$ lies in the span of $q_1,\dots,q_j$. An upper triangular matrix with nonzero diagonal entries has $n$ pivots, so back substitution solves $Rx=c$ for every $c$ (Week 2, Day 3) and $R$ is invertible. $\square$
 
 Example A gives $R=\begin{pmatrix}q_1\cdot a_1&q_1\cdot a_2\\0&q_2\cdot a_2\end{pmatrix}=\begin{pmatrix}3&3\\0&3\end{pmatrix}$. Multiply to check: the first column of $QR$ is $3q_1=(1,2,2)^\top=a_1$; the second is $3q_1+3q_2=(1,2,2)^\top+(2,1,-2)^\top=(3,3,0)^\top=a_2$.
 
@@ -70,21 +92,36 @@ Example B gives $R=\begin{pmatrix}\sqrt{10}&\tfrac{\sqrt{10}}{2}\\0&\tfrac{\sqrt
 
 Adding a third vector $a_3=(0,0,3)^\top$ to Example A: $q_1\cdot a_3=2$ and $q_2\cdot a_3=-2$, so $a_3'=a_3-2q_1+2q_2=\left(\tfrac23,-\tfrac23,\tfrac13\right)^\top$, which has length $1$. Then $q_3=a_3'$ and
 $$R=\begin{pmatrix}3&3&2\\0&3&-2\\0&0&1\end{pmatrix}.$$
-Now $Q$ is square, $3\times3$, with $Q^\top Q=I$. A square matrix with orthonormal columns is an **orthogonal matrix**: $Q^{-1}=Q^\top$ (so $QQ^\top=I$ as well), and it preserves lengths and dot products. For the two-column $Q$ of Example A and $x=(1,2)^\top$: $Qx=\tfrac13(5,4,-2)^\top$ and $\lVert Qx\rVert^2=\tfrac{45}{9}=5=\lVert x\rVert^2$.
+Now $Q$ is square, $3\times3$, with $Q^\top Q=I$: it is an **orthogonal matrix** (Definition 3.14), so $Q^{-1}=Q^\top$ and $QQ^\top=I$ as well (Proposition 3.15(v)), and it preserves lengths and dot products. For the two-column $Q$ of Example A and $x=(1,2)^\top$: $Qx=\tfrac13(5,4,-2)^\top$ and $\lVert Qx\rVert^2=\tfrac{45}{9}=5=\lVert x\rVert^2$.
 
 ### 6. Least squares through $QR$
 
-Substitute $A=QR$ into the normal equations. $A^\top A=R^\top Q^\top QR=R^\top R$ and $A^\top b=R^\top Q^\top b$, so
-$$R^\top R\,\hat{x}=R^\top Q^\top b\quad\Longrightarrow\quad R\,\hat{x}=Q^\top b,$$
-because $R^\top$ is invertible (its diagonal is positive). This is a triangular system: solve it by back substitution (Week 2, Day 3). The projection is $p=QQ^\top b$.
+> **Corollary 3.18 (Least squares by QR).** Let $A\in\mathbb{R}^{m\times n}$ have independent columns and $A=QR$ as in Theorem 3.17, and let $b\in\mathbb{R}^m$. Then $A^\top A=R^\top R$, the least-squares solution is the unique solution of the triangular system
+>
+> $$R\,\hat{x}=Q^\top b,$$
+>
+> and the fitted vector is $p=A\hat{x}=QQ^\top b$.
+
+*Proof.* Substitute $A=QR$ into the normal equations. $A^\top A=R^\top Q^\top QR=R^\top R$ and $A^\top b=R^\top Q^\top b$, so they read $R^\top R\,\hat{x}=R^\top Q^\top b$. The matrix $R^\top$ is invertible because $R$ is, so this is equivalent to $R\hat{x}=Q^\top b$. Then $p=QR\hat{x}=QQ^\top b$. $\square$
+
+The system $R\hat{x}=Q^\top b$ is triangular: solve it by back substitution (Week 2, Day 3).
 
 **Example C.** Use $A=\begin{pmatrix}1&3\\2&3\\2&0\end{pmatrix}$ (the columns of Example A) and $b=(3,0,6)^\top$. Then $Q^\top b=(q_1\cdot b,\;q_2\cdot b)=(5,-2)^\top$. Solve $\begin{pmatrix}3&3\\0&3\end{pmatrix}\hat{x}=\begin{pmatrix}5\\-2\end{pmatrix}$: the last row gives $\hat{x}_2=-\tfrac23$, and then $3\hat{x}_1-2=5$ gives $\hat{x}_1=\tfrac73$. The projection is $p=5q_1-2q_2=\left(\tfrac13,\tfrac83,\tfrac{14}{3}\right)^\top$ and $e=b-p=\left(\tfrac83,-\tfrac83,\tfrac43\right)^\top$. Check: $a_1\cdot e=\tfrac{8-16+8}{3}=0$ and $a_2\cdot e=\tfrac{24-24+0}{3}=0$. The normal equations agree: $A^\top A=\begin{pmatrix}9&9\\9&18\end{pmatrix}$, $A^\top b=(15,9)^\top$, and $\hat{x}=(\tfrac73,-\tfrac23)^\top$ solves them.
 
-Why bother? Forming $A^\top A$ squares the sensitivity of the problem to rounding (Day 5 shows this), while $R$ has the same sensitivity as $A$. Library least-squares routines use $QR$ for that reason. (Classical Gram-Schmidt as written here can itself lose orthogonality in floating point; libraries use Householder reflections, which are outside this course. The mathematics of $A=QR$ is the same.)
+Why bother? Forming $A^\top A$ squares the sensitivity of the problem to rounding (Day 5 shows this), while $R$ has the same sensitivity as $A$. Library least-squares routines use $QR$ for that reason. (Classical Gram-Schmidt as written here can itself lose orthogonality in floating point. A reordering called modified Gram-Schmidt, which computes each $r_{ij}$ from the partly reduced vector instead of from $a_j$, is more accurate; libraries use Householder reflections, which are outside this course. The mathematics of $A=QR$ is the same, and the week's computational lab measures the difference.)
+
+**Cost.** Count the arithmetic in the recipe for an $m\times n$ matrix. For each pair $i<j$ there is one dot product ($m$ multiplications and $m-1$ additions) and one subtraction of a multiple of $q_i$ ($2m$ operations): $4m-1$ in all. Each column also needs a norm ($2m$ operations, counting the square root as one) and $m$ divisions. With $\tfrac{n(n-1)}{2}$ pairs the total is
+$$(4m-1)\,\frac{n(n-1)}{2}+3mn\;\approx\;2mn^2\quad\text{for large }n.$$
 
 ### 7. When the remainder is zero
 
-If $a_k$ lies in the span of the earlier vectors, then $a_k'=0$ and there is nothing to normalise. This is how Gram-Schmidt detects dependence: the number of nonzero remainders is the rank of the matrix (Practice C1).
+If $a_k$ lies in the span of the earlier vectors, then $a_k'=0$ and there is nothing to normalise.
+
+> **Proposition 3.19 (Gram-Schmidt detects dependence).** Let $a_1,\dots,a_n\in\mathbb{R}^m$ be any vectors, and run the recipe with this change: when a remainder $a_k'$ is zero, produce no $q$ and go on (the sum in $a_k'$ runs over the $q$'s produced so far). Then $a_k'=0$ exactly when $a_k\in\operatorname{span}\{a_1,\dots,a_{k-1}\}$, and the number of $q$'s produced is the rank of $A=[a_1\ \cdots\ a_n]$.
+
+*Proof.* As in Theorem 3.16, the $q$'s produced before step $k$ are orthonormal and their span is $\operatorname{span}\{a_1,\dots,a_{k-1}\}$. If $a_k$ lies in that span, Proposition 3.15(ii) gives $a_k=\sum_j(q_j\cdot a_k)q_j$, so $a_k'=0$; conversely, if $a_k'=0$ then $a_k=\sum_j(q_j\cdot a_k)q_j$ lies in the span. At the end the $q$'s are orthonormal, hence independent (Proposition 3.15(i)), and span $C(A)$, so they form a basis of $C(A)$ and their number is $\operatorname{rank}A$. $\square$
+
+Practice C1 is an example.
 
 ### 8. Check it by computer
 

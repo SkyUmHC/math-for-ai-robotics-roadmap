@@ -16,22 +16,21 @@
 
 ### 1. Sets
 
-A *set* is a collection of objects, called its *elements*. Write $x\in A$ for "$x$ is an element of $A$" and $x\notin A$ for its negation. A set is determined by its elements alone: order and repetition do not matter, so $\{1,2,3\}=\{3,1,2,2\}$.
+> **Definition 1.19 (Set, subset, equality, cardinality).** A *set* is a collection of objects, its *elements*; $x\in A$ means "$x$ is an element of $A$" and $x\notin A$ is its negation. A set $A$ is a *subset* of $B$, written $A\subseteq B$, if every element of $A$ is an element of $B$. Two sets are *equal* if they have the same elements, that is, if $A\subseteq B$ and $B\subseteq A$. The *empty set* $\varnothing$ has no elements. If $A$ has finitely many elements, their number is the *cardinality* $\lvert A\rvert$.
 
-There are two ways to describe a set. By *listing*: $A=\{2,4,6,8,10\}$. By a *rule* (set-builder notation): $A=\{n\in\{1,\dots,10\}: n\text{ is even}\}$, read "the $n$ in $1,\dots,10$ such that $n$ is even". The set with no elements is the *empty set* $\varnothing$. The number of elements of a finite set is its *cardinality* $\lvert A\rvert$.
-
-$A$ is a *subset* of $B$, written $A\subseteq B$, when every element of $A$ is in $B$. Two sets are equal exactly when each is a subset of the other. The standard number sets are $\mathbb N$ (counting numbers), $\mathbb Z$ (integers), $\mathbb Q$ (fractions) and $\mathbb R$ (real numbers).
+A set is determined by its elements alone: order and repetition do not matter, so $\{1,2,3\}=\{3,1,2,2\}$. There are two ways to describe a set. By *listing*: $A=\{2,4,6,8,10\}$. By a *rule* (set-builder notation): $A=\{n\in\{1,\dots,10\}: n\text{ is even}\}$, read "the $n$ in $1,\dots,10$ such that $n$ is even". The second half of the definition of equality is the working method: to prove $A=B$, prove the two inclusions. The standard number sets are $\mathbb N$ (counting numbers), $\mathbb Z$ (integers), $\mathbb Q$ (fractions) and $\mathbb R$ (real numbers).
 
 All the sets in one discussion live inside a *universe* $U$ (for example, the vocabulary of a language model, or the rows of a table). This is what makes the complement meaningful.
 
 ### 2. Operations
 
-For sets $A$ and $B$ inside $U$:
-
-- the *union* $A\cup B$: elements in $A$ or in $B$ (or both);
-- the *intersection* $A\cap B$: elements in both;
-- the *difference* $A\setminus B$: elements in $A$ but not in $B$;
-- the *complement* $A^c=U\setminus A$: elements of $U$ not in $A$.
+> **Definition 1.20 (Set operations).** Let $A,B\subseteq U$. The *union*, *intersection*, *difference* and *complement* are
+>
+> $$A\cup B=\{x\in U: x\in A\text{ or }x\in B\},\qquad A\cap B=\{x\in U: x\in A\text{ and }x\in B\},$$
+>
+> $$A\setminus B=\{x\in U: x\in A\text{ and }x\notin B\},\qquad A^c=U\setminus A.$$
+>
+> The word "or" is inclusive: $A\cup B$ contains the elements of both. $A$ and $B$ are *disjoint* if $A\cap B=\varnothing$.
 
 Figure 1.4 shows all four regions for a concrete example. Take $U=\{1,\dots,10\}$, $A=\{2,4,6,8,10\}$ (the even numbers) and $B=\{3,6,9\}$ (the multiples of $3$). Then
 $$A\cup B=\{2,3,4,6,8,9,10\},\quad A\cap B=\{6\},\quad A\setminus B=\{2,4,8,10\},\quad B\setminus A=\{3,9\},\quad A^c=\{1,3,5,7,9\}.$$
@@ -40,8 +39,14 @@ $$A\cup B=\{2,3,4,6,8,9,10\},\quad A\cap B=\{6\},\quad A\setminus B=\{2,4,8,10\}
 
 *Figure 1.4. The sets $A$ (even numbers) and $B$ (multiples of $3$) inside $U=\{1,\dots,10\}$. The four regions are $A\setminus B$, $A\cap B$, $B\setminus A$ and $(A\cup B)^c$.*
 
-**Counting a union.** $\lvert A\rvert+\lvert B\rvert$ counts every element of $A\cap B$ twice, once from each set, so subtract it once:
-$$\lvert A\cup B\rvert=\lvert A\rvert+\lvert B\rvert-\lvert A\cap B\rvert.$$
+**Counting a union.** $\lvert A\rvert+\lvert B\rvert$ counts every element of $A\cap B$ twice, once from each set, so subtract it once.
+
+> **Proposition 1.21 (Inclusion-exclusion for two sets).** For finite sets $A$ and $B$,
+>
+> $$\lvert A\cup B\rvert=\lvert A\rvert+\lvert B\rvert-\lvert A\cap B\rvert.$$
+
+*Proof.* The cardinality of a union of two disjoint finite sets is the sum of their cardinalities. $A\cup B$ is the union of the disjoint sets $A$ and $B\setminus A$, so $\lvert A\cup B\rvert=\lvert A\rvert+\lvert B\setminus A\rvert$. Also $B$ is the union of the disjoint sets $A\cap B$ and $B\setminus A$, so $\lvert B\setminus A\rvert=\lvert B\rvert-\lvert A\cap B\rvert$. Substitute. $\square$
+
 Here $5+3-1=7$, which matches the seven listed elements.
 
 **Database view.** A table is a set of rows. Selecting the rows that satisfy two conditions is an intersection of two row sets; allowing either condition is a union; excluding a condition is a complement. Week 14 builds on this.
@@ -50,19 +55,27 @@ Here $5+3-1=7$, which matches the seven listed elements.
 
 To prove that two sets are equal, show that an arbitrary element of one is in the other, in both directions. Each step is a statement about "and", "or" and "not", which is why logic comes next.
 
-**De Morgan's laws.**
-$$(A\cup B)^c=A^c\cap B^c,\qquad (A\cap B)^c=A^c\cup B^c.$$
-*Proof of the first.* Let $x\in U$. Then $x\in(A\cup B)^c$ if and only if $x\notin A\cup B$, if and only if "$x\in A$ or $x\in B$" is false, if and only if $x\notin A$ and $x\notin B$, if and only if $x\in A^c\cap B^c$. Every step is reversible, so the two sets are equal. The second law is proved the same way, using that "$x\in A$ and $x\in B$" fails exactly when at least one of them fails. $\square$
+> **Theorem 1.22 (De Morgan's laws for sets).** For all subsets $A,B$ of a universe $U$,
+>
+> $$(A\cup B)^c=A^c\cap B^c,\qquad (A\cap B)^c=A^c\cup B^c.$$
+
+*Proof.* Let $x\in U$. Then $x\in(A\cup B)^c$ if and only if $x\notin A\cup B$, if and only if "$x\in A$ or $x\in B$" is false, if and only if $x\notin A$ and $x\notin B$, if and only if $x\in A^c\cap B^c$. Every step is reversible, so the two sets are equal. The second law is proved the same way, using that "$x\in A$ and $x\in B$" fails exactly when at least one of them fails. $\square$
 
 In words: the complement turns a union into an intersection and an intersection into a union.
 
 **Check on the example.** $(A\cup B)^c=\{1,5,7\}$ and $A^c\cap B^c=\{1,3,5,7,9\}\cap\{1,2,4,5,7,8,10\}=\{1,5,7\}$. For the second law, $(A\cap B)^c=U\setminus\{6\}$ has nine elements and equals $A^c\cup B^c=\{1,2,3,4,5,7,8,9,10\}$.
 
-**A distributive law.** $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$, as for numbers $a(b+c)=ab+ac$. With $C=\{1,2,3,4,5\}$: $B\cup C=\{1,2,3,4,5,6,9\}$, so $A\cap(B\cup C)=\{2,4,6\}$, and $(A\cap B)\cup(A\cap C)=\{6\}\cup\{2,4\}=\{2,4,6\}$.
+> **Proposition 1.23 (Distributive law).** For all sets $A,B,C$, $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$.
+
+*Proof.* Follow an element. $x\in A\cap(B\cup C)$ if and only if $x\in A$ and ($x\in B$ or $x\in C$), if and only if ($x\in A$ and $x\in B$) or ($x\in A$ and $x\in C$), if and only if $x\in(A\cap B)\cup(A\cap C)$. The middle step holds because "$P$ and ($Q$ or $R$)" is true exactly when $P$ is true together with at least one of $Q,R$. $\square$
+
+The law has the same shape as $a(b+c)=ab+ac$ for numbers. With $C=\{1,2,3,4,5\}$: $B\cup C=\{1,2,3,4,5,6,9\}$, so $A\cap(B\cup C)=\{2,4,6\}$, and $(A\cap B)\cup(A\cap C)=\{6\}\cup\{2,4\}=\{2,4,6\}$.
 
 ### 4. Statements and truth tables
 
-A *proposition* is a statement that is either true or false. The connectives are "not" ($\neg P$), "and" ($P\wedge Q$) and "or" ($P\vee Q$, true when at least one is true). A *truth table* lists the value of a compound statement for every combination of values of its parts.
+> **Definition 1.24 (Propositions and connectives).** A *proposition* is a statement that is either true or false. For propositions $P$ and $Q$: the *negation* $\neg P$ is true exactly when $P$ is false; the *conjunction* $P\wedge Q$ ("and") is true exactly when both are true; the *disjunction* $P\vee Q$ ("or") is true exactly when at least one is true; the *implication* $P\Rightarrow Q$ is false exactly when $P$ is true and $Q$ is false, and true otherwise. Two compound statements are *logically equivalent*, written $\equiv$, if they have the same truth value for every assignment of truth values to their parts.
+
+A *truth table* lists the value of a compound statement for every combination of values of its parts. With two parts there are four rows, so an equivalence can be proved by checking four rows.
 
 | P | Q | not P | P and Q | P or Q |
 |---|---|---|---|---|
@@ -73,17 +86,23 @@ A *proposition* is a statement that is either true or false. The connectives are
 
 **Implication.** "$P$ implies $Q$", written $P\Rightarrow Q$, is a promise: whenever $P$ holds, $Q$ holds. It is broken in exactly one case, when $P$ is true and $Q$ is false. In the other cases nothing was promised or the promise was kept. A statement such as "if $x>5$ then $x>3$" is true for every $x$, including $x=0$, where the hypothesis fails and the promise is kept vacuously.
 
-Three facts about an implication, each checked by a truth table:
+> **Proposition 1.25 (Basic logical equivalences).** For all propositions $P$ and $Q$:
+>
+> (i) $P\Rightarrow Q\ \equiv\ (\neg P)\vee Q$;
+>
+> (ii) $P\Rightarrow Q\ \equiv\ \neg Q\Rightarrow\neg P$ (the *contrapositive*);
+>
+> (iii) $\neg(P\Rightarrow Q)\ \equiv\ P\wedge\neg Q$;
+>
+> (iv) $\neg(P\wedge Q)\equiv\neg P\vee\neg Q$ and $\neg(P\vee Q)\equiv\neg P\wedge\neg Q$ (*De Morgan's laws for logic*).
+>
+> The *converse* $Q\Rightarrow P$ is in general *not* equivalent to $P\Rightarrow Q$.
 
-- $P\Rightarrow Q$ is equivalent to $(\neg P)\vee Q$.
-- It is equivalent to its *contrapositive* $\neg Q\Rightarrow\neg P$. To show "if $n^2$ is even then $n$ is even", it is easier to show the contrapositive "if $n$ is odd then $n^2$ is odd".
-- It is *not* equivalent to its *converse* $Q\Rightarrow P$. "If $x>5$ then $x>3$" is always true; the converse "if $x>3$ then $x>5$" fails at $x=4$.
+*Proof.* Compare the four rows. (i) $(\neg P)\vee Q$ is false only when $\neg P$ and $Q$ are both false, that is, when $P$ is true and $Q$ is false, which is the only row where $P\Rightarrow Q$ is false. (ii) $\neg Q\Rightarrow\neg P$ is false only when $\neg Q$ is true and $\neg P$ is false, the same row. (iii) $P\wedge\neg Q$ is true only in that row, so it is the negation of $P\Rightarrow Q$. (iv) $\neg(P\wedge Q)$ is false only in the row where both are true, and so is $\neg P\vee\neg Q$; the second law is checked the same way in the row where both are false. For the converse, the row $P$ false, $Q$ true makes $P\Rightarrow Q$ true and $Q\Rightarrow P$ false. $\square$
 
-De Morgan's laws hold for logic too: $\neg(P\wedge Q)\equiv\neg P\vee\neg Q$ and $\neg(P\vee Q)\equiv\neg P\wedge\neg Q$. The set laws are these statements applied to "$x\in A$" and "$x\in B$".
+In use: to show "if $n^2$ is even then $n$ is even", it is easier to show the contrapositive "if $n$ is odd then $n^2$ is odd". And "if $x>5$ then $x>3$" is always true, while its converse "if $x>3$ then $x>5$" fails at $x=4$. The set laws of Theorem 1.22 are (iv) applied to "$x\in A$" and "$x\in B$".
 
-**Negating an implication.** The only way to break the promise is $P$ true and $Q$ false:
-$$\neg(P\Rightarrow Q)\equiv P\wedge\neg Q.$$
-Example: the claim "for every integer $n$, if $n$ is a multiple of $6$ then $n$ is a multiple of $4$" is false, and the counterexample $n=6$ is a multiple of $6$ that is not a multiple of $4$.
+**Negating an implication.** By (iii), the only way to break the promise is $P$ true and $Q$ false. Example: the claim "for every integer $n$, if $n$ is a multiple of $6$ then $n$ is a multiple of $4$" is false, and the counterexample $n=6$ is a multiple of $6$ that is not a multiple of $4$.
 
 ### 5. Quantifiers
 
@@ -92,15 +111,23 @@ A statement about elements uses a *predicate* $P(x)$, true or false for each $x$
 - $\forall x\ P(x)$: $P$ holds for every $x$ in the universe.
 - $\exists x\ P(x)$: $P$ holds for at least one $x$.
 
-**Negation rule.**
-$$\neg\bigl(\forall x\ P(x)\bigr)\equiv\exists x\ \neg P(x),\qquad \neg\bigl(\exists x\ P(x)\bigr)\equiv\forall x\ \neg P(x).$$
+> **Proposition 1.26 (Negating quantifiers).** Let $P(x)$ be a predicate on a universe $U$. Then
+>
+> $$\neg\bigl(\forall x\in U\ P(x)\bigr)\equiv\exists x\in U\ \neg P(x),\qquad \neg\bigl(\exists x\in U\ P(x)\bigr)\equiv\forall x\in U\ \neg P(x).$$
+
+*Proof.* "$\forall x\in U\ P(x)$" is false exactly when the set $\{x\in U:P(x)\text{ is false}\}$ is not empty, which is what "$\exists x\in U\ \neg P(x)$" says. For the second, apply the first to the predicate $\neg P$: $\neg\bigl(\forall x\ \neg P(x)\bigr)\equiv\exists x\ P(x)$; negating both sides gives the claim. $\square$
+
 To deny "for every", find one failure. To deny "there exists", show that all fail. Think of $\forall$ as a long "and" and $\exists$ as a long "or"; the rule is De Morgan's law again. Example: the negation of "every token has probability at most $\frac12$" is "some token has probability greater than $\frac12$". Note that the negation of "$\le$" is "$>$", and that "some token has probability at least $\frac12$" would be a wrong negation.
 
 **Order matters.** On the integers, $\forall x\ \exists y\ (y>x)$ is true: whatever $x$ is, take $y=x+1$. But $\exists y\ \forall x\ (y>x)$ is false: no single integer exceeds all integers, because $x=y$ defeats any proposed $y$. When you negate a statement with several quantifiers, flip each one in turn and negate the statement at the end.
 
 ### 6. Counting subsets
 
-A set with $n$ elements has $2^n$ subsets. For each element, you decide independently "in" or "out", which gives $2\cdot2\cdots2=2^n$ choices. For $\{a,b,c\}$ the eight subsets are $\varnothing$, $\{a\}$, $\{b\}$, $\{c\}$, $\{a,b\}$, $\{a,c\}$, $\{b,c\}$, $\{a,b,c\}$. A set of $5$ elements has $32$ subsets, and a set of $10$ elements has $1024$. This doubling is why the number of possible subsets of a large vocabulary is beyond any enumeration, a point Week 14 makes precise.
+> **Theorem 1.27 (Number of subsets).** For every integer $n\ge0$, a set with $n$ elements has exactly $2^n$ subsets.
+
+*Proof.* Let the set be $\{a_1,\dots,a_n\}$. A subset is fixed by deciding, for each $a_k$, "in" or "out", and by Definition 1.19 different sequences of decisions give different subsets, since the subsets then differ in some element. So subsets correspond one-to-one to sequences of $n$ decisions with two options each, and there are $2\cdot2\cdots2=2^n$ such sequences. For $n=0$ the only subset is $\varnothing$, and $2^0=1$. $\square$
+
+The set of all subsets of $A$ is the *power set* of $A$. For $\{a,b,c\}$ the eight subsets are $\varnothing$, $\{a\}$, $\{b\}$, $\{c\}$, $\{a,b\}$, $\{a,c\}$, $\{b,c\}$, $\{a,b,c\}$. A set of $5$ elements has $32$ subsets, and a set of $10$ elements has $1024$. This doubling is why the number of possible subsets of a large vocabulary is beyond any enumeration, a point Week 14 makes precise.
 
 ### 7. Check it by computer
 
@@ -237,6 +264,6 @@ Selecting rows of a table that satisfy several conditions is an intersection, a 
 
 ## Go further
 
-- Prove the distributive law $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$ by following an element, and then check it on three small sets of your own choosing.
+- Prove the second distributive law $A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$ by following an element, as in Proposition 1.23, and then check it on three small sets of your own choosing.
 - Extend inclusion and exclusion to three sets: find a formula for $\lvert A\cup B\cup C\rvert$ and test it on small sets.
 - Read the sections of W01R4 on proofs by contradiction, and write the contrapositive of "if $n^2$ is even then $n$ is even".

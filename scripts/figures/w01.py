@@ -130,7 +130,7 @@ def d4_series_bases():
         a1.axhline(1 / (1 - r), color=c, ls='--', lw=1.0)
         a1.text(12.2, 1 / (1 - r) + (0.05 if r > 0 else -0.14), nm + r'$\ \to\ \frac{1}{1-r}$', color=c,
                 fontsize=9.5, ha='right')
-    a1.set_xlabel('last exponent $N$'); a1.set_ylabel(r'$S_N=\sum_{n=0}^{N}r^n$')
+    a1.set_xlabel('last exponent $N$'); a1.set_ylabel(r'$\sum_{n=0}^{N}r^n$')
     a1.set_ylim(0.4, 1.8); a1.set_xlim(-0.3, 12.3)
     a1.set_title('Partial sums settle at $1/(1-r)$', fontsize=10)
     places = [32, 16, 8, 4, 2, 1]; bits = [1, 0, 1, 1, 0, 1]

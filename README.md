@@ -80,13 +80,15 @@ Every session is three hours and follows the same five steps. In a written week,
 | Part | What it gives the student |
 |---|---|
 | Today's question and outcomes | What the day answers and what the student can do at the end |
-| Study notes | The lesson written out: ideas, derivations, worked examples, figures, a short computer check |
+| Study notes | The lesson written out: numbered definitions and theorems with exact hypotheses and proofs, the ideas behind them, worked examples, figures, a short computer check |
 | Today's work | The roadmap plan for the day: Watch, Read, Task, Check, Keep |
 | Practice with solutions | Routine, standard, stretch, find-the-error and transfer problems, each with a folded worked solution |
 | Common mistakes | The slips students make, and the sign that gives each one away |
 | Why it matters | Where the day's mathematics is used, in a few sentences |
 | Self-test | Five quick questions with folded answers |
 | Teacher's notes | What to emphasise, a board plan, questions to ask, and what to cut when time is short |
+
+Each written week also has a **reference sheet** (notation, definitions, results, formulas and common pitfalls on one page) and a **computational lab** (numerical experiments in Python, for example machine epsilon, conditioning and low-rank error, with every printed number checked by script).
 
 Day 6 is a closed-notes checkpoint with a marking scheme, worked solutions, a repair path that names the day to redo, a bridge problem and a cumulative review of earlier weeks. A good place to see the format is [Week 2, Day 1](docs/weeks/week-02-linear-algebra-i/day-1-vectors-the-dot-product-and-norms.md).
 

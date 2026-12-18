@@ -16,9 +16,15 @@
 
 ### 1. Directions that survive
 
-Most vectors change direction when a matrix acts on them. A few special ones do not: they are only stretched or flipped. An **eigenvector** of a square matrix $A$ is a nonzero vector $v$ with
-$$Av=\lambda v$$
-for some number $\lambda$, the **eigenvalue**. Take $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$. For $v=(1,1)^\top$: $Av=(5,5)^\top=5v$. For $v=(1,-2)^\top$: $Av=(2,-4)^\top=2v$. So $5$ and $2$ are eigenvalues, with these eigenvectors. Any nonzero multiple of an eigenvector is again an eigenvector with the same eigenvalue.
+Most vectors change direction when a matrix acts on them. A few special ones do not: they are only stretched or flipped.
+
+> **Definition 3.20 (Eigenvalue, eigenvector, eigenspace).** Let $A$ be an $n\times n$ matrix with real or complex entries. A number $\lambda\in\mathbb{C}$ is an eigenvalue of $A$ if there is a nonzero vector $v\in\mathbb{C}^n$ with
+>
+> $$Av=\lambda v;$$
+>
+> such a $v$ is an eigenvector for $\lambda$. The eigenspace of $\lambda$ is the null space $N(A-\lambda I)$: the eigenvectors for $\lambda$ together with $0$.
+
+Take $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$. For $v=(1,1)^\top$: $Av=(5,5)^\top=5v$. For $v=(1,-2)^\top$: $Av=(2,-4)^\top=2v$. So $5$ and $2$ are eigenvalues, with these eigenvectors. Any nonzero multiple of an eigenvector is again an eigenvector with the same eigenvalue.
 
 The left of Figure 3.4 shows what this means. $A$ maps the unit circle to an ellipse, but the two dashed lines, the eigenvector directions, stay where they are: the points on them move outwards along the same line, by the factors $5$ and $2$.
 
@@ -28,13 +34,23 @@ The left of Figure 3.4 shows what this means. $A$ maps the unit circle to an ell
 
 ### 2. Finding eigenvalues
 
-$Av=\lambda v$ means $(A-\lambda I)v=0$ with $v\neq0$. That is possible only if $A-\lambda I$ is singular. For a $2\times2$ matrix $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ with $a\neq0$, elimination gives a second pivot $d-\tfrac{cb}{a}=\tfrac{ad-bc}{a}$, so the matrix is singular exactly when its **determinant** $ad-bc$ is zero (if $a=0$, swap the rows and the conclusion is the same). Apply this to $A-\lambda I$:
-$$\det(A-\lambda I)=(a-\lambda)(d-\lambda)-bc=\lambda^2-(a+d)\lambda+(ad-bc).$$
+$Av=\lambda v$ means $(A-\lambda I)v=0$ with $v\neq0$. That is possible only if $A-\lambda I$ is singular, and for a $2\times2$ matrix one number decides singularity.
+
+> **Definition 3.21 (Trace, determinant, characteristic polynomial).** For a $2\times2$ matrix $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, the trace is $\operatorname{tr}A=a+d$, the determinant is $\det A=ad-bc$, and the characteristic polynomial is
+>
+> $$\det(A-\lambda I)=(a-\lambda)(d-\lambda)-bc=\lambda^2-(\operatorname{tr}A)\,\lambda+\det A.$$
+
+> **Theorem 3.22 (Eigenvalues of a $2\times2$ matrix).** Let $A$ be a $2\times2$ matrix with real or complex entries. Then $\lambda$ is an eigenvalue of $A$ if and only if
+>
+> $$\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0.$$
+>
+> This equation has two roots $\lambda_1,\lambda_2\in\mathbb{C}$, counted with multiplicity, and $\lambda_1+\lambda_2=\operatorname{tr}A$, $\lambda_1\lambda_2=\det A$.
+
+*Proof.* First, a $2\times2$ matrix $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ is singular exactly when $ad-bc=0$. If $a\neq0$, elimination gives the second pivot $d-\tfrac{cb}{a}=\tfrac{ad-bc}{a}$, which is zero exactly when $ad-bc=0$. If $a=0$ and $c\neq0$, swap the rows: the pivots are $c$ and $b$, and $b=0$ exactly when $ad-bc=-bc=0$. If $a=c=0$, the first column is zero, so $M$ is singular, and $ad-bc=0$. The same elimination works with complex entries. Now $\lambda$ is an eigenvalue exactly when $A-\lambda I$ is singular, that is, when $\det(A-\lambda I)=0$, which is the displayed equation by Definition 3.21. A quadratic with roots $\lambda_1,\lambda_2$ equals $(\lambda-\lambda_1)(\lambda-\lambda_2)=\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2$; compare coefficients. $\square$
+
 So the eigenvalues are the roots of
 $$\boxed{\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0}$$
-where $\operatorname{tr}A=a+d$ is the **trace**. A quadratic with roots $\lambda_1,\lambda_2$ equals $\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2$, so
-$$\lambda_1+\lambda_2=\operatorname{tr}A,\qquad \lambda_1\lambda_2=\det A.$$
-These two equations are your check on every eigenvalue calculation.
+and the two equations $\lambda_1+\lambda_2=\operatorname{tr}A$, $\lambda_1\lambda_2=\det A$ are your check on every eigenvalue calculation.
 
 **Example 1.** For $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$: $\operatorname{tr}A=7$ and $\det A=12-2=10$. The equation $\lambda^2-7\lambda+10=0$ factorises as $(\lambda-5)(\lambda-2)=0$. Eigenvectors are the null spaces of $A-\lambda I$:
 
@@ -45,7 +61,15 @@ Both rows of $A-\lambda I$ are multiples of each other, as they must be: if they
 
 ### 3. Eigenvectors make powers easy
 
-If $v_1,v_2$ are independent eigenvectors, they form a basis of $\mathbb{R}^2$, so any $x$ can be written $x=c_1v_1+c_2v_2$. Apply $A$: $Ax=c_1\lambda_1v_1+c_2\lambda_2v_2$. Apply it again: $A^2x=c_1\lambda_1^2v_1+c_2\lambda_2^2v_2$. By induction,
+If $v_1,v_2$ are independent eigenvectors, they form a basis of $\mathbb{R}^2$, so any $x$ can be written $x=c_1v_1+c_2v_2$. Apply $A$: $Ax=c_1\lambda_1v_1+c_2\lambda_2v_2$. Apply it again: $A^2x=c_1\lambda_1^2v_1+c_2\lambda_2^2v_2$.
+
+> **Proposition 3.23 (Powers act on eigenvectors).** Let $A$ be an $n\times n$ matrix, let $v_1,\dots,v_r$ be eigenvectors of $A$ with eigenvalues $\lambda_1,\dots,\lambda_r$, and let $x=c_1v_1+\dots+c_rv_r$. Then for every integer $k\ge0$,
+>
+> $$A^kx=c_1\lambda_1^k\,v_1+\dots+c_r\lambda_r^k\,v_r.$$
+
+*Proof.* Induction on $k$. For $k=0$ both sides are $x$. If the formula holds for $k$, apply $A$ and use linearity and $Av_i=\lambda_iv_i$: $A^{k+1}x=\sum_ic_i\lambda_i^k\,Av_i=\sum_ic_i\lambda_i^{k+1}v_i$. $\square$
+
+For two eigenvectors in the plane:
 $$\boxed{A^kx=c_1\lambda_1^k\,v_1+c_2\lambda_2^k\,v_2}.$$
 The matrix acts on each eigenvector by $\lambda^k$, so you never multiply matrices $k$ times.
 
@@ -55,15 +79,37 @@ Check by direct multiplication: $Ax=(12,6)^\top$, $A^2x=(54,42)^\top$, $A^3x=(25
 
 ### 4. Diagonalisation
 
-Put the eigenvectors in the columns of $S$ and the eigenvalues on the diagonal of $\Lambda$. Then $AS=S\Lambda$ (column by column, $Av_i=\lambda_iv_i$), and if $S$ is invertible,
-$$A=S\Lambda S^{-1},\qquad A^k=S\Lambda^kS^{-1}.$$
-For Example 1, $S=\begin{pmatrix}1&1\\1&-2\end{pmatrix}$, $\Lambda=\operatorname{diag}(5,2)$ and $S^{-1}=\tfrac13\begin{pmatrix}2&1\\1&-1\end{pmatrix}$. This is the formula of Section 3 written as matrices; $S^{-1}x$ is the vector of coefficients $(c_1,c_2)$.
+Put the eigenvectors in the columns of $S$ and the eigenvalues on the diagonal of $\Lambda$.
 
-Three facts about when this works.
+> **Definition 3.24 (Diagonalisable matrix).** An $n\times n$ matrix $A$ is diagonalisable if there are an invertible $n\times n$ matrix $S$ and a diagonal matrix $\Lambda$ with $A=S\Lambda S^{-1}$.
 
-- **Distinct eigenvalues give independent eigenvectors.** If $c_1v_1+c_2v_2=0$ with $\lambda_1\neq\lambda_2$, apply $A-\lambda_2I$: $c_1(\lambda_1-\lambda_2)v_1=0$, so $c_1=0$, and then $c_2=0$.
-- **Repeated eigenvalues can fail.** $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ has the eigenvalue $1$ twice but only the direction $(1,0)^\top$; there is no second independent eigenvector, so it cannot be diagonalised. (The power rule $\lvert\lambda\rvert<1\Rightarrow$ decay still holds, but the proof needs more than this course covers.)
-- **Symmetric matrices are the friendly case.** If $A^\top=A$, eigenvectors for different eigenvalues are perpendicular. Proof: $\lambda_1\,v_1\cdot v_2=(Av_1)\cdot v_2=v_1\cdot(Av_2)=\lambda_2\,v_1\cdot v_2$, so $(\lambda_1-\lambda_2)\,v_1\cdot v_2=0$. Also stated without proof: a real symmetric matrix has only real eigenvalues. Example: $\begin{pmatrix}5&2\\2&2\end{pmatrix}$ has $\operatorname{tr}=7$, $\det=6$, eigenvalues $6$ and $1$, eigenvectors $(2,1)^\top$ and $(1,-2)^\top$, and $2-2=0$. Day 5 relies on this for $A^\top A$.
+> **Theorem 3.25 (Diagonalisation).** An $n\times n$ matrix $A$ is diagonalisable if and only if it has $n$ linearly independent eigenvectors $v_1,\dots,v_n$. In that case $S=[v_1\ \cdots\ v_n]$ and $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ work, and for every integer $k\ge0$
+>
+> $$A^k=S\Lambda^kS^{-1}.$$
+
+*Proof.* Column $i$ of $AS$ is $Av_i$ and column $i$ of $S\Lambda$ is $\lambda_iv_i$, so $AS=S\Lambda$ says exactly that each column of $S$ satisfies $Av_i=\lambda_iv_i$. If the $v_i$ are independent eigenvectors, $S$ is square with independent columns, hence invertible, and $A=S\Lambda S^{-1}$. Conversely, if $A=S\Lambda S^{-1}$ then $AS=S\Lambda$, so the columns of $S$ are eigenvectors (nonzero and independent, since $S$ is invertible). Finally, in $(S\Lambda S^{-1})(S\Lambda S^{-1})\cdots(S\Lambda S^{-1})$ every inner $S^{-1}S$ cancels, leaving $S\Lambda^kS^{-1}$. $\square$
+
+For Example 1, $S=\begin{pmatrix}1&1\\1&-2\end{pmatrix}$, $\Lambda=\operatorname{diag}(5,2)$ and $S^{-1}=\tfrac13\begin{pmatrix}2&1\\1&-1\end{pmatrix}$. This is the formula of Section 3 written as matrices; $S^{-1}x$ is the vector of coefficients $(c_1,c_2)$. When does it work?
+
+> **Proposition 3.26 (Distinct eigenvalues give independent eigenvectors).** Let $v_1,v_2$ be eigenvectors of $A$ for eigenvalues $\lambda_1\neq\lambda_2$. Then $v_1,v_2$ are linearly independent. In particular a $2\times2$ matrix with two distinct eigenvalues is diagonalisable.
+
+*Proof.* Suppose $c_1v_1+c_2v_2=0$. Apply $A-\lambda_2I$: since $(A-\lambda_2I)v_2=0$ and $(A-\lambda_2I)v_1=(\lambda_1-\lambda_2)v_1$, this gives $c_1(\lambda_1-\lambda_2)v_1=0$. As $\lambda_1\neq\lambda_2$ and $v_1\neq0$, $c_1=0$; then $c_2v_2=0$ gives $c_2=0$. The second sentence follows from Theorem 3.25. $\square$
+
+The same holds for $n$ distinct eigenvalues of an $n\times n$ matrix (stated here without proof). **Repeated eigenvalues can fail.** $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ has the eigenvalue $1$ twice but only the direction $(1,0)^\top$; there is no second independent eigenvector, so it cannot be diagonalised. Such a matrix is called defective. (The power rule $\lvert\lambda\rvert<1\Rightarrow$ decay still holds for it, but the proof needs more than this course covers.)
+
+**Symmetric matrices are the friendly case.**
+
+> **Theorem 3.27 (Spectral theorem).** Let $A$ be a real symmetric $n\times n$ matrix, $A^\top=A$.
+>
+> (i) Real eigenvectors of $A$ for different eigenvalues are perpendicular.
+>
+> (ii) If $n=2$, the eigenvalues of $A$ are real, and $\mathbb{R}^2$ has an orthonormal basis of eigenvectors of $A$.
+>
+> (iii) For every $n$ (stated without proof), the eigenvalues of $A$ are real and $A=Q\Lambda Q^\top$ with $Q$ an orthogonal matrix whose columns are eigenvectors and $\Lambda$ real diagonal.
+
+*Proof.* (i) Let $Av_1=\lambda_1v_1$ and $Av_2=\lambda_2v_2$ with real eigenvalues and real eigenvectors. Then $\lambda_1\,v_1\cdot v_2=(Av_1)\cdot v_2=v_1^\top A^\top v_2=v_1\cdot(Av_2)=\lambda_2\,v_1\cdot v_2$, so $(\lambda_1-\lambda_2)\,v_1\cdot v_2=0$ and $v_1\cdot v_2=0$. (ii) For $A=\begin{pmatrix}a&b\\b&d\end{pmatrix}$ the discriminant of the characteristic polynomial is $(a+d)^2-4(ad-b^2)=(a-d)^2+4b^2\ge0$, so both roots are real. If the roots differ, take one real unit eigenvector for each; they are perpendicular by (i). If the roots are equal, the discriminant is zero, so $a=d$ and $b=0$, $A=aI$, and any orthonormal basis works. $\square$
+
+Example: $\begin{pmatrix}5&2\\2&2\end{pmatrix}$ has $\operatorname{tr}=7$, $\det=6$, eigenvalues $6$ and $1$, eigenvectors $(2,1)^\top$ and $(1,-2)^\top$, and $2-2=0$. Day 5 relies on part (iii) for $A^\top A$.
 
 ### 5. Complex eigenvalues and rotation
 
@@ -71,7 +117,15 @@ Not every real matrix has real eigenvalues. The rotation through an angle $\thet
 $$\lambda^2-2\cos\theta\,\lambda+1=0\quad\Longrightarrow\quad\lambda=\cos\theta\pm i\sin\theta=e^{\pm i\theta}$$
 by the quadratic formula and Euler's formula (Week 1, Day 5). The discriminant is $4\cos^2\theta-4=-4\sin^2\theta<0$ unless $\sin\theta=0$, so for every rotation other than $0^\circ$ and $180^\circ$ the eigenvalues are a **complex conjugate pair** and there is no real eigenvector. That is also geometrically obvious: a rotation turns every direction, so no real direction is left alone. For $\theta=60^\circ$: $\operatorname{tr}=1$, $\det=1$, $\lambda=\tfrac12\pm\tfrac{\sqrt3}{2}i=e^{\pm i\pi/3}$.
 
-Complex roots of a real quadratic always come in conjugate pairs: if $\lambda$ is a root of a polynomial with real coefficients, taking the conjugate of the equation shows $\bar{\lambda}$ is a root too. A real matrix with a non-real eigenvalue $\lambda$ has a complex eigenvector, found by the same null-space method with complex arithmetic.
+> **Proposition 3.28 (Complex eigenvalues of real matrices).** Let $A$ be a real $n\times n$ matrix.
+>
+> (i) If $Av=\lambda v$ with $v\in\mathbb{C}^n$ nonzero, then $A\bar{v}=\bar{\lambda}\bar{v}$. So non-real eigenvalues of $A$ come in conjugate pairs $\lambda,\bar{\lambda}$, with conjugate eigenvectors.
+>
+> (ii) The rotation $R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$ has eigenvalues $e^{\pm i\theta}$, and it has a real eigenvector if and only if $\sin\theta=0$.
+
+*Proof.* (i) Take complex conjugates of $Av=\lambda v$ entry by entry; since $A$ is real, $\bar{A}=A$, so $A\bar{v}=\bar{\lambda}\bar{v}$, and $\bar{v}\neq0$. (ii) The roots of $\lambda^2-2\cos\theta\,\lambda+1=0$ are $\cos\theta\pm i\sin\theta=e^{\pm i\theta}$, as computed above. A real eigenvector needs a real eigenvalue, which happens exactly when $\sin\theta=0$; then $R_\theta=\pm I$ and every nonzero vector is an eigenvector. $\square$
+
+A real matrix with a non-real eigenvalue $\lambda$ has a complex eigenvector, found by the same null-space method with complex arithmetic.
 
 **Example 2.** $M=\begin{pmatrix}3&-2\\1&1\end{pmatrix}$: $\operatorname{tr}=4$, $\det=5$, discriminant $16-20=-4$, so $\lambda=2\pm i$. For $\lambda=2+i$ the vector $v=(1+i,\,1)^\top$ works: $Mv=(3+3i-2,\;1+i+1)^\top=(1+3i,\;2+i)^\top$ and $(2+i)v=(2+2i+i-1,\;2+i)^\top=(1+3i,\;2+i)^\top$. Check: $\lambda_1+\lambda_2=4$ and $\lambda_1\lambda_2=4+1=5$.
 
@@ -79,13 +133,19 @@ Complex roots of a real quadratic always come in conjugate pairs: if $\lambda$ i
 
 ### 6. Powers: settle, blow up, or spiral
 
-For $x_{k+1}=Ax_k$ we have $x_k=A^kx_0$, and by Section 3 each eigen-direction contributes $c_i\lambda_i^kv_i$. So:
+For $x_{k+1}=Ax_k$ we have $x_k=A^kx_0$, and by Proposition 3.23 each eigen-direction contributes $c_i\lambda_i^kv_i$. Since $c_i\lambda_i^kv_i$ has length $\lvert c_i\rvert\,\lvert\lambda_i\rvert^k\lVert v_i\rVert$, everything depends on the moduli $\lvert\lambda_i\rvert$.
 
-- if **every** eigenvalue has $\lvert\lambda\rvert<1$, then $x_k\to0$, and the largest $\lvert\lambda\rvert$ sets how fast;
-- if **some** eigenvalue has $\lvert\lambda\rvert>1$ (and its coefficient is not zero), $\lVert x_k\rVert$ grows without bound, and its direction approaches that eigenvector;
-- if the largest $\lvert\lambda\rvert$ equals $1$, the corresponding part neither decays nor grows.
+> **Theorem 3.29 (Long-run behaviour of powers).** Let $A$ be a diagonalisable $n\times n$ matrix with eigenvalues $\lambda_1,\dots,\lambda_n$ and independent eigenvectors $v_1,\dots,v_n$, let $x_0=c_1v_1+\dots+c_nv_n$ and $x_k=A^kx_0$.
+>
+> (i) If $\lvert\lambda_i\rvert<1$ for every $i$, then $x_k\to0$ for every $x_0$.
+>
+> (ii) If $\lvert\lambda_1\rvert>\lvert\lambda_i\rvert$ for all $i\ge2$ and $c_1\neq0$, then $x_k/\lambda_1^k\to c_1v_1$, and the remainder $x_k/\lambda_1^k-c_1v_1$ shrinks like $\lvert\lambda_2/\lambda_1\rvert^k$ when $\lvert\lambda_2\rvert$ is the second-largest modulus. If moreover $\lvert\lambda_1\rvert>1$, then $\lVert x_k\rVert\to\infty$.
+>
+> (iii) If $\lambda_1=1$ and $\lvert\lambda_i\rvert<1$ for $i\ge2$, then $x_k\to c_1v_1$.
 
-Complex eigenvalues follow the same size test, with the spiral added.
+*Proof.* By Proposition 3.23, $x_k=\sum_ic_i\lambda_i^kv_i$, and $\lvert\lambda_i^k\rvert=\lvert\lambda_i\rvert^k\to0$ when $\lvert\lambda_i\rvert<1$; this gives (i). For (ii), $x_k/\lambda_1^k=c_1v_1+\sum_{i\ge2}c_i(\lambda_i/\lambda_1)^kv_i$, and every ratio has modulus at most $\lvert\lambda_2/\lambda_1\rvert<1$. Then $\lVert x_k\rVert=\lvert\lambda_1\rvert^k\,\lVert x_k/\lambda_1^k\rVert$, where the second factor tends to $\lvert c_1\rvert\,\lVert v_1\rVert>0$ and the first grows without bound when $\lvert\lambda_1\rvert>1$. (iii) is (ii) with $\lambda_1=1$. $\square$
+
+So: if every eigenvalue is inside the unit circle the state settles to zero; if one eigenvalue is strictly largest in modulus and real, the direction of $x_k$ approaches its eigenvector, at the rate $\lvert\lambda_2/\lambda_1\rvert^k$ (repeating $x\mapsto Ax$ and rescaling is the **power method**); an eigenvalue of modulus $1$ keeps its part. Complex eigenvalues follow the same size test, with the spiral added.
 
 **Example 3: settling to a nonzero state.** $C=\begin{pmatrix}0.9&0.2\\0.1&0.8\end{pmatrix}$ has trace $1.7$ and determinant $0.72-0.02=0.7$, so $\lambda^2-1.7\lambda+0.7=(\lambda-1)(\lambda-0.7)=0$. The eigenvectors are $(2,1)^\top$ for $\lambda=1$ and $(1,-1)^\top$ for $\lambda=0.7$. Starting at $x_0=(1,0)^\top=\tfrac13(2,1)^\top+\tfrac13(1,-1)^\top$:
 $$x_k=\tfrac13(2,1)^\top+\tfrac13(0.7)^k(1,-1)^\top\ \longrightarrow\ \left(\tfrac23,\tfrac13\right)^\top.$$
@@ -229,6 +289,6 @@ Whether a repeated update $x_{k+1}=Ax_k$ settles or blows up is decided by the e
 
 ## Go further
 
-- Show that for any $2\times2$ matrix with $\lvert\lambda_1\rvert,\lvert\lambda_2\rvert<1$ and independent eigenvectors, $A^kx\to0$ for every $x$, and describe how fast.
+- Show that a real $2\times2$ matrix with a non-real eigenvalue $\lambda$ satisfies $\lvert\lambda\rvert^2=\det A$, using Proposition 3.28 and Theorem 3.22. Use it to decide from the determinant alone whether the orbit spirals in or out.
 - Resource W03E2 discusses vanishing and exploding signals in deep networks. Its page does not mention eigenvalues, so the link to this lesson is the rule of Section 6, as developed in W03V8.
 - Find the eigenvalues of the rotation scaled by $r$, $\begin{pmatrix}r\cos\theta&-r\sin\theta\\r\sin\theta&r\cos\theta\end{pmatrix}$, and say for which $r$ the orbit spirals inwards.

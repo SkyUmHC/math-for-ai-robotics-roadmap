@@ -98,6 +98,11 @@ def check_day(w, d):
         nw = words(body['Study notes'])
         if nw < 600: err('Study notes has %d prose words (formulas not counted); at least 600 required' % nw)
         if nw > 2600: warns.append('%s: Study notes has %d prose words (long)' % (rel, nw))
+        notes = body['Study notes']
+        if not re.search(r'^> \*\*Definition %d\.\d+' % w['n'], notes, flags=re.M):
+            err('Study notes need at least one numbered definition block ("> **Definition %d.k (name).**")' % w['n'])
+        if not re.search(r'^> \*\*(Theorem|Proposition|Lemma|Corollary) %d\.\d+' % w['n'], notes, flags=re.M):
+            err('Study notes need at least one numbered result block ("> **Theorem %d.k (name).**")' % w['n'])
         if len(re.findall(r'<summary>Solution', body['Practice with solutions'])) < 5: err('Practice needs at least 5 problems, each with <summary>Solution</summary>')
         if len(re.findall(r'^\s*[-*] ', body['Common mistakes'], flags=re.M)) < 3: err('Common mistakes needs at least 3 bullets')
         if not 40 <= words(body['Why it matters']) <= 220: err('Why it matters must be 40 to 220 words')
@@ -141,6 +146,27 @@ def check_plan_only(w):
         if hashlib.sha256(m.group(1).encode()).hexdigest() != lock.get(p):
             errors.append(p + ': plan block changed (run make plan-lock only if the change is deliberate)')
 
+REF = ['Notation', 'Definitions', 'Results', 'Formulas and identities', 'Common pitfalls']
+LAB = ['Setup', 'Exercises', 'What the lab shows']
+
+def check_extra(w, fname, title, want, min_words):
+    path = os.path.join(ROOT, w['dir'], fname)
+    rel = os.path.relpath(path, ROOT)
+    def err(m): errors.append('%s: %s' % (rel, m))
+    if not os.path.exists(path): err('missing'); return
+    t = open(path, encoding='utf8').read()
+    if not t.startswith('# Week %d %s' % (w['n'], title)): err('first line must start "# Week %d %s"' % (w['n'], title))
+    common(path, t, t)
+    head, secs = sections(t)
+    if [x[0] for x in secs] != want: err('## headings are %s, expected %s' % ([x[0] for x in secs], want))
+    if words(t) < min_words: err('only %d words; at least %d required' % (words(t), min_words))
+    if fname == 'lab.md':
+        body = dict(secs).get('Exercises', '')
+        labs = re.findall(r'^### Lab \d+', body, flags=re.M)
+        if len(labs) < 4: err('Exercises needs at least 4 "### Lab k" items')
+        if len(re.findall(r'```python', body)) < len(labs): err('every lab item needs a python block')
+        if len(re.findall(r'<summary>Expected output', body)) < len(labs): err('every lab item needs <summary>Expected output</summary>')
+
 done_weeks = 0
 for w in man['weeks']:
     if only and w['n'] != only: continue
@@ -151,6 +177,8 @@ for w in man['weeks']:
     for d in w['days']:
         figs += check_day(w, d) or 0
     check_guide(w)
+    check_extra(w, 'reference.md', 'reference sheet', REF, 900)
+    check_extra(w, 'lab.md', 'computational lab', LAB, 700)
     if figs < 4: errors.append('week %d: %d figures referenced; at least 4 required' % (w['n'], figs))
     vp = os.path.join(ROOT, 'scripts', 'verify', 'w%02d.py' % w['n'])
     if not os.path.exists(vp): errors.append('week %d: scripts/verify/w%02d.py is missing' % (w['n'], w['n']))

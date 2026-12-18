@@ -63,7 +63,7 @@ Every session is three hours and follows the same five steps, so a student alway
 
 ![A three-hour session: Watch 60 minutes, Read 30, Task 75, Check 15, then Keep](assets/images/session.svg)
 
-Around that routine each lesson page adds the **study notes** (the lesson itself, written out), **practice with solutions** (routine, standard, stretch and find-the-error problems, with the solutions folded away), **common mistakes**, a short **self-test**, and folded **teacher's notes**. Week 2, Day 1 shows the whole format: [Vectors, the Dot Product, and Norms](weeks/week-02-linear-algebra-i/day-1-vectors-the-dot-product-and-norms.md).
+Around that routine each lesson page adds the **study notes** (the lesson itself, written out, with numbered definitions and theorems, exact hypotheses and proofs), **practice with solutions** (routine, standard, stretch and find-the-error problems, with the solutions folded away), **common mistakes**, a short **self-test**, and folded **teacher's notes**. Each written week adds a **reference sheet** and a **computational lab** with checked numerical experiments. Week 2, Day 1 shows the whole format: [Vectors, the Dot Product, and Norms](weeks/week-02-linear-algebra-i/day-1-vectors-the-dot-product-and-norms.md).
 
 ## Six threads
 

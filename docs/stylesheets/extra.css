@@ -114,3 +114,9 @@
 .mf-status.mf-plan { color: var(--mf-grey); }
 .mf-pending { border-left: 4px solid var(--mf-orange, #D9822B); background: rgba(217, 130, 43, 0.08);
   padding: 0.7rem 1rem; border-radius: 4px; margin: 1rem 0; font-size: 0.78rem; }
+
+/* formal blocks: "> **Definition 2.3 (name).** ..." and "> **Theorem 2.4 (name).** ..." */
+.md-typeset blockquote { border-left: 4px solid var(--mf-teal); background: var(--mf-soft); color: inherit;
+  padding: 0.6rem 1rem; margin: 1.1em 0; border-radius: 0 6px 6px 0; }
+.md-typeset blockquote > p:first-child > strong:first-child { color: var(--mf-navy); }
+[data-md-color-scheme="slate"] .md-typeset blockquote > p:first-child > strong:first-child { color: #9CC3D5; }

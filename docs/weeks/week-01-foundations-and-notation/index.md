@@ -14,6 +14,8 @@
 | 5 | [Complex Numbers](day-5-complex-numbers.md) | Lesson |
 | 6 | [Foundations Checkpoint](day-6-foundations-checkpoint.md) | Closed-notes checkpoint |
 
+Also this week: the [reference sheet](reference.md) (notation, definitions, results and formulas on one page) and the [computational lab](lab.md) (numerical experiments with checked output).
+
 For the teacher: [Week 1 teaching guide](teaching-guide.md), with the session plans, misconceptions, pacing and how to mark the checkpoint.
 <!-- site:end -->
 

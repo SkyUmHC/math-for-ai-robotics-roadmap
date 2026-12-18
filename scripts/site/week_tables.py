@@ -15,6 +15,8 @@ def table(w):
     for d in w['days']:
         kind = 'Closed-notes checkpoint' if d['n'] == 6 else 'Lesson'
         rows.append('| %d | [%s](%s) | %s |' % (d['n'], d['title'], d['file'], kind))
+    rows += ['', 'Also this week: the [reference sheet](reference.md) (notation, definitions, results and formulas on one page) '
+             'and the [computational lab](lab.md) (numerical experiments with checked output).']
     rows += ['', 'For the teacher: [Week %d teaching guide](teaching-guide.md), with the session plans, '
              'misconceptions, pacing and how to mark the checkpoint.' % w['n'], '<!-- site:end -->', '', '']
     return '\n'.join(rows)

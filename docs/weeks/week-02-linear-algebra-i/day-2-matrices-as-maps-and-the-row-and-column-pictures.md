@@ -16,9 +16,23 @@
 
 ### 1. A matrix is a machine
 
-An $m\times n$ matrix $A$ is a rectangular table with $m$ rows and $n$ columns. Its real job is to act: it takes a vector $x\in\mathbb{R}^n$ and produces a vector $Ax\in\mathbb{R}^m$. A layer of a neural network, a change of coordinates and a rotation of a robot arm are all matrices acting on vectors. Write $a_1,\dots,a_n$ for the columns of $A$ and $r_1^\top,\dots,r_m^\top$ for its rows.
+An $m\times n$ matrix $A$ is a rectangular table of real numbers $a_{ij}$ with $m$ rows and $n$ columns; $a_{ij}$ sits in row $i$ and column $j$. Its real job is to act: it takes a vector $x\in\mathbb{R}^n$ and produces a vector $Ax\in\mathbb{R}^m$. A layer of a neural network, a change of coordinates and a rotation of a robot arm are all matrices acting on vectors. Write $a_1,\dots,a_n\in\mathbb{R}^m$ for the columns of $A$ and $r_1^\top,\dots,r_m^\top$ for its rows, with $r_i\in\mathbb{R}^n$.
 
-There are two equivalent ways to compute $Ax$. Take
+> **Definition 2.12 (Matrix-vector product).** For an $m\times n$ matrix $A=(a_{ij})$ and $x\in\mathbb{R}^n$, the product $Ax\in\mathbb{R}^m$ has entries
+>
+> $$(Ax)_i=\sum_{j=1}^{n}a_{ij}x_j,\qquad i=1,\dots,m.$$
+
+The product is defined only when the number of entries of $x$ equals the number of columns of $A$. The single formula can be read in two ways.
+
+> **Proposition 2.13 (Row picture and column picture).** For an $m\times n$ matrix $A$ with rows $r_i^\top$ and columns $a_j$, and $x\in\mathbb{R}^n$:
+>
+> (a) by rows, $(Ax)_i=r_i\cdot x$ for each $i$;
+>
+> (b) by columns, $Ax=x_1a_1+x_2a_2+\dots+x_na_n$.
+
+*Proof.* (a) Row $i$ of $A$ is $(a_{i1},\dots,a_{in})$, and its dot product with $x$ is $\sum_ja_{ij}x_j$. (b) Entry $i$ of $\sum_jx_ja_j$ is $\sum_jx_ja_{ij}$, the same sum. $\square$
+
+The proof says that the two ways of computing $Ax$ are the same arithmetic, reorganised. Take
 $$A=\begin{pmatrix}1&-1\\2&1\\0&3\end{pmatrix},\qquad x=\begin{pmatrix}4\\-2\end{pmatrix}.$$
 
 *By rows.* Entry $i$ of $Ax$ is the dot product of row $i$ with $x$:
@@ -27,19 +41,27 @@ $$Ax=\begin{pmatrix}1\cdot4+(-1)(-2)\\2\cdot4+1\cdot(-2)\\0\cdot4+3\cdot(-2)\end
 *By columns.* $Ax$ is the combination of the columns of $A$ with the entries of $x$ as the weights:
 $$Ax=x_1a_1+x_2a_2=4\begin{pmatrix}1\\2\\0\end{pmatrix}-2\begin{pmatrix}-1\\1\\3\end{pmatrix}=\begin{pmatrix}4+2\\8-2\\0-6\end{pmatrix}=\begin{pmatrix}6\\6\\-6\end{pmatrix}.$$
 
-The two results agree because the arithmetic is the same, reorganised: the first entry $1\cdot4+(-1)(-2)$ in the row view is the sum of the first entries of $4a_1$ and $-2a_2$ in the column view. Use one as a check on the other. The column view is the one to hold on to, because it says that **$Ax$ is always a linear combination of the columns of $A$**, and so everything $A$ can produce lies in the span of its columns (Day 5).
+The two results agree, as Proposition 2.13 says they must: the first entry $1\cdot4+(-1)(-2)$ in the row view is the sum of the first entries of $4a_1$ and $-2a_2$ in the column view. Use one as a check on the other. The column view is the one to hold on to, because it says that **$Ax$ is always a linear combination of the columns of $A$**, and so everything $A$ can produce lies in the span of its columns (Day 5).
 
 ### 2. Linearity
 
-The column formula makes two properties visible. For vectors $x,y$ and a number $c$,
-$$A(x+y)=Ax+Ay,\qquad A(cx)=c\,(Ax).$$
-Indeed $A(x+y)=\sum(x_j+y_j)a_j=\sum x_ja_j+\sum y_ja_j$, and the second is the same idea. A map with these two properties is **linear**. In words: the image of a sum is the sum of the images, and doubling the input doubles the output. Consequences: $A0=0$, lines through the origin go to lines (or to a point), and a grid of equally spaced parallel lines goes to a grid of equally spaced parallel lines.
+> **Definition 2.14 (Linear map).** A map $T:\mathbb{R}^n\to\mathbb{R}^m$ is linear if for all $x,y\in\mathbb{R}^n$ and all $c\in\mathbb{R}$,
+>
+> $$T(x+y)=T(x)+T(y),\qquad T(cx)=c\,T(x).$$
+
+In words: the image of a sum is the sum of the images, and doubling the input doubles the output. Every matrix gives a linear map: by Proposition 2.13(b), $A(x+y)=\sum(x_j+y_j)a_j=\sum x_ja_j+\sum y_ja_j=Ax+Ay$, and $A(cx)=c\,(Ax)$ by the same idea. Consequences: $A0=0$, lines through the origin go to lines through the origin (or to the point $0$), and a grid of equally spaced parallel lines goes to a grid of equally spaced parallel lines (or collapses).
 
 ### 3. The columns are the images of the basis vectors
 
-Let $e_j$ be the vector with $1$ in position $j$ and zeros elsewhere. Then $Ae_j=a_j$: *the $j$th column of $A$ is where $e_j$ goes.* Any vector is $x=\sum x_je_j$, so by linearity
-$$Ax=\sum_jx_j\,Ae_j=\sum_jx_ja_j.$$
-This works backwards too. Every linear map $T$ from $\mathbb{R}^n$ to $\mathbb{R}^m$ is a matrix, and you find it by recording $T(e_1),\dots,T(e_n)$ as columns. A linear map is completely known once you know what it does to the basis.
+Let $e_j$ be the vector with $1$ in position $j$ and zeros elsewhere; $e_1,\dots,e_n$ are the *standard basis vectors* of $\mathbb{R}^n$. Then $Ae_j=a_j$: *the $j$th column of $A$ is where $e_j$ goes.* This works backwards too.
+
+> **Theorem 2.15 (Matrices are the linear maps).** Every $m\times n$ matrix $A$ defines a linear map $x\mapsto Ax$ from $\mathbb{R}^n$ to $\mathbb{R}^m$. Conversely, for every linear map $T:\mathbb{R}^n\to\mathbb{R}^m$ there is exactly one $m\times n$ matrix $A$ with $T(x)=Ax$ for all $x$, namely the matrix with columns $a_j=T(e_j)$.
+
+*Proof.* The first part was shown in Section 2. For the converse, write $x=\sum_jx_je_j$. Linearity gives
+$$T(x)=\sum_jx_j\,T(e_j)=\sum_jx_ja_j=Ax$$
+by Proposition 2.13(b). If also $T(x)=Bx$ for all $x$, then the $j$th column of $B$ is $Be_j=T(e_j)=a_j$ for every $j$, so $B=A$. $\square$
+
+A linear map is completely known once you know what it does to the standard basis.
 
 **Worked example 1 (a rotation).** Rotate the plane counterclockwise by the angle $\theta$. Then $e_1=(1,0)^\top$ goes to the point of the unit circle at angle $\theta$, namely $(\cos\theta,\sin\theta)^\top$. The vector $e_2$ sits $90^\circ$ ahead of $e_1$, so it goes to the point at angle $\theta+90^\circ$, which is $(-\sin\theta,\cos\theta)^\top$ (Week 1, Day 2). So
 $$R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}.$$
@@ -51,9 +73,19 @@ Other maps you will meet: a scaling $\mathrm{diag}(2,3)$ stretches the axes by $
 
 ### 4. The determinant of a $2\times2$ matrix: area scaling
 
-The map $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ sends the unit square, with sides $e_1,e_2$, to the parallelogram with sides $a_1=(a,c)^\top$ and $a_2=(b,d)^\top$. How large is its area? Area is base times height. Take $a_1$ as the base, of length $\lVert a_1\rVert$. A vector perpendicular to $a_1$ is $n=(-c,a)^\top$, with $a_1\cdot n=-ac+ca=0$ and $\lVert n\rVert=\lVert a_1\rVert$. The height is the length of the component of $a_2$ along the unit vector $n/\lVert n\rVert$, that is $\lvert a_2\cdot n\rvert/\lVert a_1\rVert$. Therefore
-$$\text{area}=\lVert a_1\rVert\cdot\frac{\lvert a_2\cdot n\rvert}{\lVert a_1\rVert}=\lvert ad-bc\rvert,\qquad a_2\cdot n=-bc+da.$$
-The signed number $\det A=ad-bc$ is the **determinant**. Its size is the factor by which the map multiplies areas (every region is made of small squares that are all scaled alike; this is stated here). Its sign tells whether the map keeps the orientation (counterclockwise stays counterclockwise, $\det>0$) or flips it like a mirror ($\det<0$).
+The map $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ sends the unit square, with sides $e_1,e_2$, to the parallelogram with sides $a_1=(a,c)^\top$ and $a_2=(b,d)^\top$. How large is its area?
+
+> **Definition 2.16 (Determinant of a $2\times2$ matrix).** For $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ with real entries, $\det A=ad-bc$.
+
+The determinant is the product of the main diagonal minus the product of the other diagonal. Its meaning is geometric.
+
+> **Proposition 2.17 (Determinant and area).** The parallelogram spanned by the columns $a_1=(a,c)^\top$ and $a_2=(b,d)^\top$ of a real $2\times2$ matrix $A$ has area $\lvert\det A\rvert$.
+
+*Proof.* If $a_1=0$ the parallelogram is flat and $\det A=0$, so let $a_1\neq0$. Area is base times height. Take $a_1$ as the base, of length $\lVert a_1\rVert$. A vector perpendicular to $a_1$ is $n=(-c,a)^\top$, with $a_1\cdot n=-ac+ca=0$ and $\lVert n\rVert=\lVert a_1\rVert$. The height is the length of the component of $a_2$ along the unit vector $n/\lVert n\rVert$, that is $\lvert a_2\cdot n\rvert/\lVert a_1\rVert$. Therefore
+$$\text{area}=\lVert a_1\rVert\cdot\frac{\lvert a_2\cdot n\rvert}{\lVert a_1\rVert}=\lvert ad-bc\rvert,$$
+because $a_2\cdot n=-bc+da$. $\square$
+
+So $\lvert\det A\rvert$ is the factor by which the map multiplies the area of the unit square, and in fact of every region (every region is made of small squares that are all scaled alike; this is stated here, not proved). The sign tells whether the map keeps the *orientation* (counterclockwise stays counterclockwise, $\det>0$) or flips it like a mirror ($\det<0$).
 
 **Worked example 3.** For $B=\begin{pmatrix}1&1\\-1&2\end{pmatrix}$: $B e_1=(1,-1)^\top$, $Be_2=(1,2)^\top$, and $\det B=1\cdot2-1\cdot(-1)=3$. The unit square becomes a parallelogram of area $3$ (Figure 2.3). Checks on other maps: a rotation has $\det=\cos^2\theta+\sin^2\theta=1$ (area kept); $\mathrm{diag}(2,3)$ has $\det=6$; the shear has $\det=1$; $\mathrm{diag}(1,-1)$ has $\det=-1$ (area kept, orientation flipped).
 
@@ -63,9 +95,15 @@ The signed number $\det A=ad-bc$ is the **determinant**. Its size is the factor 
 
 If $\det A=0$ then $a_1$ and $a_2$ are parallel and the parallelogram collapses to a segment: the map squashes the plane onto a line and cannot be undone, since many vectors land on the same point. For example $\begin{pmatrix}1&2\\2&4\end{pmatrix}$ has $\det=4-4=0$, and its second column is twice its first.
 
-When $\det A\neq0$ the map can be undone, and the inverse has the formula
-$$A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.$$
-Check with $B$: $B^{-1}=\tfrac13\begin{pmatrix}2&-1\\1&1\end{pmatrix}$, and $BB^{-1}=\tfrac13\begin{pmatrix}3&0\\0&3\end{pmatrix}=I$. Inverses in general are left to Week 3; today you need only this $2\times2$ case.
+> **Proposition 2.18 (Inverse of a $2\times2$ matrix).** Let $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ be real. If $\det A\neq0$, the matrix
+>
+> $$A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$$
+>
+> satisfies $AA^{-1}=A^{-1}A=I$, and $Ax=b$ has exactly one solution $x=A^{-1}b$ for every $b\in\mathbb{R}^2$. If $\det A=0$ and $A\neq0$, there is a nonzero $x$ with $Ax=0$, so the map $x\mapsto Ax$ sends two different inputs ($x$ and $0$) to the same output and cannot be undone.
+
+*Proof.* Multiplying out, $\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=\begin{pmatrix}ad-bc&0\\0&ad-bc\end{pmatrix}$, and the same holds with the factors in the other order; divide by $ad-bc$. Then $x=A^{-1}b$ solves $Ax=b$, and any solution satisfies $x=A^{-1}(Ax)=A^{-1}b$. If $ad-bc=0$, direct substitution gives $A(d,-c)^\top=(ad-bc,\,cd-dc)^\top=0$ and $A(-b,a)^\top=(-ab+ba,\,-cb+da)^\top=0$; since $A\neq0$, at least one of $(d,-c)^\top$ and $(-b,a)^\top$ is nonzero. $\square$
+
+(Here $AA^{-1}$ is a product of two matrices; Day 4 defines it in general, and for now each column of $AA^{-1}$ is $A$ times the corresponding column of $A^{-1}$.) Check with $B$: $B^{-1}=\tfrac13\begin{pmatrix}2&-1\\1&1\end{pmatrix}$, and $BB^{-1}=\tfrac13\begin{pmatrix}3&0\\0&3\end{pmatrix}=I$. Inverses in general are left to Week 3; today you need only this $2\times2$ case.
 
 ### 5. Solving $Ax=b$: the row picture and the column picture
 
@@ -82,7 +120,7 @@ The question is now: how much of each column do you need to reach $b$? The answe
 
 *Figure 2.4. The same system $x-y=-1$, $2x+y=7$. Left: the row picture, two lines meeting at $(2,3)$. Right: the column picture, $b$ reached as $2a_1+3a_2$.*
 
-Because $\det S=1\cdot1-(-1)\cdot2=3\ne0$, the inverse exists and $x=S^{-1}b=\tfrac13\begin{pmatrix}1&1\\-2&1\end{pmatrix}\begin{pmatrix}-1\\7\end{pmatrix}=\begin{pmatrix}2\\3\end{pmatrix}$, the same answer. For a $2\times2$ system the row picture is easier to draw, and the column picture is the better model for what $A$ can reach.
+Because $\det S=1\cdot1-(-1)\cdot2=3\ne0$, Proposition 2.18 says the solution is unique and $x=S^{-1}b=\tfrac13\begin{pmatrix}1&1\\-2&1\end{pmatrix}\begin{pmatrix}-1\\7\end{pmatrix}=\begin{pmatrix}2\\3\end{pmatrix}$, the same answer. For a $2\times2$ system the row picture is easier to draw, and the column picture is the better model for what $A$ can reach.
 
 **When the columns are parallel.** Take $\begin{pmatrix}1&2\\2&4\end{pmatrix}x=b$. Both columns lie along the same line, so every combination $x_1a_1+x_2a_2$ lies on that line through $(1,2)^\top$. If $b=(3,6)^\top$ is on the line, there are infinitely many solutions (the row picture shows two equations that describe the same line). If $b=(3,5)^\top$ is off the line, there is no solution (the row picture shows two parallel lines). A determinant of zero is exactly the situation in which one of these two things happens. Day 3 finds out which, by elimination, and Day 5 describes the line as the *column space*.
 

@@ -8,6 +8,8 @@ How the lesson pages are written and checked. Read it before adding or changing 
 docs/weeks/week-NN-subject/
 ├── index.md            Week overview: why it matters, purpose, scope, examples, resources, solved practice, known gaps
 ├── teaching-guide.md   The week's teaching guide (teacher-facing)
+├── reference.md        The week's reference sheet: notation, definitions, results, formulas, pitfalls
+├── lab.md              The week's computational lab: numerical experiments with checked output
 ├── day-1-....md        Six day pages. Days 1 to 5 are lessons; Day 6 is the checkpoint
 └── ...
 scripts/figures/wNN.py  Code that draws every figure of the week
@@ -45,10 +47,29 @@ The headings, in this order, are checked by `scripts/check_lessons.py`.
 - At least one figure on most days (at least four per week). A figure must show something the words cannot do as well.
 - A short `python` block (numpy or sympy, at most 15 lines) on days where it helps. Each block runs on its own and is executed by the checker.
 - About 1,200 to 2,000 words including formulas.
+- **The formal layer.** Every central concept gets a numbered definition block and every central fact a numbered result block, with one counter per week shared by all kinds, in reading order across Days 1 to 5 (Definition 2.1, Definition 2.2, Theorem 2.3, Proposition 2.4, ...). Kinds: Definition, Theorem, Proposition, Lemma, Corollary. Each block is a quotation whose first line starts with the bold label, and hypotheses are stated exactly:
+
+  ```text
+  > **Theorem 2.5 (Cauchy-Schwarz inequality).** For all $u,v\in\mathbb{R}^n$,
+  >
+  > $$\lvert u\cdot v\rvert\le\lVert u\rVert\,\lVert v\rVert,$$
+  >
+  > with equality exactly when one vector is a multiple of the other.
+  ```
+
+  A result is followed by its proof, a paragraph that starts with `*Proof.*` and ends with $\square$, or by a note that it is stated without proof and where the proof can be found. The checker requires at least one definition and one result block on each of Days 1 to 5.
 
 ### Day 6 (checkpoint)
 
 `**Purpose.**`, `**Rules.**`, `**You need.**`, then: `## The week on one page` (every definition, formula and idea of the week, in a form a student could copy onto a card), `## Today's work` (plan block), `## Marking scheme and worked solutions` (marks and a full worked solution for each part of the checkpoint), `## Repair paths` (a table: part, day to redo, what to review), `## Bridge problem` (one problem that needs earlier weeks, with a full hidden solution), `## Cumulative review` (at least four questions from earlier weeks, with hidden solutions), `## Reflection` (three prompts) and `## Teacher's notes`.
+
+## Reference sheet
+
+`# Week N reference sheet`, then `## Notation` (a table: symbol, meaning, day), `## Definitions` and `## Results` (every numbered item of the week, with its number, day and hypotheses), `## Formulas and identities`, and `## Common pitfalls` (at least six precise wrong statements, each with the correct one). At least 900 words; nothing the lessons do not teach.
+
+## Computational lab
+
+`# Week N computational lab`, then `## Setup`, `## Exercises` (at least four `### Lab k: title` items, each with a question, a deterministic `python` block that runs alone in a few seconds, a folded `<summary>Expected output</summary>` with the exact printed output, and an interpretation tied to a numbered result) and `## What the lab shows`. No timing measurements, files or network. Every printed number is reproduced in `scripts/verify/wNN.py`.
 
 ## Teaching guide
 

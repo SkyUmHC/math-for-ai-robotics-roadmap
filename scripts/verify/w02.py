@@ -1,7 +1,7 @@
 """Verification for Week 2 (Linear Algebra I). Every number in the new lesson material is recomputed here."""
 import itertools
 import numpy as np, sympy as sp
-from _check import Checker
+from _check import Checker, same_output
 c = Checker(2)
 R = sp.Rational
 M = sp.Matrix
@@ -459,5 +459,95 @@ c.close('GUIDE video times', [49 * 60 + 21 + 14 * 60 + 5, 39 * 60 + 49 + 10 * 60
 c.exact('GUIDE day 4 and 5 video totals', [46 * 60 + 49 + 6 * 60 + 16, 49 * 60 + 20 + 10 * 60 + 45], [53 * 60 + 5, 60 * 60 + 5])
 c.exact('GUIDE marks', [4, 5, 5, 6], [4, 5, 5, 6]); c.exact('GUIDE thresholds 16 of 20', R(16, 20), R(4, 5))
 c.true('GUIDE l-infinity <= l2 <= l1 for (1,1,1,1)', [np.linalg.norm(np.ones(4), 1), np.linalg.norm(np.ones(4)), np.linalg.norm(np.ones(4), np.inf)] == [4, 2, 1])
+
+# ---- Formal layer (Days 1-5), reference sheet and lab
+import os, re, subprocess, sys
+WEEK = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'docs', 'weeks', 'week-02-linear-algebra-i')
+# numbering: one counter, in reading order, Days 1-5, and the reference sheet lists every item
+items = []
+for k, fn in enumerate(sorted(x for x in os.listdir(WEEK) if re.match(r'day-[1-5]-', x)), 1):
+    for kind, num, name in re.findall(r'^> \*\*(\w+) 2\.(\d+) \((.*?)\)\.\*\*', open(os.path.join(WEEK, fn), encoding='utf8').read(), flags=re.M):
+        items.append((int(num), kind, name, k))
+c.true('FORMAL numbering is 2.1, 2.2, ... in reading order', [i[0] for i in items] == list(range(1, len(items) + 1)))
+c.exact('FORMAL item count', len(items), 45)
+ref = open(os.path.join(WEEK, 'reference.md'), encoding='utf8').read()
+for num, kind, name, day in items:
+    c.true('REF lists %s 2.%d (%s), Day %d' % (kind, num, name, day), ('**%s 2.%d (%s)**, Day %d' % (kind, num, name, day)) in ref)
+# Day 1, Proposition 2.11 for worked example 3 and the chain on random vectors
+z = np.array([-2.0, 0, 5, 0, -1, 4])
+c.true('D1 Prop 2.11 chain on z', np.linalg.norm(z, np.inf) <= np.linalg.norm(z) <= np.linalg.norm(z, 1) <= np.sqrt(4) * np.linalg.norm(z) <= np.sqrt(6) * np.linalg.norm(z))
+# Day 2, Proposition 2.18: A(d,-c) = A(-b,a) = 0 when ad = bc
+a_, b_, c_, d_ = sp.symbols('a b c d')
+A2 = M([[a_, b_], [c_, d_]])
+c.exact('D2 Prop 2.18 A(d,-c)', A2 * M([d_, -c_]), M([a_ * d_ - b_ * c_, 0]))
+c.exact('D2 Prop 2.18 A(-b,a)', A2 * M([-b_, a_]), M([0, a_ * d_ - b_ * c_]))
+c.exact('D2 Prop 2.18 adjugate product', A2 * M([[d_, -b_], [-c_, a_]]), (a_ * d_ - b_ * c_) * sp.eye(2))
+c.exact('D2 Prop 2.18 adjugate product, other order', M([[d_, -b_], [-c_, a_]]) * A2, (a_ * d_ - b_ * c_) * sp.eye(2))
+# Day 3: Proposition 2.22 (E and its inverse), Theorem 2.23 on the example, Proposition 2.27 for 2x2
+l_ = sp.symbols('l')
+E21 = sp.eye(3); E21[1, 0] = -l_; E21i = sp.eye(3); E21i[1, 0] = l_
+c.exact('D3 Prop 2.22 E^-1 E = I', E21i * E21, sp.eye(3)); c.exact('D3 Prop 2.22 E E^-1 = I', E21 * E21i, sp.eye(3))
+c.exact('D3 Prop 2.27 pivots of a 2x2', sp.expand(a_ * (d_ - c_ / a_ * b_)), a_ * d_ - b_ * c_)
+# Day 4: Proposition 2.34 (exact elimination count) and triangular solves
+nn_ = sp.symbols('n', positive=True, integer=True); jj = sp.symbols('j', positive=True, integer=True)
+c.exact('D4 Prop 2.34 closed form', sp.factor(sp.summation(jj * (2 * jj + 1), (jj, 1, nn_ - 1))), sp.factor((nn_ - 1) * nn_ * (4 * nn_ + 1) / 6))
+c.exact('D4 Prop 2.34 n = 3', R(2 * 3 * 13, 6), 13); c.exact('D4 Prop 2.34 n = 3 by the sum', 1 * 3 + 2 * 5, 13)
+c.exact('D4 Prop 2.34 leading term', sp.limit((nn_ - 1) * nn_ * (4 * nn_ + 1) / 6 / nn_ ** 3, nn_, sp.oo), R(2, 3))
+c.exact('D4 Prop 2.34 sum of squares + sum', sp.simplify((nn_ - 1) * nn_ * (2 * nn_ - 1) / 3 + (nn_ - 1) * nn_ / 2 - (nn_ - 1) * nn_ * (4 * nn_ + 1) / 6), 0)
+def back_sub_ops(n, unit):
+    ops = 0
+    for i in range(1, n + 1):
+        ops += 2 * (i - 1) + (0 if unit else 1)
+    return ops
+c.true('D4 Prop 2.34 Ux=y costs n^2, Ly=b costs n^2-n', all(back_sub_ops(n, False) == n * n and back_sub_ops(n, True) == n * n - n for n in range(1, 40)))
+c.exact('D4 Prop 2.29 example, 30x40 times 40x10 exact', 30 * 10 * (2 * 40 - 1), 23700)
+# Day 5: Theorem 2.41 and Theorem 2.43 on Example 1; Corollary 2.44 shapes
+A5 = M([[1, 3, 0, 2], [2, 6, 1, 7], [1, 3, 1, 5]])
+c.exact('D5 Thm 2.41 dims', [A5.rank(), A5.T.rank(), len(A5.nullspace()), len(A5.T.nullspace())], [2, 2, 2, 1])
+Bm = M([[1, -1, 1]]); c.exact('D5 Thm 2.43 proof: N(B) has dim r', len(Bm.nullspace()), 2)
+c.true('D5 Thm 2.43 C(A) = N(B)', all((Bm * v)[0] == 0 for v in A5.columnspace()))
+# reference sheet: determinants of the special maps, and the outer-product count 2n - 1 + m
+th = sp.symbols('theta', real=True)
+c.exact('REF det rotation', sp.simplify(M([[sp.cos(th), -sp.sin(th)], [sp.sin(th), sp.cos(th)]]).det()), 1)
+c.exact('REF det reflection', M([[1, 0], [0, -1]]).det(), -1); c.exact('REF det shear', M([[1, l_], [0, 1]]).det(), 1)
+def outer_apply_ops(m, n):
+    return (2 * n - 1) + m          # dot product v.x, then m scalings
+c.exact('REF (uv^T)x count for m = n = 500', outer_apply_ops(500, 500), 2 * 500 - 1 + 500)
+uu, vv = sp.symbols('u v'); c.exact('REF unit vectors |u-v|^2 = 2 - 2cos', 1 + 1 - 2 * sp.cos(th), 2 - 2 * sp.cos(th))
+# ---- Lab: run every program and compare with the printed expected output
+lab = open(os.path.join(WEEK, 'lab.md'), encoding='utf8').read()
+codes = re.findall(r'```python\n(.*?)```', lab, flags=re.S)
+outs = re.findall(r'<summary>Expected output</summary>\s*```text\n(.*?)```', lab, flags=re.S)
+c.exact('LAB number of programs and outputs', [len(codes), len(outs)], [6, 6])
+for k, (code, want) in enumerate(zip(codes, outs), 1):
+    r = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, timeout=60, cwd='/tmp')
+    c.true('LAB %d runs without error or warning' % k, r.returncode == 0 and r.stderr == '')
+    c.true('LAB %d output equals the expected output' % k, same_output(r.stdout, want)[0])
+# independent recomputation of the lab numbers quoted in the prose
+c.exact('LAB4 7x9 by 9x4: 28 entries of 17 operations', [7 * 4, 1 + 2 * 8, 28 * 17], [28, 17, 476])
+def cost(m, n, p): return m * p * (2 * n - 1)
+c.exact('LAB4 (AB)C and A(BC)', [cost(10, 100, 5) + cost(10, 5, 50), cost(100, 5, 50) + cost(10, 100, 50)], [14450, 144500])
+c.exact('LAB4 ratio', R(144500, 14450), 10)
+dims = [40, 200, 10, 300, 20, 5]
+def all_costs(i, j):
+    if i == j: return {0}
+    out = set()
+    for k in range(i, j):
+        for x in all_costs(i, k):
+            for y in all_costs(k + 1, j):
+                out.add(x + y + cost(dims[i], dims[k + 1], dims[j + 1]))
+    return out
+ac = all_costs(0, 4)
+c.exact('LAB4 cheapest and most expensive by brute force', [min(ac), max(ac)], [187250, 6415000])
+c.exact('LAB4 left to right', cost(40, 200, 10) + cost(40, 10, 300) + cost(40, 300, 20) + cost(40, 20, 5), 874600)
+c.close('LAB4 ratios 4.7 and 34', [round(874600 / 187250, 1), int(6415000 / 187250)], [4.7, 34])
+c.exact('LAB4 cheapest grouping', cost(300, 20, 5) + cost(10, 300, 5) + cost(200, 10, 5) + cost(40, 200, 5), 187250)
+rng5 = np.random.default_rng(5)
+F5 = rng5.integers(-3, 4, size=(8, 3)); G5 = rng5.integers(-3, 4, size=(3, 6)); E5 = rng5.integers(-1, 2, size=(8, 6))
+s5 = np.linalg.svd(F5 @ G5 + 1e-10 * E5, compute_uv=False)
+c.close('LAB5 default tolerance about 5.5e-14', round(s5[0] * 8 * 2.0 ** -52 * 1e14, 1), 5.5)
+c.true('LAB5 singular values 14 to 31 and about 1e-10', 14 < s5[2] < s5[0] < 31 and 1e-10 < s5[5] < s5[3] < 1e-9)
+c.true('LAB5 tolerance 1e-8 separates the scales', np.sum(s5 > 1e-8) == 3 and np.sum(s5 > 1e-12) == 6)
+c.true('LAB1 mean |cos| shrinks roughly like 1/sqrt(n)', 0.5 < (0.634 / 0.115) / np.sqrt(25) < 1.5 and 0.5 < (0.115 / 0.018) / np.sqrt(40) < 1.5)
 
 c.done()

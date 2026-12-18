@@ -49,3 +49,28 @@ class Checker:
                 print('  -', f)
             sys.exit(1)
         print('week %02d: %d checks passed' % (self.week, self.n))
+
+
+_NUM = r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?'
+
+def same_output(got, want):
+    """Compare a program's printed output with its documented output.
+
+    The text between numbers must match exactly. Numbers must agree to a relative 1e-3 (the last
+    printed digit may round differently), except values below 1e-6 in size: those are rounding-level
+    results that depend on the floating-point library, so only their sign and order of magnitude
+    (within a factor of 30) must agree. Returns (ok, reason)."""
+    import math, re
+    g, w = got.strip(), want.strip()
+    if re.split(_NUM, g) != re.split(_NUM, w):
+        return False, 'text differs'
+    for a, b in zip(re.findall(_NUM, g), re.findall(_NUM, w)):
+        x, y = float(a), float(b)
+        if x == y:
+            continue
+        if abs(y) < 1e-6:
+            if x == 0 or y == 0 or (x > 0) != (y > 0) or abs(math.log10(abs(x) / abs(y))) > math.log10(30):
+                return False, '%s vs %s' % (a, b)
+        elif abs(x - y) > 1e-3 * abs(y):
+            return False, '%s vs %s' % (a, b)
+    return True, ''

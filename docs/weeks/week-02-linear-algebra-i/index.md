@@ -14,6 +14,8 @@
 | 5 | [Subspaces, Rank, and the Four Fundamental Subspaces](day-5-subspaces-rank-and-the-four-fundamental-subspaces.md) | Lesson |
 | 6 | [Linear Algebra I Checkpoint](day-6-linear-algebra-i-checkpoint.md) | Closed-notes checkpoint |
 
+Also this week: the [reference sheet](reference.md) (notation, definitions, results and formulas on one page) and the [computational lab](lab.md) (numerical experiments with checked output).
+
 For the teacher: [Week 2 teaching guide](teaching-guide.md), with the session plans, misconceptions, pacing and how to mark the checkpoint.
 <!-- site:end -->
 

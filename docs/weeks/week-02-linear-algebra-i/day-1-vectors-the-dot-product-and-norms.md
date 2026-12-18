@@ -26,28 +26,49 @@ Nearly everything in linear algebra is built from linear combinations.
 
 ### 2. The dot product
 
-The dot product of $u,v\in\mathbb{R}^n$ is the number
-$$u\cdot v=u^\top v=\sum_{i=1}^{n}u_iv_i=u_1v_1+u_2v_2+\dots+u_nv_n.$$
+> **Definition 2.1 (Dot product).** For $u,v\in\mathbb{R}^n$, the dot product (or inner product) of $u$ and $v$ is the real number
+>
+> $$u\cdot v=u^\top v=\sum_{i=1}^{n}u_iv_i=u_1v_1+u_2v_2+\dots+u_nv_n.$$
+
 Multiply entry by entry, then add. For $u=(2,1,3)^\top$ and $v=(1,-2,4)^\top$:
 $$u\cdot v=2\cdot1+1\cdot(-2)+3\cdot4=12.$$
-It has three properties you will use constantly, each immediate from the formula: $u\cdot v=v\cdot u$; it is linear in each slot, $(cu+w)\cdot v=c\,(u\cdot v)+w\cdot v$; and $u\cdot u=\sum u_i^2\ge0$, with $u\cdot u=0$ only for $u=0$.
+
+> **Proposition 2.2 (Properties of the dot product).** For all $u,v,w\in\mathbb{R}^n$ and $c\in\mathbb{R}$:
+>
+> (a) symmetry, $u\cdot v=v\cdot u$;
+>
+> (b) linearity in each slot, $(cu+w)\cdot v=c\,(u\cdot v)+w\cdot v$;
+>
+> (c) positive definiteness, $u\cdot u\ge0$, with $u\cdot u=0$ if and only if $u=0$.
+
+*Proof.* (a) $u_iv_i=v_iu_i$ for each $i$. (b) $\sum_i(cu_i+w_i)v_i=c\sum_iu_iv_i+\sum_iw_iv_i$. (c) $u\cdot u=\sum_iu_i^2$ is a sum of squares of real numbers, so it is $\ge0$, and it is $0$ only if every $u_i=0$. $\square$
 
 *Meaning.* The product $u_iv_i$ is large and positive when the two entries agree in sign and size, and negative when they disagree. So $u\cdot v$ is a score of agreement. When the two vectors are, say, a query and a key, that score is exactly what an attention layer computes; when they are two embeddings, it is one way to rank how alike they are.
 
 ### 3. Length and distance
 
-By Pythagoras the length of $u=(u_1,u_2)$ in the plane is $\sqrt{u_1^2+u_2^2}$, and applying the theorem twice gives the same pattern in $\mathbb{R}^3$. In every dimension the length, or $\ell_2$ norm, is
-$$\lVert u\rVert_2=\sqrt{u\cdot u}=\sqrt{u_1^2+\dots+u_n^2}.$$
-Write $\lVert u\rVert$ for $\lVert u\rVert_2$ when no other norm is in play. For $u=(2,1,3)^\top$: $\lVert u\rVert^2=14$ and $\lVert u\rVert=\sqrt{14}\approx3.742$. The distance between two points is the length of their difference: $u-v=(1,3,-1)^\top$, so the distance from $u$ to $v$ is $\sqrt{11}\approx3.317$. A *unit vector* has length $1$; dividing a nonzero vector by its length gives one, $u/\lVert u\rVert$, which keeps the direction and discards the size.
+By Pythagoras the length of $u=(u_1,u_2)$ in the plane is $\sqrt{u_1^2+u_2^2}$, and applying the theorem twice gives the same pattern in $\mathbb{R}^3$. The definition copies this pattern into every dimension.
+
+> **Definition 2.3 (Euclidean norm, distance, unit vector).** For $u\in\mathbb{R}^n$, the Euclidean norm, or $\ell_2$ norm, is
+>
+> $$\lVert u\rVert_2=\sqrt{u\cdot u}=\sqrt{u_1^2+\dots+u_n^2}.$$
+>
+> The distance between $u,v\in\mathbb{R}^n$ is $\lVert u-v\rVert_2$. A vector with $\lVert u\rVert_2=1$ is a unit vector.
+
+Write $\lVert u\rVert$ for $\lVert u\rVert_2$ when no other norm is in play. The square root exists because $u\cdot u\ge0$ (Proposition 2.2). For $u=(2,1,3)^\top$: $\lVert u\rVert^2=14$ and $\lVert u\rVert=\sqrt{14}\approx3.742$. With $v=(1,-2,4)^\top$, $u-v=(1,3,-1)^\top$, so the distance from $u$ to $v$ is $\sqrt{11}\approx3.317$. Dividing a nonzero vector by its length gives a unit vector, $u/\lVert u\rVert$, which keeps the direction and discards the size; this step is called *normalisation*.
 
 ### 4. The angle between two vectors
 
-Place $u$ and $v$ so they start at the origin, with angle $\theta$ between them. The three points $0$, $u$, $v$ form a triangle with sides $\lVert u\rVert$, $\lVert v\rVert$ and $\lVert u-v\rVert$. The law of cosines (which is Pythagoras corrected by the cosine from Week 1, Day 2) gives
+> **Proposition 2.4 (Dot product and angle).** Let $u,v$ be nonzero vectors of $\mathbb{R}^2$ or $\mathbb{R}^3$, drawn from the origin, and let $\theta\in[0,\pi]$ be the angle between them. Then
+>
+> $$u\cdot v=\lVert u\rVert\,\lVert v\rVert\cos\theta,\qquad \cos\theta=\frac{u\cdot v}{\lVert u\rVert\lVert v\rVert}.$$
+
+*Proof.* The three points $0$, $u$, $v$ form a triangle with sides $\lVert u\rVert$, $\lVert v\rVert$ and $\lVert u-v\rVert$ (if $u$ and $v$ are parallel the triangle is flat and the same formula holds with $\cos\theta=\pm1$). The law of cosines (Pythagoras corrected by the cosine from Week 1, Day 2) gives
 $$\lVert u-v\rVert^2=\lVert u\rVert^2+\lVert v\rVert^2-2\lVert u\rVert\lVert v\rVert\cos\theta.$$
-Expanding the left side with the dot product gives a second expression,
+Expanding the left side with Proposition 2.2 gives a second expression,
 $$\lVert u-v\rVert^2=(u-v)\cdot(u-v)=\lVert u\rVert^2-2\,u\cdot v+\lVert v\rVert^2.$$
-Comparing the two, the squared lengths cancel and what remains is
-$$\boxed{\,u\cdot v=\lVert u\rVert\,\lVert v\rVert\cos\theta,\qquad \cos\theta=\frac{u\cdot v}{\lVert u\rVert\lVert v\rVert}\,}$$
+Comparing the two, the squared lengths cancel and $u\cdot v=\lVert u\rVert\lVert v\rVert\cos\theta$ remains. $\square$
+
 So the sign of $u\cdot v$ is the sign of $\cos\theta$: positive for an acute angle, zero for a right angle, negative for an obtuse one. In particular $u\perp v$ exactly when $u\cdot v=0$, so $(1,2,-1)^\top$ and $(3,-1,1)^\top$ are perpendicular because $3-2-1=0$.
 
 **Worked example 1.** Let $u=(1,2,2)^\top$ and $v=(2,3,6)^\top$. Then $u\cdot v=2+6+12=20$, $\lVert u\rVert=\sqrt{9}=3$ and $\lVert v\rVert=\sqrt{49}=7$. So $\cos\theta=\dfrac{20}{21}\approx0.952$ and $\theta\approx17.8^\circ$. The two vectors point almost the same way, as the numbers suggest.
@@ -56,37 +77,73 @@ So the sign of $u\cdot v$ is the sign of $\cos\theta$: positive for an acute ang
 
 ### 5. The Cauchy-Schwarz inequality
 
-The formula $u\cdot v=\lVert u\rVert\lVert v\rVert\cos\theta$ suggests $\lvert u\cdot v\rvert\le\lVert u\rVert\lVert v\rVert$, because $\lvert\cos\theta\rvert\le1$. That argument is only valid where an angle exists, so here is a proof that needs no angle.
+Proposition 2.4 suggests $\lvert u\cdot v\rvert\le\lVert u\rVert\lVert v\rVert$, because $\lvert\cos\theta\rvert\le1$. That argument is only valid where an angle can be drawn, so here is a proof that needs no angle and works in every dimension.
 
-For any real number $t$, a squared length is not negative:
+> **Theorem 2.5 (Cauchy-Schwarz inequality).** For all $u,v\in\mathbb{R}^n$,
+>
+> $$\lvert u\cdot v\rvert\le\lVert u\rVert\,\lVert v\rVert,$$
+>
+> with equality exactly when one vector is a multiple of the other.
+
+*Proof.* If $v=0$ both sides are $0$ and $v=0\cdot u$, so take $v\neq0$. For any real number $t$, a squared length is not negative:
 $$0\le\lVert u-tv\rVert^2=\lVert u\rVert^2-2t\,(u\cdot v)+t^2\lVert v\rVert^2.$$
-This is a quadratic in $t$ that is never below zero, so it cannot have two different real roots, and its discriminant must be at most zero (take $v\neq0$):
+This is a quadratic in $t$ with positive leading coefficient that is never below zero, so it cannot have two different real roots, and its discriminant must be at most zero:
 $$4(u\cdot v)^2-4\lVert u\rVert^2\lVert v\rVert^2\le0.$$
-Rearranging gives the **Cauchy-Schwarz inequality**
-$$\lvert u\cdot v\rvert\le\lVert u\rVert\,\lVert v\rVert.$$
-Equality means the quadratic touches zero, that is $u=tv$ for some $t$: the vectors are parallel. For worked example 1, $20\le21$, close to equality, as the small angle suggested. For $u=(1,2,2)^\top$ and $2u$: $u\cdot2u=18=3\cdot6$, equality.
+Rearranging and taking square roots gives the inequality. Equality means the discriminant is zero, so the quadratic has a root $t_0$ with $\lVert u-t_0v\rVert=0$, that is $u=t_0v$. Conversely, if $u=t_0v$ then $\lvert u\cdot v\rvert=\lvert t_0\rvert\lVert v\rVert^2=\lVert u\rVert\lVert v\rVert$. $\square$
 
-*A consequence.* The triangle inequality $\lVert u+v\rVert\le\lVert u\rVert+\lVert v\rVert$ follows by expanding $\lVert u+v\rVert^2=\lVert u\rVert^2+2\,u\cdot v+\lVert v\rVert^2\le(\lVert u\rVert+\lVert v\rVert)^2$. Check with the same vectors: $u+v=(3,5,8)^\top$, $\lVert u+v\rVert=\sqrt{98}\approx9.899\le3+7=10$.
+For worked example 1, $20\le21$, close to equality, as the small angle suggested. For $u=(1,2,2)^\top$ and $2u$: $u\cdot2u=18=3\cdot6$, equality.
+
+> **Corollary 2.6 (Triangle inequality).** For all $u,v\in\mathbb{R}^n$, $\lVert u+v\rVert\le\lVert u\rVert+\lVert v\rVert$.
+
+*Proof.* By Proposition 2.2 and Theorem 2.5, $\lVert u+v\rVert^2=\lVert u\rVert^2+2\,u\cdot v+\lVert v\rVert^2\le\lVert u\rVert^2+2\lVert u\rVert\lVert v\rVert+\lVert v\rVert^2=(\lVert u\rVert+\lVert v\rVert)^2$. Both sides are non-negative, so take square roots. $\square$
+
+Check with the same vectors: $u+v=(3,5,8)^\top$, $\lVert u+v\rVert=\sqrt{98}\approx9.899\le3+7=10$.
+
+Theorem 2.5 is what lets the angle formula be used as a definition in $\mathbb{R}^n$, where nothing can be drawn: for nonzero vectors the quotient below always lies in $[-1,1]$, so it is the cosine of exactly one angle in $[0,\pi]$.
+
+> **Definition 2.7 (Angle and orthogonality in $\mathbb{R}^n$).** For nonzero $u,v\in\mathbb{R}^n$, the angle between them is the unique $\theta\in[0,\pi]$ with
+>
+> $$\cos\theta=\frac{u\cdot v}{\lVert u\rVert\,\lVert v\rVert}.$$
+>
+> Vectors $u,v\in\mathbb{R}^n$ (zero allowed) are orthogonal, written $u\perp v$, when $u\cdot v=0$.
+
+The quantity $\cos\theta$ is called the *cosine similarity* of $u$ and $v$.
 
 ### 6. Norms: what counts as a length
 
-Any function $\lVert\cdot\rVert$ that assigns a length to each vector is called a **norm** if it satisfies three rules:
+Length can be measured in more than one way. What every sensible measure shares is fixed by three axioms.
 
-1. *Positivity.* $\lVert x\rVert\ge0$, and $\lVert x\rVert=0$ only when $x=0$.
-2. *Homogeneity.* $\lVert c\,x\rVert=\lvert c\rvert\,\lVert x\rVert$ for every number $c$.
-3. *Triangle inequality.* $\lVert x+y\rVert\le\lVert x\rVert+\lVert y\rVert$.
+> **Definition 2.8 (Norm).** A norm on $\mathbb{R}^n$ is a function $x\mapsto\lVert x\rVert$ from $\mathbb{R}^n$ to $\mathbb{R}$ such that for all $x,y\in\mathbb{R}^n$ and $c\in\mathbb{R}$:
+>
+> (N1) positivity, $\lVert x\rVert\ge0$, and $\lVert x\rVert=0$ only when $x=0$;
+>
+> (N2) homogeneity, $\lVert c\,x\rVert=\lvert c\rvert\,\lVert x\rVert$;
+>
+> (N3) triangle inequality, $\lVert x+y\rVert\le\lVert x\rVert+\lVert y\rVert$.
 
-The Euclidean norm passes by Section 5. Three more are in daily use.
-$$\lVert x\rVert_1=\sum_i\lvert x_i\rvert,\qquad \lVert x\rVert_\infty=\max_i\lvert x_i\rvert,\qquad \lVert x\rVert_0=\#\{i:x_i\neq0\}.$$
-The $\ell_1$ norm adds absolute values (the walking distance in a city of square blocks). The $\ell_\infty$ norm is the largest single entry. The $\ell_0$ count is the number of nonzero entries.
+The Euclidean norm satisfies all three: (N1) is Proposition 2.2(c), (N2) is $\sqrt{c^2\,x\cdot x}=\lvert c\rvert\lVert x\rVert$, and (N3) is Corollary 2.6. Three more measures are in daily use.
 
-*The $\ell_1$ norm is a norm.* Rules 1 and 2 are immediate. For rule 3, $\lvert x_i+y_i\rvert\le\lvert x_i\rvert+\lvert y_i\rvert$ for each entry, and adding over $i$ gives the claim. The same entry-wise argument works for $\ell_\infty$.
+> **Definition 2.9 ($\ell_1$ norm, $\ell_\infty$ norm, $\ell_0$ count).** For $x\in\mathbb{R}^n$,
+>
+> $$\lVert x\rVert_1=\sum_{i=1}^n\lvert x_i\rvert,\qquad \lVert x\rVert_\infty=\max_{1\le i\le n}\lvert x_i\rvert,\qquad \lVert x\rVert_0=\#\{i:x_i\neq0\}.$$
 
-*The $\ell_0$ count is not a norm.* Take any $x\neq0$ and $c=2$. Then $2x$ has the same nonzero entries as $x$, so $\lVert2x\rVert_0=\lVert x\rVert_0$, but rule 2 demands $2\lVert x\rVert_0$. Homogeneity fails. The name "$\ell_0$ norm" is common, but it is a count. It still matters: the number of nonzero weights in a pruned network is its $\ell_0$ count.
+The $\ell_1$ norm adds absolute values (the walking distance in a city of square blocks, also called the *Manhattan* or *taxicab* norm). The $\ell_\infty$ norm, the *maximum norm*, is the largest single entry in absolute value. The $\ell_0$ count is the number of nonzero entries, also called the *support size* of $x$.
 
-**Worked example 3.** Let $z=(-2,0,5,0,-1,4)^\top$. Then $\lVert z\rVert_0=4$, $\lVert z\rVert_1=2+5+1+4=12$, $\lVert z\rVert_2=\sqrt{4+25+1+16}=\sqrt{46}\approx6.782$ and $\lVert z\rVert_\infty=5$. Notice
-$$\lVert z\rVert_\infty\le\lVert z\rVert_2\le\lVert z\rVert_1.$$
-This is always true. The first inequality holds because the largest entry squared is one of the terms of $\sum x_i^2$. The second holds because $(\sum\lvert x_i\rvert)^2=\sum x_i^2+(\text{cross terms}\ge0)\ge\sum x_i^2$. A further bound uses Cauchy-Schwarz on the vector of absolute values and a vector of ones on the nonzero positions: $\lVert x\rVert_1\le\sqrt{\lVert x\rVert_0}\,\lVert x\rVert_2$. Here $12\le\sqrt4\cdot6.782=13.56$.
+> **Proposition 2.10 (Which of these are norms).** $\lVert\cdot\rVert_1$ and $\lVert\cdot\rVert_\infty$ are norms on $\mathbb{R}^n$. For $n\ge1$, the $\ell_0$ count is not a norm: it satisfies (N1) and (N3) but not (N2).
+
+*Proof.* For $\ell_1$, (N1) and (N2) are immediate from $\lvert cx_i\rvert=\lvert c\rvert\lvert x_i\rvert$. For (N3), $\lvert x_i+y_i\rvert\le\lvert x_i\rvert+\lvert y_i\rvert$ for each entry, and adding over $i$ gives the claim. For $\ell_\infty$ the same entry-wise inequality gives $\lvert x_i+y_i\rvert\le\lVert x\rVert_\infty+\lVert y\rVert_\infty$ for every $i$, so the largest left side obeys it too. For $\ell_0$: a sum can be nonzero only where at least one summand is, which gives (N3), and (N1) is clear. Now take any $x\neq0$ and $c=2$. Then $2x$ has the same nonzero entries as $x$, so $\lVert2x\rVert_0=\lVert x\rVert_0$, while (N2) demands $2\lVert x\rVert_0\neq\lVert x\rVert_0$. $\square$
+
+The name "$\ell_0$ norm" is common, but it is a count. It still matters: the number of nonzero weights in a pruned network is its $\ell_0$ count.
+
+**Worked example 3.** Let $z=(-2,0,5,0,-1,4)^\top$. Then $\lVert z\rVert_0=4$, $\lVert z\rVert_1=2+5+1+4=12$, $\lVert z\rVert_2=\sqrt{4+25+1+16}=\sqrt{46}\approx6.782$ and $\lVert z\rVert_\infty=5$. Notice $\lVert z\rVert_\infty\le\lVert z\rVert_2\le\lVert z\rVert_1$. This is no accident.
+
+> **Proposition 2.11 (Comparison of norms).** For every $x\in\mathbb{R}^n$,
+>
+> $$\lVert x\rVert_\infty\le\lVert x\rVert_2\le\lVert x\rVert_1\le\sqrt{\lVert x\rVert_0}\,\lVert x\rVert_2\le\sqrt n\,\lVert x\rVert_2.$$
+
+*Proof.* The first inequality holds because the largest entry squared is one of the non-negative terms of $\sum x_i^2$. The second holds because $(\sum\lvert x_i\rvert)^2=\sum x_i^2+(\text{cross terms}\ge0)\ge\sum x_i^2$. For the third, let $s$ be the vector with $s_i=1$ where $x_i\neq0$ and $s_i=0$ elsewhere, and let $a$ be the vector of absolute values $\lvert x_i\rvert$. Then $\lVert x\rVert_1=a\cdot s\le\lVert a\rVert_2\lVert s\rVert_2=\lVert x\rVert_2\sqrt{\lVert x\rVert_0}$ by Theorem 2.5. The last holds because $\lVert x\rVert_0\le n$. $\square$
+
+For $z$: $12\le\sqrt4\cdot6.782=13.56$.
 
 ### 7. The shape of the unit balls
 
@@ -240,6 +297,6 @@ A score $q^\top k$ is the dot product inside every attention layer (Inf), and th
 
 ## Go further
 
-- Prove $\lVert x\rVert_1\le\sqrt n\,\lVert x\rVert_2$ for $x\in\mathbb{R}^n$ and find when equality holds. (Use Cauchy-Schwarz with the vector of ones.)
+- For each inequality of Proposition 2.11, find exactly when equality holds. (For $\lVert x\rVert_1\le\sqrt n\,\lVert x\rVert_2$, use the equality case of Theorem 2.5 with the vector of ones.)
 - Draw the set $\{x:\lVert x\rVert_p=1\}$ in the plane for $p=\tfrac12$, $1$, $2$ and $4$, using the formula $\left(\sum\lvert x_i\rvert^p\right)^{1/p}$. For which $p$ does the set stop being convex? Compare with W02V2.
 - Read VMLS exercise 3.5 (W02R1) and say which parts you can now solve.

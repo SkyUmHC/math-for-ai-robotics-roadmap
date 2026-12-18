@@ -1,7 +1,7 @@
 """Verification for Week 1. Every number in the new lesson material is recomputed here."""
 import math, cmath
 import numpy as np, sympy as sp
-from _check import Checker
+from _check import Checker, same_output
 c = Checker(1)
 R = sp.Rational
 x, y = sp.symbols('x y')
@@ -430,4 +430,69 @@ c.exact('TG day 5 video total W01V12', (6 * 60 + 37) + (17 * 60 + 21) + (6 * 60 
 c.exact('TG day 4 video total (V9 + V10 + V11 segment of 14 + V2)', (3 * 60 + 11) + (4 * 60 + 7) + 14 * 60 + (33 * 60), 54 * 60 + 18)
 c.exact('TG day 3 video total (V6 + V7)', (10 * 60 + 55) + (4 * 60 + 53), 15 * 60 + 48)
 
+# ---- Formal layer (definitions and results 1.1 to 1.48) and reference sheet
+c.close('D1 Def 1.6 e = 2.71828', math.e, 2.71828, 1e-5)
+c.true('D1 smallest subnormal double is 2^-1074', 2.0 ** -1074 > 0 and 2.0 ** -1074 / 2 == 0.0 and 2.0 ** -1074 == np.nextafter(0.0, 1.0))
+c.true('D1 Cor 1.9 log_a b nonzero for b != 1', abs(math.log(3) / math.log(2)) > 0)
+al, be = sp.symbols('alpha beta', real=True)
+chord_l = sp.expand((sp.cos(al) - sp.cos(be)) ** 2 + (sp.sin(al) - sp.sin(be)) ** 2)
+chord_r = sp.expand((sp.cos(al - be) - 1) ** 2 + sp.sin(al - be) ** 2)
+c.exact('D2 Thm 1.17 chord left side', sp.simplify(chord_l - (2 - 2 * (sp.cos(al) * sp.cos(be) + sp.sin(al) * sp.sin(be)))), 0)
+c.exact('D2 Thm 1.17 chord right side', sp.simplify(chord_r - (2 - 2 * sp.cos(al - be))), 0)
+c.exact('D2 Thm 1.17 sine via cos(pi/2 - x)', sp.simplify(sp.cos((sp.pi / 2 - al) - be) - (sp.sin(al) * sp.cos(be) + sp.cos(al) * sp.sin(be))), 0)
+c.exact('D2 Cor 1.18 sin 2theta', sp.simplify(sp.sin(2 * th) - 2 * sp.sin(th) * sp.cos(th)), 0)
+c.exact('D2 Prop 1.14 reflection in y = x', sp.simplify(sp.sin(sp.pi / 2 - th) - sp.cos(th)), 0)
+c.close('D2 Prop 1.16 sin x = -0.3 solutions in [0, 2pi)', sorted(v % (2 * math.pi) for v in (math.asin(-0.3), math.pi - math.asin(-0.3))),
+        sorted(float(v) for v in sp.solveset(sp.sin(x) + R(3, 10), x, sp.Interval.Ropen(0, 2 * pi))))
+rr, NN = sp.symbols('r N')
+c.exact('D4 Thm 1.34 error term', sp.simplify(1 / (1 - rr) - (rr ** NN - 1) / (rr - 1) - rr ** NN / (1 - rr)), 0)
+bb, kk = sp.symbols('b k', positive=True)
+c.exact('D4 Prop 1.36 max k-digit value', sp.simplify((bb - 1) * (bb ** kk - 1) / (bb - 1)), bb ** kk - 1)
+c.true('D4 Prop 1.36 all 3-digit base-5 strings lie in 0..124', max(int(''.join(s), 5) for s in itertools.product('01234', repeat=3)) == 5 ** 3 - 1)
+c.exact('D5 Prop 1.41 discriminant of z^2-2z+5', 4 - 20, -16)
+c.exact('D5 Prop 1.41 formula', sp.Matrix(sorted(sp.solve(x ** 2 - 2 * x + 5, x), key=lambda v: sp.im(v))),
+        sp.Matrix([(2 - I * sp.sqrt(16)) / 2, (2 + I * sp.sqrt(16)) / 2]))
+c.exact('D5 Prop 1.40 1/w = conj(w)/|w|^2', sp.simplify(1 / (3 + 4 * I) - (3 - 4 * I) / 25), 0)
+c.exact('D5 Prop 1.46 e^{i t} e^{-i t} = 1', sp.simplify(sp.expand_complex(sp.exp(I * th) * sp.exp(-I * th))), 1)
+c.true('D5 Cor 1.48 omega != 1 for n >= 2', all(abs(cmath.exp(2j * math.pi / n_) - 1) > 1e-3 for n_ in range(2, 100)))
+# reference sheet numbers
+c.close('REF ln 5 and ln 6', [math.log(5), math.log(6)], [1.6094, 1.7918], 1e-4)
+c.true('REF eps and u', np.finfo(float).eps == 2.0 ** -52 and 1.0 + 2.0 ** -53 == 1.0 and 1.0 + 2.0 ** -52 > 1.0)
+c.exact('REF arg(-1-i)', sp.arg(-1 - I), -3 * sp.pi / 4)
+c.exact('REF special values', sp.Matrix([sp.cos(pi / 6), sp.sin(pi / 6), sp.cos(pi / 4)]), sp.Matrix([sp.sqrt(3) / 2, R(1, 2), sp.sqrt(2) / 2]))
+c.exact('REF c b^x = d solution', sp.simplify(sp.Symbol('c', positive=True) * sp.Symbol('b', positive=True) ** (sp.log(sp.Symbol('d', positive=True) / sp.Symbol('c', positive=True)) / sp.log(sp.Symbol('b', positive=True)))), sp.Symbol('d', positive=True))
+c.exact('REF rotation formula', sp.simplify(sp.re(rot) - (xx * sp.cos(th) - yy * sp.sin(th))), 0)
+
+# ---- Lab: run every program in lab.md and compare its output with the Expected output block
+import os, re, subprocess, sys
+from fractions import Fraction
+lab = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'weeks',
+                        'week-01-foundations-and-notation', 'lab.md'), encoding='utf8').read()
+progs = re.findall(r'```python\n(.*?)```', lab, flags=re.S)
+outs = re.findall(r'<summary>Expected output</summary>\s*```text\n(.*?)```', lab, flags=re.S)
+c.true('LAB six programs with six expected outputs', len(progs) == len(outs) == 6)
+for k, (pr, ex) in enumerate(zip(progs, outs), 1):
+    r = subprocess.run([sys.executable, '-I', '-c', pr], capture_output=True, text=True, timeout=60, cwd='/tmp')
+    c.true('LAB %d runs' % k, r.returncode == 0)
+    c.true('LAB %d output matches the Expected output block' % k, same_output(r.stdout, ex)[0])
+# independent recomputation of the printed values
+c.true('LAB1 eps = 2^-52, spacing at 1024 = 2^-42, (0.1+0.2)-0.3 = 2^-54',
+       np.finfo(float).eps == 2.0 ** -52 and np.spacing(1024.0) == 2.0 ** -42 and (0.1 + 0.2) - 0.3 == 2.0 ** -54)
+c.close('LAB2 log-sum-exp', -1000 + math.log(1 + math.exp(-1) + math.exp(-2)), -999.592394, 1e-6)
+c.close('LAB2 shifted sum', 1 + math.exp(-1) + math.exp(-2), 1.503215, 1e-6)
+c.true('LAB2 e^-1000 underflows', math.exp(-1000) == 0.0 and -1000 < math.log(2.0 ** -1074))
+for r_, s11, e11 in [(R(1, 3), 1.49999153, 8.468e-06), (-R(1, 2), 0.66699219, -3.255e-04), (R(9, 10), 6.86189404, 3.138)]:
+    S11 = sum(r_ ** n_ for n_ in range(11))
+    c.close('LAB3 S_11 r=%s' % r_, float(S11), s11, 1e-8)
+    c.close('LAB3 error r=%s' % r_, float(1 / (1 - r_) - S11), e11, 1e-3)
+    c.exact('LAB3 error ratio r=%s' % r_, (1 / (1 - r_) - S11) / (1 / (1 - r_) - sum(r_ ** n_ for n_ in range(10))), r_)
+c.true('LAB3 N = 153', min(N_ for N_ in range(1, 400) if R(9, 10) ** N_ / R(1, 10) < R(1, 10 ** 6)) == 153)
+c.close('LAB3 errors at 152 and 153', [0.9 ** 152 / 0.1, 0.9 ** 153 / 0.1], [1.109e-06, 9.979e-07], 1e-3)
+c.true('LAB4 conversions', bin(77) == '0b1001101' and hex(255) == '0xff' and int('1' * 8, 2) == 255)
+c.true('LAB4 stored 0.1', Fraction(0.1) == Fraction(3602879701896397, 2 ** 55) and Fraction(0.1) - Fraction(1, 10) == Fraction(1, 180143985094819840)
+       and 180143985094819840 == 10 * 2 ** 54 and (Fraction(0.1) - Fraction(1, 10)) / Fraction(1, 10) == Fraction(1, 2 ** 54))
+c.true('LAB4 first 20 bits of 0.1', format(int(Fraction(1, 10) * 2 ** 20), '020b') == '00011001100110011001')
+w8 = [sp.exp(2 * sp.pi * I * j_ / 8) for j_ in range(8)]
+c.true('LAB5 sums of k-th powers of 8th roots', [sp.simplify(sp.expand_complex(sum(w_ ** k_ for w_ in w8))) for k_ in range(17)] == [8 if k_ % 8 == 0 else 0 for k_ in range(17)])
+c.true('LAB6 counts', 2 ** 6 == 64 and 64 ** 2 == 4096)
 c.done()

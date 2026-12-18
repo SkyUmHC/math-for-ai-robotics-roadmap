@@ -16,32 +16,60 @@
 
 ### 1. Subspaces
 
-A **subspace** of $\mathbb{R}^n$ is a set $S$ of vectors with three properties: it contains $0$; if $u,v\in S$ then $u+v\in S$; if $u\in S$ and $c$ is a number then $cu\in S$. Together the last two say that every linear combination of vectors of $S$ stays in $S$.
+> **Definition 2.35 (Subspace, span).** A subspace of $\mathbb{R}^n$ is a set $S\subseteq\mathbb{R}^n$ such that
+>
+> (S1) $0\in S$;
+>
+> (S2) if $u,v\in S$ then $u+v\in S$ (closed under addition);
+>
+> (S3) if $u\in S$ and $c\in\mathbb{R}$ then $cu\in S$ (closed under scalar multiplication).
+>
+> The span of $v_1,\dots,v_k\in\mathbb{R}^n$ is the set $\operatorname{span}\{v_1,\dots,v_k\}$ of all linear combinations $c_1v_1+\dots+c_kv_k$ with $c_i\in\mathbb{R}$.
+
+Together (S2) and (S3) say that every linear combination of vectors of $S$ stays in $S$.
 
 Subspaces of $\mathbb{R}^3$ are exactly: the point $\{0\}$, the lines through the origin, the planes through the origin, and $\mathbb{R}^3$ itself. Examples that are *not* subspaces show why each rule is needed. The plane $x+y+z=1$ misses $0$. The first quadrant of $\mathbb{R}^2$ is closed under addition but not under multiplication by $-1$. The union of the two axes of $\mathbb{R}^2$ contains $e_1$ and $e_2$ but not $e_1+e_2$. The plane $x+y+z=0$, by contrast, is a subspace: if both $u$ and $v$ have entries summing to zero, so do $u+v$ and $cu$.
 
-The **span** of vectors $v_1,\dots,v_k$ is the set of all their linear combinations. It is always a subspace, because a combination of combinations is a combination.
+A span is always a subspace, because a combination of combinations is a combination (and $0$ is the combination with all $c_i=0$).
 
 ### 2. The column space and the null space
 
-Every matrix $A$ carries two subspaces.
+Every matrix $A$ carries two subspaces, and its transpose $A^\top$ (the $n\times m$ matrix with $(A^\top)_{ij}=a_{ji}$) carries two more.
 
-The **column space** $C(A)$ is the span of the columns of $A$. By the column picture of Day 2 it is the set of all outputs $\{Ax\}$, so it lives in $\mathbb{R}^m$, and
-$$Ax=b\ \text{ has a solution}\iff b\in C(A).$$
+> **Definition 2.36 (The four fundamental subspaces).** Let $A$ be an $m\times n$ real matrix.
+>
+> - The column space $C(A)=\operatorname{span}\{a_1,\dots,a_n\}\subseteq\mathbb{R}^m$ is the span of the columns.
+> - The null space (or kernel) $N(A)=\{x\in\mathbb{R}^n:Ax=0\}$.
+> - The row space $C(A^\top)\subseteq\mathbb{R}^n$ is the span of the rows (as column vectors).
+> - The left null space $N(A^\top)=\{y\in\mathbb{R}^m:A^\top y=0\}=\{y:y^\top A=0\}$.
 
-The **null space** $N(A)=\{x:Ax=0\}$ lives in $\mathbb{R}^n$. It is a subspace: if $Ax=0$ and $Ay=0$ then $A(x+y)=0$ and $A(cx)=0$. It is the set of inputs the matrix destroys.
+Today starts with the first two; the other two are the same constructions applied to $A^\top$ and return in Section 5.
 
-Together they describe all solutions. *If $x_p$ is one solution of $Ax=b$, every solution is $x_p+x_n$ with $x_n\in N(A)$.* Proof: $A(x_p+x_n)=b+0=b$; and if $Ax=b$ then $A(x-x_p)=0$, so $x-x_p\in N(A)$. So a system with a nonzero null space has infinitely many solutions whenever it has one, and the null space gives their shape.
+> **Proposition 2.37 (Solvability and the structure of solutions).** Let $A$ be $m\times n$ and $b\in\mathbb{R}^m$.
+>
+> (a) $C(A)$ is the set of all outputs $\{Ax:x\in\mathbb{R}^n\}$, and $C(A)$ and $N(A)$ are subspaces.
+>
+> (b) $Ax=b$ has a solution if and only if $b\in C(A)$.
+>
+> (c) If $x_p$ is one solution of $Ax=b$, then the set of all solutions is $\{x_p+x_n:x_n\in N(A)\}$.
+
+*Proof.* (a) By Proposition 2.13(b), $Ax=\sum_jx_ja_j$, and as $x$ ranges over $\mathbb{R}^n$ these are exactly the combinations of the columns. $C(A)$ is a span, hence a subspace. For $N(A)$: $A0=0$, and if $Ax=0$ and $Ay=0$ then $A(x+y)=0$ and $A(cx)=0$ by linearity. (b) restates (a). (c) $A(x_p+x_n)=b+0=b$; and if $Ax=b$ then $A(x-x_p)=0$, so $x-x_p\in N(A)$. $\square$
+
+The null space is the set of inputs the matrix destroys, and (c) is the *superposition principle* for linear equations: particular solution plus homogeneous solutions. So a system with a nonzero null space has infinitely many solutions whenever it has one, and the null space gives their shape.
 
 ### 3. Independence, basis, dimension, rank
 
-Vectors $v_1,\dots,v_k$ are **independent** if the only combination $c_1v_1+\dots+c_kv_k=0$ is the one with all $c_i=0$. A **basis** of a subspace is a list of independent vectors that span it: enough to reach everything, with nothing wasted. A subspace has many bases but they all have the same number of vectors (stated here), and that number is the **dimension**. For example $e_1,e_2$ and $(1,1)^\top,(1,-1)^\top$ are both bases of $\mathbb{R}^2$.
+> **Definition 2.38 (Independence, basis, dimension, rank).** Vectors $v_1,\dots,v_k\in\mathbb{R}^n$ are linearly independent if $c_1v_1+\dots+c_kv_k=0$ holds only for $c_1=\dots=c_k=0$. A basis of a subspace $S$ is a list of independent vectors in $S$ whose span is $S$. Every basis of $S$ has the same number of vectors (stated without proof; see W02R5); that number is the dimension $\dim S$, with $\dim\{0\}=0$. The rank of a matrix $A$ is $r=\operatorname{rank}A=\dim C(A)$.
 
-The **rank** $r$ of a matrix is the dimension of its column space. How to find it is the content of the next section.
+A basis is enough to reach everything, with nothing wasted. For example $e_1,e_2$ and $(1,1)^\top,(1,-1)^\top$ are both bases of $\mathbb{R}^2$, and $\dim\mathbb{R}^n=n$ because $e_1,\dots,e_n$ is a basis. How to find the rank is the content of the next section.
 
 ### 4. Reduced echelon form, rank and the null space
 
-Continue the elimination of Day 3 until each pivot is $1$ and has zeros above as well as below it. The result is the **reduced row echelon form** $R$. The pivot columns of $R$ are columns of the identity; the other columns are the free columns.
+Continue the elimination of Day 3 until each pivot is $1$ and has zeros above as well as below it.
+
+> **Definition 2.39 (Reduced row echelon form).** A matrix $R$ is in reduced row echelon form if it is in echelon form (Definition 2.25), every pivot equals $1$, and every other entry in a pivot column is $0$. Every matrix $A$ can be brought to such a form $R$ by elementary row operations (scale each pivot row by $1/\text{pivot}$, then clear above each pivot), and $R$ is uniquely determined by $A$ (uniqueness stated without proof).
+
+The pivot columns of $R$ are columns of the identity; the other columns are the free columns.
 
 **Worked example 1.** Let
 $$A=\begin{pmatrix}1&3&0&2\\2&6&1&7\\1&3&1&5\end{pmatrix}.$$
@@ -49,7 +77,17 @@ Subtract $2R_1$ from $R_2$ and $R_1$ from $R_3$, giving rows $(0,0,1,3)$ and $(0
 $$R=\begin{pmatrix}1&3&0&2\\0&0&1&3\\0&0&0&0\end{pmatrix}.$$
 Pivots sit in columns $1$ and $3$, so the rank is $r=2$; columns $2$ and $4$ are free.
 
-*Why the pivot columns of $A$ are a basis of $C(A)$.* Row operations do not change which combinations of columns equal zero (they do not change the solutions of $Ax=0$, by Day 3). In $R$ the pivot columns are independent and each free column is a combination of them (for example column $2=3\times$ column $1$, column $4=2\times$ column $1+3\times$ column $3$). The same relations hold in $A$. So columns $1$ and $3$ of $A$, namely $(1,2,1)^\top$ and $(0,1,1)^\top$, form a basis of $C(A)$: the dimension is $2$. Check the relation on $A$: $2(1,2,1)+3(0,1,1)=(2,7,5)$, the fourth column.
+The example shows the general pattern, which the next theorem states.
+
+> **Theorem 2.40 (Bases from the reduced form).** Let $A$ be $m\times n$ with reduced row echelon form $R$, and let $R$ have $p$ pivots. Then:
+>
+> (a) the columns of $A$ in the pivot positions form a basis of $C(A)$, so $\operatorname{rank}A=p$, the number of pivots;
+>
+> (b) the special solutions, one for each free column, obtained by setting that free variable to $1$, the other free variables to $0$ and solving $Rx=0$ for the pivot variables, form a basis of $N(A)$, so $\dim N(A)=n-p$.
+
+*Proof.* (a) Row operations do not change the solutions of $Ax=0$ (Lemma 2.20), and a solution $x$ is exactly a list of weights with $\sum_jx_ja_j=0$. So a combination of columns of $A$ is zero exactly when the same combination of columns of $R$ is zero. In $R$ the pivot columns are distinct columns of the identity, so they are independent, and each free column is a combination of them (its entries sit only in pivot rows, since the rows below the last pivot are zero). The same relations hold in $A$. Hence the pivot columns of $A$ are independent, and every free column of $A$ lies in their span, so their span is all of $C(A)$. (b) $Rx=0$ expresses each pivot variable in terms of the free variables, so every solution is determined by its free variables: if the free variables are $t_1,\dots,t_{n-p}$, the solution is $t_1s_1+\dots+t_{n-p}s_{n-p}$, where $s_k$ are the special solutions. So they span $N(A)$. They are independent because $s_k$ has $1$ in the position of the $k$th free variable, where all the others have $0$. $\square$
+
+For Example 1, the relations are column $2=3\times$ column $1$ and column $4=2\times$ column $1+3\times$ column $3$, in $R$ and in $A$. So columns $1$ and $3$ of $A$, namely $(1,2,1)^\top$ and $(0,1,1)^\top$, form a basis of $C(A)$: the dimension is $2$. Check the relation on $A$: $2(1,2,1)+3(0,1,1)=(2,7,5)$, the fourth column.
 
 *The null space.* The free variables $x_2=s$ and $x_4=t$ can be chosen at will; the pivot variables follow from $R$: $x_1=-3s-2t$ and $x_3=-3t$. Set $(s,t)=(1,0)$ and $(0,1)$ to get the two **special solutions**
 $$n_1=(-3,1,0,0)^\top,\qquad n_2=(-2,0,-3,1)^\top,$$
@@ -60,25 +98,42 @@ $$x=\begin{pmatrix}2\\0\\1\\0\end{pmatrix}+s\begin{pmatrix}-3\\1\\0\\0\end{pmatr
 
 ### 5. The four fundamental subspaces
 
-Each $m\times n$ matrix $A$ of rank $r$ has four subspaces.
+> **Theorem 2.41 (Dimensions of the four fundamental subspaces; rank-nullity).** Let $A$ be an $m\times n$ real matrix of rank $r$. Then
+>
+> $$\dim C(A)=r,\qquad \dim C(A^\top)=r,\qquad \dim N(A)=n-r,\qquad \dim N(A^\top)=m-r.$$
+>
+> In particular $\operatorname{rank}A=\operatorname{rank}A^\top$ (row rank equals column rank), and $\operatorname{rank}A+\dim N(A)=n$ (the rank-nullity theorem).
+
+*Proof.* $\dim C(A)=r$ is the definition of rank, and by Theorem 2.40 $r$ is the number of pivots. *Row space.* A row operation replaces rows by combinations of rows and can be reversed (Lemma 2.20), so $A$ and $R$ have the same row space. The nonzero rows of $R$ are independent, since each has a $1$ in a pivot column where all the others have $0$, and there are $r$ of them. So $\dim C(A^\top)=r$. *Null space.* One special solution per free column, and there are $n-r$ free columns (Theorem 2.40(b)). *Left null space.* It is the null space of $A^\top$, which is $n\times m$; its rank is $\dim C(A^\top)=r$, so by the null-space count applied to $A^\top$, $\dim N(A^\top)=m-r$. $\square$
+
+In summary, with bases:
 
 - **Column space $C(A)$.** Lives in $\mathbb{R}^m$. Dimension $r$. A basis is the pivot columns of $A$.
 - **Null space $N(A)$.** Lives in $\mathbb{R}^n$. Dimension $n-r$. A basis is the special solutions.
 - **Row space $C(A^\top)$.** Lives in $\mathbb{R}^n$. Dimension $r$. A basis is the nonzero rows of $R$.
 - **Left null space $N(A^\top)$.** Lives in $\mathbb{R}^m$. Dimension $m-r$. It consists of the vectors $y$ with $y^\top A=0$.
 
-*Why the row space has dimension $r$.* A row operation replaces rows by combinations of rows and can be reversed, so $A$ and $R$ have the same row space. The nonzero rows of $R$ are independent, since each has a $1$ in a pivot column where all the others have $0$, and there are $r$ of them. So the row rank equals the column rank: $r$ in both. In Example 1 the row space has basis $(1,3,0,2)$ and $(0,0,1,3)$.
-
-*Why the null space has dimension $n-r$:* one special solution per free column. *Why the left null space has dimension $m-r$:* it is the null space of $A^\top$, which is $n\times m$ and has rank $r$.
+In Example 1 the row space has basis $(1,3,0,2)$ and $(0,0,1,3)$.
 
 In Example 1 the left null space has dimension $3-2=1$. The relation among rows is row $3=$ row $2-$ row $1$: $(2,6,1,7)-(1,3,0,2)=(1,3,1,5)$. So $y=(1,-1,1)^\top$ satisfies $y^\top A=0$. The left null space tells you which right-hand sides are reachable: if $Ax=b$ then $y^\top b=y^\top Ax=0$, so $b_1-b_2+b_3=0$. For $b=(2,5,3)^\top$: $2-5+3=0$. For $b=(1,1,1)^\top$ the sum is $1$, so there is no solution.
 
 **Perpendicularity.** Two pairs of the subspaces are perpendicular, and the proofs are short.
 
-- *Row space $\perp$ null space.* If $Ax=0$, each row of $A$ has dot product $0$ with $x$, so every combination of rows does too.
-- *Column space $\perp$ left null space.* If $A^\top y=0$ then for any $x$, $(Ax)\cdot y=x^\top A^\top y=0$.
+> **Proposition 2.42 (Orthogonality of the fundamental subspaces).** Let $A$ be $m\times n$. Every vector of the row space $C(A^\top)$ is orthogonal to every vector of $N(A)$, and every vector of $C(A)$ is orthogonal to every vector of $N(A^\top)$. Consequently, if $y\in N(A^\top)$ and $y\cdot b\neq0$, then $Ax=b$ has no solution.
 
-Because the dimensions add up ($r+(n-r)=n$ and $r+(m-r)=m$) and the pairs meet only in $0$, each pair splits its ambient space into two perpendicular pieces (stated here, without a proof of the splitting). Figure 2.8 shows the whole picture for Example 1.
+*Proof.* *Row space $\perp$ null space.* If $Ax=0$, each row of $A$ has dot product $0$ with $x$ (Proposition 2.13(a)), so every combination of rows does too. *Column space $\perp$ left null space.* If $A^\top y=0$ then for any $x$, $(Ax)\cdot y=x^\top A^\top y=x^\top0=0$. For the last claim, if $Ax=b$ had a solution then $b\in C(A)$ and $y\cdot b=0$. $\square$
+
+Because the dimensions add up ($r+(n-r)=n$ and $r+(m-r)=m$) and each pair meets only in $0$ (a vector orthogonal to itself is $0$), each pair splits its ambient space into two perpendicular pieces. The precise statement uses the name *orthogonal complement*: the orthogonal complement $S^\perp$ of a subspace $S\subseteq\mathbb{R}^k$ is the set of all vectors orthogonal to every vector of $S$.
+
+> **Theorem 2.43 (Orthogonal complements).** For every $m\times n$ real matrix $A$,
+>
+> $$N(A)=C(A^\top)^\perp\ \text{in }\mathbb{R}^n,\qquad N(A^\top)=C(A)^\perp\ \text{in }\mathbb{R}^m.$$
+>
+> In particular $Ax=b$ has a solution if and only if $y\cdot b=0$ for every $y\in N(A^\top)$.
+
+*Proof.* $x\in N(A)$ means that every row of $A$ has dot product $0$ with $x$, which by linearity of the dot product is the same as $x$ being orthogonal to every combination of rows, that is to all of $C(A^\top)$. The same argument applied to $A^\top$, whose rows are the columns of $A$, gives $N(A^\top)=C(A)^\perp$. For the last claim, "only if" is Proposition 2.42. For "if", take a basis $y_1,\dots,y_{m-r}$ of $N(A^\top)$ and let $B$ be the $(m-r)\times m$ matrix with rows $y_k^\top$. Its rows are independent, so $\operatorname{rank}B=m-r$ (Theorem 2.41), and by rank-nullity $\dim N(B)=m-(m-r)=r$. Now $C(A)\subseteq N(B)$ by Proposition 2.42, and both have dimension $r$. A subspace contained in another of the same finite dimension equals it (an independent list of $r$ vectors in an $r$-dimensional subspace is a basis of it; stated without proof, see W02R5). So $C(A)=N(B)$, which is the set of $b$ with $y_k\cdot b=0$ for all $k$. $\square$
+
+Figure 2.8 shows the whole picture for Example 1.
 
 ![Two columns of boxes. On the left, R4 contains the row space of dimension 2 and the null space of dimension 2 at a right angle. On the right, R3 contains the column space of dimension 2 and the left null space of dimension 1 at a right angle. An arrow maps the row space onto the column space and the null space to the origin](../../assets/figures/w02/d5-four-subspaces.svg)
 
@@ -86,23 +141,33 @@ Because the dimensions add up ($r+(n-r)=n$ and $r+(m-r)=m$) and the pairs meet o
 
 ### 6. A second example, in three dimensions
 
-**Worked example 2.** Let $A=\begin{pmatrix}1&0\\0&1\\1&2\end{pmatrix}$. Elimination gives two pivots, so $r=2=n$: the columns are independent and $N(A)=\{0\}$. The column space is the plane spanned by $(1,0,1)^\top$ and $(0,1,2)^\top$, which is $\{z=x+2y\}$ in $\mathbb{R}^3$; its dimension is $2$ and the left null space has dimension $3-2=1$. The vector $y=(1,2,-1)^\top$ is perpendicular to both columns ($1+0-1=0$ and $0+2-2=0$), so it spans $N(A^\top)$ and is the normal to the plane. Figure 2.9 shows it.
+**Worked example 2.** Let $A=\begin{pmatrix}1&0\\0&1\\1&2\end{pmatrix}$. Elimination gives two pivots, so $r=2=n$: the columns are independent and $N(A)=\{0\}$. The column space is the plane spanned by $(1,0,1)^\top$ and $(0,1,2)^\top$, which is $\{z=x+2y\}$ in $\mathbb{R}^3$; its dimension is $2$ and the left null space has dimension $3-2=1$. The vector $y=(1,2,-1)^\top$ is perpendicular to both columns ($1+0-1=0$ and $0+2-2=0$), so it lies in $N(A^\top)$; as that space has dimension $1$, the nonzero vector $y$ spans it, and it is the normal to the plane. Figure 2.9 shows it.
 
 ![A tilted plane through the origin spanned by two column vectors, a vector perpendicular to the plane drawn as the left null space, and a point off the plane marking a right-hand side that cannot be reached](../../assets/figures/w02/d5-column-plane.svg)
 
 *Figure 2.9. The column space of $A=\begin{pmatrix}1&0\\0&1\\1&2\end{pmatrix}$ is a plane in $\mathbb{R}^3$; the left null space is the line along its normal $y=(1,2,-1)^\top$. The vector $b=(1,1,1)^\top$ is off the plane.*
 
-Now test two right-hand sides. For $b=(1,1,1)^\top$: $y\cdot b=1+2-1=2\neq0$, so $b\notin C(A)$ and $Ax=b$ has no solution. For $b=(1,1,3)^\top$: $y\cdot b=1+2-3=0$, so $b\in C(A)$, and since $N(A)=\{0\}$ the solution is unique: $x=(1,1)^\top$ (check: $(1,1,1+2)=(1,1,3)$).
+Now test two right-hand sides. For $b=(1,1,1)^\top$: $y\cdot b=1+2-1=2\neq0$, so $b\notin C(A)$ and $Ax=b$ has no solution. For $b=(1,1,3)^\top$: $y\cdot b=1+2-3=0$, so $b\in C(A)$ by Theorem 2.43, and since $N(A)=\{0\}$ the solution is unique: $x=(1,1)^\top$ (check: $(1,1,1+2)=(1,1,3)$).
 
 ### 7. The shape of the answers
 
-The rank decides everything:
+The rank decides everything.
 
-- $r=n$ (full column rank): $N(A)=\{0\}$, so a solution, if it exists, is unique.
-- $r=m$ (full row rank): $C(A)=\mathbb{R}^m$, so $Ax=b$ is solvable for every $b$.
-- $r=m=n$: both, and $A$ is invertible.
+> **Corollary 2.44 (Full rank).** Let $A$ be $m\times n$ of rank $r$ (so $r\le\min(m,n)$).
+>
+> (a) If $r=n$ (full column rank), then $N(A)=\{0\}$, and $Ax=b$ has at most one solution for each $b$.
+>
+> (b) If $r=m$ (full row rank), then $C(A)=\mathbb{R}^m$, and $Ax=b$ has at least one solution for every $b$.
+>
+> (c) If $r=m=n$, then $Ax=b$ has exactly one solution for every $b$, and $A$ is invertible.
 
-A product $uv^\top$ of a column and a row has rank $1$ (every column is a multiple of $u$), and in general the columns of $AB$ are combinations of the columns of $A$, so $\operatorname{rank}(AB)\le\operatorname{rank}A$. A weight matrix written as a product of an $m\times r$ and an $r\times n$ matrix therefore has rank at most $r$; Week 3 uses this for low-rank approximation.
+*Proof.* $r\le n$ because $C(A)$ is spanned by $n$ columns, and $r\le m$ because $r=\dim C(A^\top)$ and the row space is spanned by $m$ rows. (a) $\dim N(A)=n-r=0$ by Theorem 2.41, and then Proposition 2.37(c) leaves at most one solution. (b) $\dim N(A^\top)=m-r=0$, so $N(A^\top)=\{0\}$ and the condition of Theorem 2.43 holds for every $b$. (c) Combine (a) and (b); for a square matrix $r=n$ means $n$ pivots, which is invertibility in the sense of Day 3. $\square$
+
+> **Proposition 2.45 (Rank of products).** Let $A$ be $m\times n$ and $B$ be $n\times p$. Then $\operatorname{rank}(AB)\le\operatorname{rank}A$. For nonzero $u\in\mathbb{R}^m$ and $v\in\mathbb{R}^n$, the outer product $uv^\top$ has rank $1$.
+
+*Proof.* By Proposition 2.30(b) each column of $AB$ is $Ab_j$, which lies in $C(A)$; so $C(AB)\subseteq C(A)$, and a subspace of $C(A)$ has dimension at most $\dim C(A)$ (stated without proof, see W02R5). Column $j$ of $uv^\top$ is $v_ju$, so $C(uv^\top)\subseteq\operatorname{span}\{u\}$, and since some $v_j\neq0$ the column $v_ju$ is a nonzero vector of it; so the column space is exactly the line through $u$. $\square$
+
+A weight matrix written as a product of an $m\times r$ and an $r\times n$ matrix therefore has rank at most $r$; Week 3 uses this for low-rank approximation.
 
 ### 8. Check it by computer
 

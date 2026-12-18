@@ -22,6 +22,8 @@ Write the system as $Ax=b$ with $A$ an $m\times n$ matrix and $m>n$. By Week 2, 
 $$\lVert b-Ax\rVert^2=(b_1-(Ax)_1)^2+\dots+(b_m-(Ax)_m)^2$$
 is as small as possible. This is the **least squares** problem. Squares are used because they are smooth, because large errors are punished more than small ones, and above all because Pythagoras works for them: that is what makes the solution a projection. (Week 10 gives a statistical reason.)
 
+> **Definition 3.6 (Least-squares solution).** Let $A\in\mathbb{R}^{m\times n}$ and $b\in\mathbb{R}^m$. A vector $\hat{x}\in\mathbb{R}^n$ is a least-squares solution of $Ax=b$ if $\lVert b-A\hat{x}\rVert\le\lVert b-Ax\rVert$ for every $x\in\mathbb{R}^n$. The vector $p=A\hat{x}$ is the fitted vector and $e=b-A\hat{x}$ is the residual (or error).
+
 ### 2. A line fit as $Ax=b$
 
 To fit $y=C+Dt$ to points $(t_i,y_i)$, ask that $C+Dt_i=y_i$ for every $i$. The unknowns are $C$ and $D$. The first column of $A$ is all ones (the coefficient of $C$) and the second holds the $t_i$ (the coefficient of $D$). Take the points $(0,1)$, $(1,3)$, $(2,4)$, $(3,8)$:
@@ -36,25 +38,47 @@ Replace the line of Day 1 by the subspace $C(A)$. Every point of $C(A)$ has the 
 
 *Figure 3.2. The least-squares line for the data of Section 2. The vertical segments are the entries of $e$. The dashed competitor $y=1+2t$ has a larger sum of squares.*
 
-**Claim.** $p=A\hat{x}$ is the closest point of $C(A)$ to $b$ if and only if $e$ is perpendicular to every vector of $C(A)$, which happens if and only if $A^\top e=0$.
+"At a right angle to the subspace" needs a name.
 
-*Why the two conditions agree.* The vectors of $C(A)$ are combinations of the columns $a_1,\dots,a_n$. A vector is perpendicular to every combination exactly when it is perpendicular to each column. The $i$th entry of $A^\top e$ is $a_i\cdot e$, so "perpendicular to every column" is $A^\top e=0$.
+> **Definition 3.7 (Orthogonal complement).** Let $W$ be a subspace of $\mathbb{R}^m$. Its orthogonal complement is $W^\perp=\{y\in\mathbb{R}^m:y\cdot w=0\text{ for all }w\in W\}$. It is again a subspace of $\mathbb{R}^m$.
 
-*Why the perpendicular point is the closest.* For any $x$, write $b-Ax=e+A(\hat{x}-x)$. The second piece lies in $C(A)$, so it is perpendicular to $e$, and Pythagoras gives
+> **Lemma 3.8 (The complement of the column space).** For every $A\in\mathbb{R}^{m\times n}$, $C(A)^\perp=N(A^\top)$: a vector $y\in\mathbb{R}^m$ is perpendicular to every vector of $C(A)$ if and only if $A^\top y=0$.
+
+*Proof.* The vectors of $C(A)$ are the combinations $x_1a_1+\dots+x_na_n$ of the columns. If $y$ is perpendicular to each column, then $y\cdot(x_1a_1+\dots+x_na_n)=x_1\,y\cdot a_1+\dots+x_n\,y\cdot a_n=0$, so $y$ is perpendicular to every combination; conversely each column is itself in $C(A)$. The $i$th entry of $A^\top y$ is $a_i\cdot y$, so "perpendicular to every column" is $A^\top y=0$. $\square$
+
+So the left null space of Week 2, Day 5 is exactly the set of directions perpendicular to the column space.
+
+> **Theorem 3.9 (Normal equations).** Let $A\in\mathbb{R}^{m\times n}$ and $b\in\mathbb{R}^m$. Suppose $\hat{x}$ satisfies the normal equations
+>
+> $$A^\top A\,\hat{x}=A^\top b,$$
+>
+> or equivalently $e=b-A\hat{x}\in C(A)^\perp$. Then $\lVert b-Ax\rVert^2=\lVert e\rVert^2+\lVert A(\hat{x}-x)\rVert^2$ for every $x\in\mathbb{R}^n$. Hence $\hat{x}$ is a least-squares solution, a vector $x$ is another least-squares solution if and only if $Ax=A\hat{x}$, and every least-squares solution satisfies the normal equations.
+
+*Proof.* The normal equations say $A^\top(b-A\hat{x})=0$, which by Lemma 3.8 is $e\in C(A)^\perp$. For any $x$, write $b-Ax=e+A(\hat{x}-x)$. The second piece lies in $C(A)$, so it is perpendicular to $e$, and Pythagoras gives
 $$\lVert b-Ax\rVert^2=\lVert e\rVert^2+\lVert A(\hat{x}-x)\rVert^2\;\ge\;\lVert e\rVert^2.$$
-Equality needs $A(\hat{x}-x)=0$. This is Day 1 with a subspace in place of a line.
+Equality holds exactly when $A(\hat{x}-x)=0$, that is, $Ax=A\hat{x}$; and then $A^\top Ax=A^\top A\hat{x}=A^\top b$. $\square$
 
-*The equations.* Put $e=b-A\hat{x}$ into $A^\top e=0$:
+This is Day 1 with a subspace in place of a line. In a box:
 $$\boxed{\,A^\top A\,\hat{x}=A^\top b\,}$$
 These are the **normal equations**; "normal" means perpendicular. The entry $(i,j)$ of $A^\top A$ is $a_i\cdot a_j$ and the $i$th entry of $A^\top b$ is $a_i\cdot b$, so row $i$ says $a_i\cdot(b-A\hat{x})=0$. (Calculus gives the same equations: expand $\lVert b-Ax\rVert^2=b^\top b-2x^\top A^\top b+x^\top A^\top Ax$ and set its gradient to zero. Week 5 proves the gradient formula; the Pythagoras argument above already proves everything we need.)
 
 ### 4. When can you solve them?
 
-**Claim.** If $A^\top Ax=0$ then $Ax=0$.
+Theorem 3.9 says what a solution of the normal equations does; it remains to see that one exists, and when it is unique.
 
-*Proof.* Multiply by $x^\top$: $0=x^\top A^\top Ax=(Ax)^\top(Ax)=\lVert Ax\rVert^2$, so $Ax=0$. $\square$
+> **Lemma 3.10 (Same null space).** For every $A\in\mathbb{R}^{m\times n}$, $N(A^\top A)=N(A)$.
 
-So $A^\top A$ and $A$ have the same null space. If the columns of $A$ are independent, that null space is $\{0\}$, so the $n\times n$ matrix $A^\top A$ (symmetric) has trivial null space and is invertible. Then
+*Proof.* If $Ax=0$ then $A^\top Ax=0$. Conversely, if $A^\top Ax=0$, multiply by $x^\top$: $0=x^\top A^\top Ax=(Ax)^\top(Ax)=\lVert Ax\rVert^2$, so $Ax=0$. $\square$
+
+> **Theorem 3.11 (Existence and uniqueness of least-squares solutions).** Let $A\in\mathbb{R}^{m\times n}$ and $b\in\mathbb{R}^m$.
+>
+> (i) The normal equations have at least one solution. So a least-squares solution exists, and the fitted vector $p=A\hat{x}$ is the same for all of them.
+>
+> (ii) If the columns of $A$ are linearly independent, the symmetric $n\times n$ matrix $A^\top A$ is invertible and the least-squares solution is unique: $\hat{x}=(A^\top A)^{-1}A^\top b$.
+
+*Proof.* (ii) Independent columns mean $N(A)=\{0\}$, so $N(A^\top A)=\{0\}$ by Lemma 3.10. A square matrix with trivial null space is invertible (Week 2, Day 5). (i) By Lemma 3.10 and the dimension count of Week 2, Day 5, $\operatorname{rank}(A^\top A)=n-\dim N(A^\top A)=n-\dim N(A)=\operatorname{rank}A$, and $\operatorname{rank}A=\operatorname{rank}A^\top$ (row rank equals column rank). Each column of $A^\top A$ is $A^\top$ times a column of $A$, so $C(A^\top A)\subseteq C(A^\top)$. A subspace contained in another of the same dimension equals it, so $C(A^\top A)=C(A^\top)$. Since $A^\top b\in C(A^\top)$, the normal equations are solvable. The statement about $p$ is Theorem 3.9. $\square$
+
+With independent columns,
 $$\hat{x}=(A^\top A)^{-1}A^\top b,\qquad p=A(A^\top A)^{-1}A^\top b=Pb,\qquad P=A(A^\top A)^{-1}A^\top.$$
 If the columns are dependent, $A^\top A$ is singular and there are infinitely many $\hat{x}$, all giving the same $p$ (Practice C1).
 
@@ -70,8 +94,11 @@ Then $p=A\hat{x}=(0.7,\,2.9,\,5.1,\,7.3)^\top$ and $e=b-p=(0.3,\,0.1,\,-1.1,\,0.
 
 ### 6. Two consequences worth knowing
 
-- **The residuals sum to zero.** When $A$ has a column of ones, the first entry of $A^\top e=0$ says exactly that.
-- **The line passes through the point of means.** Divide the first normal equation $mC+(\sum t_i)D=\sum y_i$ by $m$: $C+D\bar{t}=\bar{y}$. In Example 1, $\bar{t}=\tfrac32$, $\bar{y}=4$, and $0.7+2.2\cdot1.5=4$.
+> **Corollary 3.12 (Fits with a constant term).** Let $A\in\mathbb{R}^{m\times n}$ have a column of ones, and let $e$ be the residual of a least-squares solution. Then the entries of $e$ sum to zero. For the line fit $y=C+Dt$ to points $(t_i,y_i)$, $i=1,\dots,m$, the fitted line passes through the point of means: $\hat{C}+\hat{D}\,\bar{t}=\bar{y}$, where $\bar{t}=\frac1m\sum t_i$ and $\bar{y}=\frac1m\sum y_i$.
+
+*Proof.* By Theorem 3.9, $A^\top e=0$. The entry of $A^\top e$ that belongs to the column of ones is $\mathbf{1}\cdot e=\sum_i e_i$, so it is zero. For the line fit, that entry of the normal equations reads $m\hat{C}+(\sum t_i)\hat{D}=\sum y_i$; divide by $m$. $\square$
+
+In Example 1, $\bar{t}=\tfrac32$, $\bar{y}=4$, and $0.7+2.2\cdot1.5=4$.
 
 ### 7. Worked example 2: not a line
 
@@ -79,9 +106,15 @@ Let $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$ and $b=(1,2,0)^\top$. The firs
 
 ### 8. The projection matrix
 
-Since $p=Pb$ with $P=A(A^\top A)^{-1}A^\top$, projection onto a column space is again a matrix. It has the Day 1 properties. $P^\top=P$, because $(A^\top A)^{-1}$ is symmetric. And
-$$P^2=A(A^\top A)^{-1}(A^\top A)(A^\top A)^{-1}A^\top=P,$$
-so projecting twice is projecting once. Its rank is $n$ and its trace is $n$ (Day 4 explains the trace). For Example 2, $(A^\top A)^{-1}=\tfrac13\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$ and
+Since $p=Pb$ with $P=A(A^\top A)^{-1}A^\top$, projection onto a column space is again a matrix, and it has the properties of Proposition 3.4.
+
+> **Proposition 3.13 (Projection matrix onto a column space).** Let $A\in\mathbb{R}^{m\times n}$ have independent columns and $P=A(A^\top A)^{-1}A^\top$. Then $Pb$ is the fitted vector $p$ for every $b\in\mathbb{R}^m$, $P^\top=P$ and $P^2=P$; moreover $Pb=b$ for $b\in C(A)$, $Pb=0$ for $b\in C(A)^\perp$, and $\operatorname{rank}P=\operatorname{tr}P=n$.
+
+*Proof.* $Pb=A\hat{x}$ by Theorem 3.11. The inverse of a symmetric matrix is symmetric, since $\big((A^\top A)^{-1}\big)^\top=\big((A^\top A)^\top\big)^{-1}=(A^\top A)^{-1}$; so $P^\top=P$. Next
+$$P^2=A(A^\top A)^{-1}(A^\top A)(A^\top A)^{-1}A^\top=P.$$
+For $b=Ax$, $Pb=A(A^\top A)^{-1}(A^\top A)x=Ax=b$; for $b\in C(A)^\perp$, $A^\top b=0$ by Lemma 3.8, so $Pb=0$. Every column of $P$ lies in $C(A)$ and $PA=A$, so $C(P)=C(A)$ and $\operatorname{rank}P=n$. For the trace use $\operatorname{tr}(XY)=\operatorname{tr}(YX)$ for $X$ of size $m\times n$ and $Y$ of size $n\times m$ (both equal $\sum_{i,j}x_{ij}y_{ji}$): $\operatorname{tr}P=\operatorname{tr}\big((A^\top A)^{-1}A^\top A\big)=\operatorname{tr}I_n=n$. $\square$
+
+So projecting twice is projecting once. For Example 2, $(A^\top A)^{-1}=\tfrac13\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$ and
 $$P=\frac13\begin{pmatrix}2&-1&1\\-1&2&1\\1&1&2\end{pmatrix},\qquad Pb=(0,1,1)^\top=p,\qquad \operatorname{tr}P=2.$$
 The matrix $I-P$ gives the error: $(I-P)b=(1,1,-1)^\top=e$. With one column, $A=a$, everything reduces to Day 1. You rarely form $(A^\top A)^{-1}$ on a computer; Day 3 gives a better route.
 

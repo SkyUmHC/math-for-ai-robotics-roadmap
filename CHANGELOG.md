@@ -2,6 +2,13 @@
 
 All notable changes to the roadmap are listed here, newest first.
 
+## 2.4: 18 December 2026
+
+- Weeks 1 to 3 made more formal: 131 numbered definitions, theorems, propositions, lemmas and corollaries (48 in Week 1, 45 in Week 2, 38 in Week 3) with exact hypotheses, each result followed by its proof or marked as stated without proof.
+- A reference sheet for each week (notation, every numbered definition and result, formulas and identities, common pitfalls) and a computational lab for each week (six numerical experiments per week, for example machine epsilon, log-sum-exp, exact versus numerical rank, matrix-chain costs, normal equations versus QR, classical versus modified Gram-Schmidt, power iteration, Eckart-Young). Every lab is run by the verification scripts and its output compared with the documented output.
+- Corrections found during the upgrade: a circular argument between Week 1 Days 2 and 5 (the angle-addition formulas are now proved on Day 2), an unjustified step in a Week 2 Day 5 example, an imprecise statement about the direction of powers in Week 3 Day 4, and an appeal to determinants in Week 3 Day 3 that the course had not proved.
+- Verification now covers 1,597 checks for Weeks 1 to 3.
+
 ## 2.3: 18 December 2026
 
 - Written lessons for Week 3 (Linear Algebra II): projection, least squares, Gram-Schmidt and QR, eigenvalues including complex eigenvalues and powers, the SVD with low-rank approximation and conditioning, and a closed-notes checkpoint, with a teaching guide and seven figures drawn by code. `scripts/verify/w03.py` recomputes every number (592 checks).

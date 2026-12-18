@@ -26,15 +26,23 @@ Figure 3.5 shows this for $A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}$, which Examp
 
 ### 2. The statement
 
-Every real $m\times n$ matrix $A$ can be written
-$$A=U\Sigma V^\top=\sigma_1u_1v_1^\top+\sigma_2u_2v_2^\top+\dots+\sigma_ru_rv_r^\top,$$
-where $V$ ($n\times n$) and $U$ ($m\times m$) have orthonormal columns, $\Sigma$ is $m\times n$ with $\sigma_1\ge\dots\ge\sigma_r>0$ on its diagonal and zeros elsewhere, and $r=\operatorname{rank}A$. The second form, a sum of $r$ rank-one pieces $\sigma_iu_iv_i^\top$ (outer products, Day 1), is the one we use for approximation. Often only the first $r$ columns of $U$ and $V$ are kept (the "thin" form).
+> **Definition 3.30 (Singular value decomposition).** Let $A\in\mathbb{R}^{m\times n}$. A singular value decomposition (SVD) of $A$ is a factorisation
+>
+> $$A=U\Sigma V^\top=\sigma_1u_1v_1^\top+\sigma_2u_2v_2^\top+\dots+\sigma_ru_rv_r^\top,$$
+>
+> where $U\in\mathbb{R}^{m\times m}$ and $V\in\mathbb{R}^{n\times n}$ are orthogonal matrices with columns $u_i$ and $v_i$, and $\Sigma\in\mathbb{R}^{m\times n}$ has $\sigma_1\ge\sigma_2\ge\dots\ge\sigma_r>0$ in positions $(1,1),\dots,(r,r)$ and zeros elsewhere. The $\sigma_i$ are the singular values (with $\sigma_i=0$ for $r<i\le\min(m,n)$), and $u_i$, $v_i$ are the left and right singular vectors.
+
+The second form, a sum of $r$ rank-one pieces $\sigma_iu_iv_i^\top$ (outer products, Day 1), is the one we use for approximation. Often only the first $r$ columns of $U$ and $V$ are kept (the "thin" form).
 
 ### 3. Where $\sigma_i$, $v_i$, $u_i$ come from
 
-The matrix $A^\top A$ is symmetric, so by Day 4 it has orthonormal eigenvectors $v_1,\dots,v_n$ and real eigenvalues $\lambda_i$. They are not negative: $\lambda_i=v_i^\top A^\top Av_i=\lVert Av_i\rVert^2\ge0$. Define $\sigma_i=\sqrt{\lambda_i}$, so $\sigma_i=\lVert Av_i\rVert$. For $\sigma_i>0$ put $u_i=Av_i/\sigma_i$, a unit vector. These $u_i$ are perpendicular to each other:
+> **Theorem 3.31 (Existence of the SVD).** Every real $m\times n$ matrix $A$ has an SVD. The squares $\sigma_i^2$ are the eigenvalues of $A^\top A$, the $v_i$ are orthonormal eigenvectors of $A^\top A$, $Av_i=\sigma_iu_i$, and the number $r$ of nonzero singular values is $\operatorname{rank}A$.
+
+*Proof.* The matrix $A^\top A$ is symmetric, so by the spectral theorem (Theorem 3.27(iii)) it has orthonormal eigenvectors $v_1,\dots,v_n$ and real eigenvalues $\lambda_1\ge\dots\ge\lambda_n$. They are not negative: $\lambda_i=v_i^\top A^\top Av_i=\lVert Av_i\rVert^2\ge0$. Define $\sigma_i=\sqrt{\lambda_i}$, so $\sigma_i=\lVert Av_i\rVert$. For $\sigma_i>0$ put $u_i=Av_i/\sigma_i$, a unit vector. These $u_i$ are perpendicular to each other:
 $$(Av_i)\cdot(Av_j)=v_i^\top A^\top Av_j=\lambda_j\,v_i\cdot v_j=0\qquad(i\neq j).$$
-By construction $Av_i=\sigma_iu_i$ for all $i$, which in matrix form is $AV=U\Sigma$, and since $V^\top V=I$ this is $A=U\Sigma V^\top$. (Vectors $v_i$ with $\sigma_i=0$ satisfy $Av_i=0$; the extra columns of $U$ are completed to an orthonormal basis. The proof for the general case is the same.) This gives the working rule:
+Vectors $v_i$ with $\sigma_i=0$ satisfy $Av_i=0$; complete $u_1,\dots,u_r$ to an orthonormal basis $u_1,\dots,u_m$ of $\mathbb{R}^m$ (apply Gram-Schmidt to $u_1,\dots,u_r$ followed by the standard basis, dropping zero remainders as in Proposition 3.19). Then $Av_i=\sigma_iu_i$ for all $i$, which in matrix form is $AV=U\Sigma$, and since $VV^\top=I$ (Proposition 3.15(v)) this is $A=U\Sigma V^\top$. Finally, every column of $A=\sum_{i\le r}\sigma_iu_iv_i^\top$ is a combination of $u_1,\dots,u_r$, and each $u_i=A(v_i/\sigma_i)$ lies in $C(A)$; so $u_1,\dots,u_r$ is an orthonormal basis of $C(A)$ and $r=\operatorname{rank}A$. $\square$
+
+This gives the working rule:
 
 > **Singular values are the square roots of the eigenvalues of $A^\top A$.**
 
@@ -56,17 +64,27 @@ $A=\begin{pmatrix}1&0\\0&1\\1&0\end{pmatrix}$ is $3\times2$. $A^\top A=\operator
 
 ### 6. Two ways to measure the size of a matrix
 
-The **spectral norm** is the largest stretch, $\lVert A\rVert_2=\max_{\lVert x\rVert=1}\lVert Ax\rVert$. It equals $\sigma_1$. *Proof.* Write a unit vector as $x=\sum c_iv_i$ with $\sum c_i^2=1$. Then $\lVert Ax\rVert^2=x^\top A^\top Ax=\sum\lambda_ic_i^2\le\lambda_1$, with equality for $x=v_1$. $\square$ (In Example 1: $\lVert Av_1\rVert=2\sqrt2$.)
+> **Definition 3.32 (Spectral norm, Frobenius norm).** For $A\in\mathbb{R}^{m\times n}$, the spectral norm is the largest stretch, $\lVert A\rVert_2=\max_{\lVert x\rVert=1}\lVert Ax\rVert$, and the Frobenius norm is $\lVert A\rVert_F=\big(\sum_{i,j}a_{ij}^2\big)^{1/2}$, the length of $A$ read as one long vector.
 
-The **Frobenius norm** is $\lVert A\rVert_F=\sqrt{\sum_{ij}a_{ij}^2}$, the length of $A$ read as one long vector. Since $\sum_{ij}a_{ij}^2=\operatorname{tr}(A^\top A)$ is the sum of the diagonal of $A^\top A$, and the trace is the sum of the eigenvalues (Day 4), $\lVert A\rVert_F^2=\sigma_1^2+\dots+\sigma_r^2$. This is the second check used above.
+> **Proposition 3.33 (Norms from singular values).** For every $A\in\mathbb{R}^{m\times n}$ with singular values $\sigma_1\ge\dots\ge\sigma_r>0$,
+>
+> $$\lVert A\rVert_2=\sigma_1,\qquad \lVert A\rVert_F^2=\sigma_1^2+\dots+\sigma_r^2.$$
+
+*Proof.* Spectral norm: write a unit vector as $x=\sum c_iv_i$ with $\sum c_i^2=1$ (Proposition 3.15(ii) and (iii)). Then $\lVert Ax\rVert^2=x^\top A^\top Ax=\sum\lambda_ic_i^2\le\lambda_1$, with equality for $x=v_1$; take square roots. Frobenius norm: $\lVert A\rVert_F^2$ is the sum of the squared lengths of the columns of $A$. Multiplying on the left by an orthogonal matrix keeps each column length (Proposition 3.15(iii)), and $\lVert A^\top\rVert_F=\lVert A\rVert_F$. So $\lVert U\Sigma V^\top\rVert_F=\lVert\Sigma V^\top\rVert_F=\lVert V\Sigma^\top\rVert_F=\lVert\Sigma^\top\rVert_F$, whose square is $\sum\sigma_i^2$. $\square$
+
+In Example 1, $\lVert Av_1\rVert=2\sqrt2=\sigma_1$, and the Frobenius identity is the second check used above.
 
 ### 7. Low-rank approximation and Eckart-Young
 
 Keep only the first $k$ pieces of the sum:
 $$A_k=\sigma_1u_1v_1^\top+\dots+\sigma_ku_kv_k^\top\quad(\text{rank }k).$$
-**Eckart-Young theorem (stated, not proved here).** Among all matrices $B$ of rank at most $k$, $A_k$ is the closest to $A$, both in the spectral norm and in the Frobenius norm:
-$$\lVert A-A_k\rVert_2=\sigma_{k+1},\qquad \lVert A-A_k\rVert_F=\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2}.$$
-The proof that no other rank-$k$ matrix does better is beyond this course (see W03V9 and W03R5). The values of the two errors, however, follow from what you have: $A-A_k=\sum_{i>k}\sigma_iu_iv_i^\top$ is itself an SVD, with largest singular value $\sigma_{k+1}$, so Section 6 gives both formulas.
+> **Theorem 3.34 (Eckart-Young).** Let $A\in\mathbb{R}^{m\times n}$ have the SVD $A=\sum_{i=1}^r\sigma_iu_iv_i^\top$, let $0\le k<r$, and let $A_k=\sum_{i=1}^k\sigma_iu_iv_i^\top$. Then $\operatorname{rank}A_k=k$,
+>
+> $$\lVert A-A_k\rVert_2=\sigma_{k+1},\qquad \lVert A-A_k\rVert_F=\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2},$$
+>
+> and $\lVert A-B\rVert_2\ge\sigma_{k+1}$ and $\lVert A-B\rVert_F\ge\lVert A-A_k\rVert_F$ for every $B\in\mathbb{R}^{m\times n}$ of rank at most $k$ (this optimality is stated without proof).
+
+*Proof.* $A_k$ is the SVD of a matrix with exactly $k$ nonzero singular values, so its rank is $k$ by Theorem 3.31. Next, $A-A_k=\sum_{i>k}\sigma_iu_iv_i^\top$ is itself an SVD, with the same orthonormal vectors and largest singular value $\sigma_{k+1}$, so Proposition 3.33 gives both error formulas. That no matrix of rank at most $k$ does better is beyond this course; see W03V9 and W03R5. $\square$
 
 **Example 1 again.** The best rank-one approximation of $A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ is $A_1=\sigma_1u_1v_1^\top=\begin{pmatrix}2&2\\0&0\end{pmatrix}$. The error matrix is $A-A_1=\begin{pmatrix}0&0\\-1&1\end{pmatrix}$, a rank-one matrix whose largest stretch is $\sqrt2=\sigma_2$, as the theorem says. Compare another rank-one candidate, $B=\begin{pmatrix}2&2\\-1&-1\end{pmatrix}$ (it has proportional rows): $A-B=\begin{pmatrix}0&0\\0&2\end{pmatrix}$ has spectral norm $2>\sqrt2$. No rank-one matrix gets below $\sqrt2$.
 
@@ -80,9 +98,27 @@ The proof that no other rank-$k$ matrix does better is beyond this course (see W
 
 Solve $Ax=b$ with $A$ square and invertible, and suppose $b$ is known only up to a small error $\delta b$, so the computed solution is off by $\delta x=A^{-1}\delta b$. How large can the *relative* error $\lVert\delta x\rVert/\lVert x\rVert$ be compared with $\lVert\delta b\rVert/\lVert b\rVert$?
 
-The matrix $A^{-1}$ has singular values $1/\sigma_i$ (same vectors, roles of $u$ and $v$ swapped), so $\lVert A^{-1}\rVert_2=1/\sigma_n$. Hence $\lVert\delta x\rVert\le\lVert\delta b\rVert/\sigma_n$. Also $\lVert b\rVert=\lVert Ax\rVert\le\sigma_1\lVert x\rVert$, so $\lVert x\rVert\ge\lVert b\rVert/\sigma_1$. Dividing:
+> **Definition 3.35 (Condition number).** Let $A\in\mathbb{R}^{m\times n}$ have rank $n$ (so $m\ge n$ and the columns are independent), with singular values $\sigma_1\ge\dots\ge\sigma_n>0$. Its condition number (in the 2-norm) is
+>
+> $$\kappa(A)=\frac{\sigma_1}{\sigma_n}\ge1.$$
+
+The matrix $A^{-1}$ has singular values $1/\sigma_i$ (same vectors, roles of $u$ and $v$ swapped: $A^{-1}=V\Sigma^{-1}U^\top$), so for square invertible $A$, $\lVert A^{-1}\rVert_2=1/\sigma_n$ and $\kappa(A)=\lVert A\rVert_2\,\lVert A^{-1}\rVert_2$.
+
+> **Theorem 3.36 (Perturbation bound).** Let $A\in\mathbb{R}^{n\times n}$ be invertible, $b\neq0$, $Ax=b$ and $A(x+\delta x)=b+\delta b$. Then
+>
+> $$\frac{\lVert\delta x\rVert}{\lVert x\rVert}\le\kappa(A)\,\frac{\lVert\delta b\rVert}{\lVert b\rVert},$$
+>
+> with equality when $b$ is a multiple of $u_1$ and $\delta b$ a multiple of $u_n$.
+
+*Proof.* Subtracting the two equations gives $A\,\delta x=\delta b$, so $\delta x=A^{-1}\delta b$ and $\lVert\delta x\rVert\le\lVert A^{-1}\rVert_2\lVert\delta b\rVert=\lVert\delta b\rVert/\sigma_n$. Also $\lVert b\rVert=\lVert Ax\rVert\le\sigma_1\lVert x\rVert$, so $1/\lVert x\rVert\le\sigma_1/\lVert b\rVert$. Multiply the two inequalities. If $b=\beta u_1$ and $\delta b=\gamma u_n$, then $x=(\beta/\sigma_1)v_1$ and $\delta x=(\gamma/\sigma_n)v_n$, and both inequalities are equalities. $\square$
+
+In a box:
 $$\boxed{\frac{\lVert\delta x\rVert}{\lVert x\rVert}\le\kappa\,\frac{\lVert\delta b\rVert}{\lVert b\rVert},\qquad \kappa=\frac{\sigma_1}{\sigma_n}}$$
-The number $\kappa$ is the **condition number**. The bound is attained when $b$ lies along $u_1$ and $\delta b$ along $u_n$, so it cannot be improved in general. A small $\kappa$ (near $1$) is a well-conditioned problem. A large $\kappa$ means nearly dependent columns: $\sigma_n$ is also the distance from $A$ to the nearest singular matrix (a consequence of Eckart-Young), so a large $\kappa$ says $A$ is almost singular.
+The bound cannot be improved in general. A small $\kappa$ (near $1$) is a well-conditioned problem. A large $\kappa$ means nearly dependent columns, and $A$ is almost singular in a precise sense:
+
+> **Corollary 3.37 (Distance to the nearest singular matrix).** Let $A\in\mathbb{R}^{n\times n}$ be invertible. Then $\min\{\lVert A-B\rVert_2: B\in\mathbb{R}^{n\times n}\text{ singular}\}=\sigma_n$, so $\sigma_n/\sigma_1=1/\kappa(A)$ is the relative distance from $A$ to the singular matrices.
+
+*Proof.* A singular $n\times n$ matrix is a matrix of rank at most $n-1$. Theorem 3.34 with $k=n-1$ says the smallest distance is $\lVert A-A_{n-1}\rVert_2=\sigma_n$; divide by $\lVert A\rVert_2=\sigma_1$. $\square$
 
 **Example.** $A=\begin{pmatrix}1&1\\1&1.01\end{pmatrix}$ has nearly equal columns. For $b=(2,2.01)^\top$ the solution is $x=(1,1)^\top$. Change $b$ to $(2,2.02)^\top$, a relative change of $\tfrac{0.01}{2.84}\approx0.35\%$. Now $x_1+x_2=2$ and $x_1+1.01x_2=2.02$ give $0.01x_2=0.02$, so $x=(0,2)^\top$: the relative change in $x$ is $\tfrac{\sqrt2}{\sqrt2}=100\%$. The amplification is about $283$. The singular values are about $2.005$ and $0.00499$, so $\kappa\approx402$, which is indeed larger than $283$. Figure 3.7 shows the cause: the two equations describe lines that are almost parallel, so a tiny shift of one of them slides the intersection a long way.
 
@@ -92,7 +128,13 @@ The number $\kappa$ is the **condition number**. The bound is attained when $b$ 
 
 **Digits and bits.** With relative errors of size $\epsilon$ in the data, the solution can have relative error about $\kappa\epsilon$. Taking base-10 and base-2 logarithms, you lose about $\log_{10}\kappa$ decimal digits or $\log_2\kappa$ bits. For $\kappa=10^6$ that is $\log_2 10^6\approx19.9$ bits, about $6$ digits. Double precision has $53$ bits in the significand (Week 4), so about $33$ bits remain.
 
-**The cost of $A^\top A$.** The singular values of $A^\top A$ are $\sigma_i^2$ (it equals $V\Sigma^2V^\top$, an SVD), so $\kappa(A^\top A)=\kappa(A)^2$. For the $4\times2$ matrix of Day 2, Section 2, $\kappa(A)\approx3.76$ and $\kappa(A^\top A)\approx14.1$. Solving the normal equations squares the sensitivity; $QR$ (Day 3) does not.
+**The cost of $A^\top A$.**
+
+> **Proposition 3.38 (Normal equations square the condition number).** Let $A\in\mathbb{R}^{m\times n}$ have independent columns. Then the singular values of $A^\top A$ are $\sigma_1^2,\dots,\sigma_n^2$, and $\kappa(A^\top A)=\kappa(A)^2$.
+
+*Proof.* From $A=U\Sigma V^\top$, $A^\top A=V\Sigma^\top U^\top U\Sigma V^\top=V(\Sigma^\top\Sigma)V^\top$, and $\Sigma^\top\Sigma=\operatorname{diag}(\sigma_1^2,\dots,\sigma_n^2)$. This is an SVD of $A^\top A$, so its singular values are $\sigma_i^2$ and $\kappa(A^\top A)=\sigma_1^2/\sigma_n^2$. $\square$
+
+For the $4\times2$ matrix of Day 2, Section 2, $\kappa(A)\approx3.76$ and $\kappa(A^\top A)\approx14.1$. Solving the normal equations squares the sensitivity; $QR$ (Day 3) does not, since $A=QR$ with $Q$ length-preserving gives $\kappa(R)=\kappa(A)$.
 
 ### 9. Check it by computer
 

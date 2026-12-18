@@ -102,6 +102,8 @@ nav:
       - "Day 4. Sums, Products, Geometric Series, and Number Bases": weeks/week-01-foundations-and-notation/day-4-sums-products-geometric-series-and-number-bases.md
       - "Day 5. Complex Numbers": weeks/week-01-foundations-and-notation/day-5-complex-numbers.md
       - "Day 6. Foundations Checkpoint": weeks/week-01-foundations-and-notation/day-6-foundations-checkpoint.md
+      - "Reference sheet": weeks/week-01-foundations-and-notation/reference.md
+      - "Computational lab": weeks/week-01-foundations-and-notation/lab.md
       - "Teaching guide": weeks/week-01-foundations-and-notation/teaching-guide.md
     - "Week 2. Linear Algebra I":
       - weeks/week-02-linear-algebra-i/index.md
@@ -111,6 +113,8 @@ nav:
       - "Day 4. Matrix Multiplication and Operation Counts": weeks/week-02-linear-algebra-i/day-4-matrix-multiplication-and-operation-counts.md
       - "Day 5. Subspaces, Rank, and the Four Fundamental Subspaces": weeks/week-02-linear-algebra-i/day-5-subspaces-rank-and-the-four-fundamental-subspaces.md
       - "Day 6. Linear Algebra I Checkpoint": weeks/week-02-linear-algebra-i/day-6-linear-algebra-i-checkpoint.md
+      - "Reference sheet": weeks/week-02-linear-algebra-i/reference.md
+      - "Computational lab": weeks/week-02-linear-algebra-i/lab.md
       - "Teaching guide": weeks/week-02-linear-algebra-i/teaching-guide.md
     - "Week 3. Linear Algebra II":
       - weeks/week-03-linear-algebra-ii/index.md
@@ -120,6 +124,8 @@ nav:
       - "Day 4. Eigenvalues, Rotation, and Powers": weeks/week-03-linear-algebra-ii/day-4-eigenvalues-rotation-and-powers.md
       - "Day 5. The SVD, Low-Rank Approximation, and Conditioning": weeks/week-03-linear-algebra-ii/day-5-the-svd-low-rank-approximation-and-conditioning.md
       - "Day 6. Linear Algebra II Checkpoint": weeks/week-03-linear-algebra-ii/day-6-linear-algebra-ii-checkpoint.md
+      - "Reference sheet": weeks/week-03-linear-algebra-ii/reference.md
+      - "Computational lab": weeks/week-03-linear-algebra-ii/lab.md
       - "Teaching guide": weeks/week-03-linear-algebra-ii/teaching-guide.md
     - "Week 4. Single-Variable Calculus and Numerical Error":
       - weeks/week-04-single-variable-calculus-and-numerical-error/index.md

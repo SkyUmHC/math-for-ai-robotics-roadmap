@@ -16,43 +16,77 @@
 
 ### 1. What an operation is, and what a product costs
 
-Count one **operation** for each addition or multiplication of two numbers. This is the convention of VMLS (W02R4). Counting is the tool that lets you compare two ways of computing the same thing without running either.
+> **Definition 2.28 (Matrix product).** Let $A=(a_{ik})$ be $m\times n$ and $B=(b_{kj})$ be $n\times p$. Their product $AB$ is the $m\times p$ matrix with entries
+>
+> $$(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj},\qquad 1\le i\le m,\ 1\le j\le p.$$
+>
+> The product is defined only when the inner sizes agree: the number of columns of $A$ equals the number of rows of $B$.
 
-*Dot product.* For vectors of length $n$ there are $n$ multiplications and $n-1$ additions, $2n-1$ operations in all. It is simpler, and accurate enough, to say **about $2n$**.
+The result has the outer sizes $m\times p$. A vector $x\in\mathbb{R}^n$ is an $n\times1$ matrix, and then $AB$ with $B=x$ is the matrix-vector product of Definition 2.12.
 
-*Matrix-vector product.* $Ax$ with $A$ of size $m\times n$ has $m$ entries, each one a dot product of length $n$. That is $m(2n-1)$ operations, about $\mathbf{2mn}$. For a $30\times40$ matrix the exact count is $30\cdot79=2370$ and the rule gives $2400$.
+To compare two ways of computing the same thing without running either, count operations. Count one **operation** for each addition, subtraction, multiplication or division of two real numbers. This is the convention of VMLS (W02R4), where an operation is called a *flop* (floating-point operation).
 
-*Matrix-matrix product.* $AB$ with $A$ of size $m\times n$ and $B$ of size $n\times p$ has $mp$ entries, each a dot product of length $n$. That is $mp(2n-1)$, about $\mathbf{2mnp}$. For $A$ of size $30\times40$ and $B$ of size $40\times10$ the rule gives $2\cdot30\cdot40\cdot10=24{,}000$ (exact: $300\cdot79=23{,}700$).
+> **Proposition 2.29 (Operation counts of products).** Computed directly from the definitions:
+>
+> (a) a dot product of two vectors of length $n\ge1$ costs $2n-1$ operations;
+>
+> (b) $Ax$ with $A$ of size $m\times n$ costs $m(2n-1)$ operations, about $2mn$;
+>
+> (c) $AB$ with $A$ of size $m\times n$ and $B$ of size $n\times p$ costs $mp(2n-1)$ operations, about $2mnp$.
 
-The product is defined only when the inner sizes match (the $n$ of $A$ equals the $n$ of $B$) and the result has the outer sizes $m\times p$. The cost is twice the product of the three sizes. Treat a vector as a matrix with one column and the first rule is the second with $p=1$.
+*Proof.* (a) There are $n$ products $u_iv_i$ and $n-1$ additions to combine them. (b) $Ax$ has $m$ entries, each one a dot product of length $n$ (Proposition 2.13(a)). (c) $AB$ has $mp$ entries, each a dot product of length $n$. $\square$
+
+The approximations drop the lower-order term: $2mnp-mp$ is close to $2mnp$ when $n$ is large. For a $30\times40$ matrix the exact count of $Ax$ is $30\cdot79=2370$ and the rule gives $2400$. For $A$ of size $30\times40$ and $B$ of size $40\times10$ the rule gives $2\cdot30\cdot40\cdot10=24{,}000$ (exact: $300\cdot79=23{,}700$). The cost of a product is about twice the product of the three sizes, and with $p=1$ rule (c) becomes rule (b).
 
 ### 2. Four ways to see $AB$
 
-Let $(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}$. This single formula is the definition, and it can be organised in four ways. Take
-$$A=\begin{pmatrix}1&2\\3&4\end{pmatrix},\qquad B=\begin{pmatrix}0&1\\5&2\end{pmatrix}.$$
+The single formula of Definition 2.28 can be organised in four ways.
 
-1. **Entry by entry.** Entry $(i,j)$ is row $i$ of $A$ dotted with column $j$ of $B$: $(AB)_{11}=1\cdot0+2\cdot5=10$, $(AB)_{12}=1+4=5$, $(AB)_{21}=0+20=20$, $(AB)_{22}=3+8=11$.
-2. **By columns.** Column $j$ of $AB$ is $A$ times column $j$ of $B$, a matrix-vector product: $A\binom{0}{5}=\binom{10}{20}$ and $A\binom{1}{2}=\binom{5}{11}$.
-3. **By rows.** Row $i$ of $AB$ is row $i$ of $A$ times $B$. This is why Day 3's $E_{21}A$ subtracts rows: row 2 of $E_{21}$, which is $(-2,1,0)$, gives the weights of a combination of the rows of $A$.
-4. **As a sum of outer products.** The *outer product* of a column $u\in\mathbb{R}^m$ and a row $v^\top$ with $v\in\mathbb{R}^n$ is the $m\times n$ matrix $uv^\top$ with entries $u_iv_j$. Then $AB=\sum_k(\text{column }k\text{ of }A)(\text{row }k\text{ of }B)$, because the $(i,j)$ entry of the $k$th term is $a_{ik}b_{kj}$, and summing over $k$ is the definition. In the example:
+> **Proposition 2.30 (Four views of the matrix product).** Let $A$ be $m\times n$ with columns $a_1,\dots,a_n$ and rows $\alpha_1^\top,\dots,\alpha_m^\top$, and let $B$ be $n\times p$ with columns $b_1,\dots,b_p$ and rows $\beta_1^\top,\dots,\beta_n^\top$. Then:
+>
+> (a) entry by entry, $(AB)_{ij}=\alpha_i\cdot b_j$;
+>
+> (b) by columns, column $j$ of $AB$ is $Ab_j$;
+>
+> (c) by rows, row $i$ of $AB$ is $\alpha_i^\top B=\sum_k a_{ik}\beta_k^\top$, a combination of the rows of $B$;
+>
+> (d) by outer products, $AB=\sum_{k=1}^{n}a_k\beta_k^\top$.
+
+Here the **outer product** of a column $u\in\mathbb{R}^m$ and a row $v^\top$ with $v\in\mathbb{R}^n$ is the $m\times n$ matrix $uv^\top$ with entries $u_iv_j$.
+
+*Proof.* Each statement is the definition $(AB)_{ij}=\sum_ka_{ik}b_{kj}$ read differently. (a) The sum is row $i$ of $A$ dotted with column $j$ of $B$. (b) Entry $i$ of $Ab_j$ is $\sum_ka_{ik}b_{kj}$. (c) Entry $j$ of $\sum_ka_{ik}\beta_k^\top$ is $\sum_ka_{ik}b_{kj}$. (d) The $(i,j)$ entry of $a_k\beta_k^\top$ is $a_{ik}b_{kj}$, and summing over $k$ gives the definition. $\square$
+
+Take
+$$A=\begin{pmatrix}1&2\\3&4\end{pmatrix},\qquad B=\begin{pmatrix}0&1\\5&2\end{pmatrix}.$$
+The four views compute $AB$ as follows.
+
+1. **Entry by entry.** $(AB)_{11}=1\cdot0+2\cdot5=10$, $(AB)_{12}=1+4=5$, $(AB)_{21}=0+20=20$, $(AB)_{22}=3+8=11$.
+2. **By columns.** Each column of $AB$ is a matrix-vector product: $A\binom{0}{5}=\binom{10}{20}$ and $A\binom{1}{2}=\binom{5}{11}$.
+3. **By rows.** Row $i$ of $AB$ is row $i$ of $A$ times $B$. This is why Day 3's $E_{21}A$ subtracts rows: row 2 of $E_{21}$, which is $(-2,1,0)$, gives the weights of a combination of the rows of $A$ (Proposition 2.22).
+4. **As a sum of outer products.** (Column $1$ of $A$)(row $1$ of $B$) plus (column $2$ of $A$)(row $2$ of $B$):
 $$\begin{pmatrix}1\\3\end{pmatrix}\begin{pmatrix}0&1\end{pmatrix}+\begin{pmatrix}2\\4\end{pmatrix}\begin{pmatrix}5&2\end{pmatrix}=\begin{pmatrix}0&1\\0&3\end{pmatrix}+\begin{pmatrix}10&4\\20&8\end{pmatrix}=\begin{pmatrix}10&5\\20&11\end{pmatrix}.$$
 
 The four views give the same matrix; use whichever fits the question. Entry by entry is for computing. The column view says every column of $AB$ lies in the span of the columns of $A$. The outer-product view builds a matrix from rank-one pieces (a rank-one matrix has every column a multiple of one vector; see Day 5), and Week 3 uses it for projections and for the SVD. A matrix $uv^\top$ applied to $x$ is $u\,(v^\top x)$: a dot product, then a scaling. That costs about $2n+m$ operations, not $2mn$.
 
 ### 3. Two rules for products
 
-**Not commutative.** With $A$ and $B$ above, $BA=\begin{pmatrix}0&1\\5&2\end{pmatrix}\begin{pmatrix}1&2\\3&4\end{pmatrix}=\begin{pmatrix}3&4\\11&18\end{pmatrix}\neq AB$. For non-square matrices one of $AB$ and $BA$ may not even exist.
+> **Theorem 2.31 (Associativity; failure of commutativity).** Let $A$ be $m\times n$, $B$ be $n\times p$ and $C$ be $p\times q$. Then
+>
+> $$(AB)C=A(BC).$$
+>
+> Matrix multiplication is not commutative: there are square matrices with $AB\neq BA$.
 
-**Associative.** $(AB)C=A(BC)$ whenever the shapes fit. The proof is the swap of two sums from Week 1. With $A$ of size $m\times n$, $B$ of size $n\times p$, $C$ of size $p\times q$,
-$$\big((AB)C\big)_{il}=\sum_{j}\Big(\sum_{k}a_{ik}b_{kj}\Big)c_{jl}=\sum_{k}a_{ik}\Big(\sum_{j}b_{kj}c_{jl}\Big)=\big(A(BC)\big)_{il}.$$
-Associativity means the answer does not depend on where you put the brackets, but **the cost may**, and this is the main lesson of the day.
+*Proof.* The proof is the swap of two finite sums from Week 1, Day 4:
+$$\big((AB)C\big)_{il}=\sum_{j=1}^{p}\Big(\sum_{k=1}^{n}a_{ik}b_{kj}\Big)c_{jl}=\sum_{k=1}^{n}a_{ik}\Big(\sum_{j=1}^{p}b_{kj}c_{jl}\Big)=\big(A(BC)\big)_{il}.$$
+For non-commutativity one example suffices: with $A$ and $B$ above, $BA=\begin{pmatrix}0&1\\5&2\end{pmatrix}\begin{pmatrix}1&2\\3&4\end{pmatrix}=\begin{pmatrix}3&4\\11&18\end{pmatrix}\neq AB$. $\square$
+
+For non-square matrices one of $AB$ and $BA$ may not even exist. Associativity means the answer does not depend on where you put the brackets, so $ABC$ may be written without them. **The cost may depend on the brackets**, and this is the main lesson of the day.
 
 ### 4. The grouping changes the cost
 
-Take $A$ of size $m\times n$, $B$ of size $n\times p$ and a vector $x\in\mathbb{R}^p$. Two ways to compute $ABx$:
+> **Proposition 2.32 (Cost of the two groupings of $ABx$).** Let $A$ be $m\times n$, $B$ be $n\times p$ and $x\in\mathbb{R}^p$. Counting with the approximate rules of Proposition 2.29, computing $(AB)x$ costs $2mnp+2mp$ operations and computing $A(Bx)$ costs $2np+2mn$. Both give the same vector by Theorem 2.31.
 
-- $(AB)x$: first $AB$, costing $2mnp$, then a matrix-vector product, costing $2mp$.
-- $A(Bx)$: first $Bx$, costing $2np$, then $A$ times the result, costing $2mn$.
+*Proof.* $(AB)x$: first $AB$, costing $2mnp$, then an $m\times p$ matrix times a vector, costing $2mp$. $A(Bx)$: first $Bx$, costing $2np$, then the $m\times n$ matrix $A$ times the result, costing $2mn$. $\square$
 
 **Worked example 1.** Let $A$ and $B$ both be $300\times300$ and $x\in\mathbb{R}^{300}$. Then
 $$(AB)x:\; 2\cdot300^3+2\cdot300^2=54{,}000{,}000+180{,}000=54{,}180{,}000,\qquad A(Bx):\; 2\cdot2\cdot300^2=360{,}000.$$
@@ -74,9 +108,17 @@ One warning. Ordinary attention does not compute $(QK^\top)V$. Something is appl
 
 ### 6. Block multiplication
 
-Partition matrices into blocks whose sizes fit, and multiply the blocks as if they were numbers. Split the columns of $A$ and the rows of $B$ in the same place:
-$$AB=\begin{pmatrix}A_1&A_2\end{pmatrix}\begin{pmatrix}B_1\\B_2\end{pmatrix}=A_1B_1+A_2B_2.$$
-The proof is one line: in $\sum_ka_{ik}b_{kj}$ separate the terms with $k$ in the first group from those in the second. Example, with $A=\begin{pmatrix}1&0&2&1\\0&1&1&3\end{pmatrix}$ and $B=\begin{pmatrix}1&2\\0&1\\3&0\\1&1\end{pmatrix}$ split into $2\times2$ blocks:
+Partition matrices into blocks whose sizes fit, and multiply the blocks as if they were numbers.
+
+> **Proposition 2.33 (Block multiplication).** Let $A$ be $m\times n$ and $B$ be $n\times p$, and let $n=n_1+n_2$. Split $A=\begin{pmatrix}A_1&A_2\end{pmatrix}$ into its first $n_1$ and last $n_2$ columns, and $B=\begin{pmatrix}B_1\\B_2\end{pmatrix}$ into its first $n_1$ and last $n_2$ rows. Then
+>
+> $$AB=A_1B_1+A_2B_2.$$
+>
+> Likewise, splitting the rows of $A$ as $A=\begin{pmatrix}A_1\\A_2\end{pmatrix}$ gives $AB=\begin{pmatrix}A_1B\\A_2B\end{pmatrix}$.
+
+*Proof.* In $(AB)_{ij}=\sum_{k=1}^na_{ik}b_{kj}$ separate the terms with $k\le n_1$, which form $(A_1B_1)_{ij}$, from those with $k>n_1$, which form $(A_2B_2)_{ij}$. For the row split, row $i$ of $AB$ depends only on row $i$ of $A$ (Proposition 2.30(c)). $\square$
+
+Applying the proposition again inside each block gives the general rule: any partition works as long as the columns of $A$ and the rows of $B$ are cut at the same places. Example, with $A=\begin{pmatrix}1&0&2&1\\0&1&1&3\end{pmatrix}$ and $B=\begin{pmatrix}1&2\\0&1\\3&0\\1&1\end{pmatrix}$ split into $2\times2$ blocks:
 $$A_1=\begin{pmatrix}1&0\\0&1\end{pmatrix},\;A_2=\begin{pmatrix}2&1\\1&3\end{pmatrix},\;B_1=\begin{pmatrix}1&2\\0&1\end{pmatrix},\;B_2=\begin{pmatrix}3&0\\1&1\end{pmatrix},$$
 $$A_1B_1=\begin{pmatrix}1&2\\0&1\end{pmatrix},\quad A_2B_2=\begin{pmatrix}7&1\\6&3\end{pmatrix},\quad AB=\begin{pmatrix}8&3\\6&4\end{pmatrix}.$$
 Check one entry directly: $(AB)_{11}=1\cdot1+0+2\cdot3+1\cdot1=8$.
@@ -93,7 +135,17 @@ A matrix-vector product with an $m\times n$ matrix does $2mn$ operations on $mn$
 
 ### 8. One more count: elimination
 
-Day 3's elimination on an $n\times n$ matrix clears column $k$ with $n-k$ row updates, each about $2(n-k)$ operations, so the total is about $\sum_k2(n-k)^2\approx\tfrac23n^3$ (using the formula for a sum of squares, stated here). That is one third of the cost of a single matrix-matrix product $2n^3$. Once $A=LU$ is known, each new right-hand side costs only two triangular solves, which are far cheaper.
+Day 3's elimination on an $n\times n$ matrix clears column $k$ with $n-k$ row updates, each about $2(n-k)$ operations, so the total is about $\sum_k2(n-k)^2\approx\tfrac23n^3$. The exact count is a short sum.
+
+> **Proposition 2.34 (Cost of elimination).** Gaussian elimination without row exchanges on an $n\times n$ matrix with nonzero pivots, applied to the matrix alone (no right-hand side), costs exactly
+>
+> $$\sum_{j=1}^{n-1}j(2j+1)=\frac{(n-1)\,n\,(4n+1)}{6}\approx\frac23n^3$$
+>
+> operations, counting the division that forms each multiplier. Each triangular solve ($Ly=b$ or $Ux=y$) then costs about $n^2$ operations.
+
+*Proof.* At step $k$ there are $j=n-k$ rows below the pivot. For each of them, forming the multiplier is $1$ division, and updating the $j$ entries to the right of the pivot column costs $j$ multiplications and $j$ subtractions (the entry in the pivot column is set to $0$ without arithmetic). So step $k$ costs $j(2j+1)$. Summing over $j=1,\dots,n-1$ and using $\sum_{j=1}^{N}j^2=\tfrac{N(N+1)(2N+1)}{6}$ and $\sum_{j=1}^{N}j=\tfrac{N(N+1)}{2}$ with $N=n-1$ gives $\tfrac{(n-1)n(2n-1)}{3}+\tfrac{(n-1)n}{2}=\tfrac{(n-1)n(4n+1)}{6}$. For the triangular solve $Ux=y$, row $i$ from the bottom needs $i-1$ multiplications, $i-1$ subtractions and one division, $2i-1$ in all, and $\sum_{i=1}^n(2i-1)=n^2$; for $Ly=b$ the diagonal is $1$ and the count is $n^2-n$. $\square$
+
+That is one third of the cost of a single matrix-matrix product $2n^3$. Once $A=LU$ is known, each new right-hand side costs only two triangular solves, about $2n^2$ operations, which is far cheaper. For $n=3$ the exact elimination count is $\tfrac{2\cdot3\cdot13}{6}=13$.
 
 ### 9. Check it by computer
 

@@ -46,18 +46,23 @@ def separate_display_math(md):
         l = lines[i]
         if l.lstrip().startswith('```'):
             fence = not fence
-        if fence or not l.lstrip().startswith('$$'):
+        pm = re.match(r'^(\s*(?:>\s?)*)\$\$', l)      # also inside "> " blockquotes
+        if fence or not pm:
             out.append(l); i += 1; continue
+        pre = pm.group(1)
+        blank = pre.rstrip()                    # '' or '>' : an empty line at the same quote depth
+        body = l[len(pre):].strip()
         j = i                                   # find the line that closes the block
-        if not (l.strip().endswith('$$') and len(l.strip()) > 2):
+        if not (body.endswith('$$') and len(body) > 2):
             j = i + 1
             while j < len(lines) and not lines[j].rstrip().endswith('$$'):
                 j += 1
-        if out and out[-1].strip():
-            out.append('')
+        def empty(x): return not x.strip().lstrip('>').strip()
+        if out and not empty(out[-1]):
+            out.append(blank)
         out.extend(lines[i:j + 1])
-        if j + 1 < len(lines) and lines[j + 1].strip():
-            out.append('')
+        if j + 1 < len(lines) and not empty(lines[j + 1]):
+            out.append(blank)
         i = j + 1
     return '\n'.join(out)
 

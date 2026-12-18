@@ -14,6 +14,8 @@
 | 5 | [The SVD, Low-Rank Approximation, and Conditioning](day-5-the-svd-low-rank-approximation-and-conditioning.md) | Lesson |
 | 6 | [Linear Algebra II Checkpoint](day-6-linear-algebra-ii-checkpoint.md) | Closed-notes checkpoint |
 
+Also this week: the [reference sheet](reference.md) (notation, definitions, results and formulas on one page) and the [computational lab](lab.md) (numerical experiments with checked output).
+
 For the teacher: [Week 3 teaching guide](teaching-guide.md), with the session plans, misconceptions, pacing and how to mark the checkpoint.
 <!-- site:end -->
 

@@ -18,7 +18,23 @@
 
 You solved two equations in two unknowns at school by subtracting a multiple of one equation from the other to remove a variable. **Gaussian elimination** is the same move made systematically, so that it works for any number of equations and can be programmed. First make the system *triangular*: below the first unknown's first appearance, every equation is free of it, and so on down. Then solve from the bottom up.
 
-Why does subtracting equations not change the answer? Call the equations $E_1,E_2$. Replace $E_2$ by $E_2-\ell E_1$. Any $x$ that satisfies both $E_1$ and $E_2$ satisfies $E_2-\ell E_1$. Conversely any $x$ that satisfies $E_1$ and $E_2-\ell E_1$ satisfies $E_2$ (add $\ell E_1$ back). The new system has exactly the same solutions, and the operation can be reversed. The same argument covers exchanging two equations and scaling one by a number other than zero. These three **row operations** never change the solution set; elimination uses them to reach a system you can read.
+> **Definition 2.19 (Elementary row operations).** The elementary row operations on a system of linear equations, or on its matrix of coefficients together with the right-hand side, are:
+>
+> (R1) replace row $i$ by row $i$ minus $\ell$ times row $j$, for some $j\neq i$ and some number $\ell$;
+>
+> (R2) exchange two rows;
+>
+> (R3) multiply a row by a number $c\neq0$.
+>
+> Two systems are equivalent if they have the same set of solutions.
+
+Why does subtracting equations not change the answer? That is the content of the next lemma.
+
+> **Lemma 2.20 (Row operations preserve solutions).** Each elementary row operation turns a system into an equivalent system, and each can be undone by another elementary row operation.
+
+*Proof.* Call the equations $E_1,E_2,\dots$. For (R1), replace $E_i$ by $E_i-\ell E_j$. Any $x$ that satisfies both $E_j$ and $E_i$ satisfies $E_i-\ell E_j$, and the other equations are untouched. Conversely any $x$ that satisfies $E_j$ and $E_i-\ell E_j$ satisfies $E_i$ (add $\ell E_j$ back), so the two systems have the same solutions; adding $\ell E_j$ back is the (R1) operation with $-\ell$, which undoes the step. An exchange (R2) lists the same equations in another order and is undone by exchanging again. Scaling (R3) by $c\neq0$ is undone by scaling by $1/c$, and $cE_i$ holds exactly when $E_i$ holds. $\square$
+
+Elimination uses these three operations to reach a system you can read, knowing that the solution set never changes.
 
 ### 2. The method, on an example
 
@@ -26,6 +42,12 @@ Solve
 $$2x+y+z=5,\qquad 4x+3y+3z=13,\qquad 8x+7y+9z=31.$$
 Work on the **augmented matrix**, the coefficient matrix with the right-hand side added as a last column:
 $$\left(\begin{array}{ccc|c}2&1&1&5\\4&3&3&13\\8&7&9&31\end{array}\right).$$
+
+> **Definition 2.21 (Pivot, multiplier, upper-triangular matrix).** A square matrix $U$ is upper triangular if $u_{ij}=0$ whenever $i>j$, and lower triangular if $u_{ij}=0$ whenever $i<j$. Gaussian elimination without row exchanges on an $n\times n$ matrix runs for $j=1,\dots,n-1$: the entry in position $(j,j)$ of the current matrix is the $j$th pivot, and for each $i>j$ the multiplier is
+>
+> $$\ell_{ij}=\frac{\text{entry }(i,j)\text{ of the current matrix}}{\text{pivot }j},$$
+>
+> after which row $i$ is replaced by row $i$ minus $\ell_{ij}$ times row $j$ (an operation (R1)). The final entry $(n,n)$ is the $n$th pivot. The method requires every pivot to be nonzero.
 
 *Step 1.* The first **pivot** is the entry $2$ at the top left. It is used to clear the entries below it. The **multiplier** is the entry to clear divided by the pivot: $\ell_{21}=4/2=2$ and $\ell_{31}=8/2=4$. Subtract $2\times$ row 1 from row 2, and $4\times$ row 1 from row 3:
 $$\left(\begin{array}{ccc|c}2&1&1&5\\0&1&1&3\\0&3&5&11\end{array}\right).$$
@@ -39,13 +61,30 @@ The pivots are $2,1,2$, all nonzero, so the system is triangular. *Back-substitu
 
 Each step is a left multiplication by a matrix. To subtract $2\times$ row 1 from row 2, multiply by
 $$E_{21}=\begin{pmatrix}1&0&0\\-2&1&0\\0&0&1\end{pmatrix}.$$
-Why does that work? Row $i$ of a product $EA$ is a combination of the rows of $A$, with weights taken from row $i$ of $E$ (this is the column rule of Day 2 turned on its side; Day 4 proves it). Row 2 of $E_{21}$ is $(-2,1,0)$, so row 2 of $E_{21}A$ is $-2\,(\text{row 1})+1\,(\text{row 2})$. Rows 1 and 3 have weights $(1,0,0)$ and $(0,0,1)$ and are unchanged. Similarly $E_{31}$ has $-4$ in position $(3,1)$ and $E_{32}$ has $-3$ in position $(3,2)$. The three steps give
+
+> **Proposition 2.22 (Elimination matrices).** For $i\neq j$ and a number $\ell$, let $E_{ij}$ be the $n\times n$ identity matrix with the entry $-\ell$ placed in position $(i,j)$. For every $n\times p$ matrix $A$, the product $E_{ij}A$ is $A$ with row $i$ replaced by row $i$ minus $\ell$ times row $j$. The matrix $E_{ij}^{-1}$, the identity with $+\ell$ in position $(i,j)$, undoes it: $E_{ij}^{-1}E_{ij}=E_{ij}E_{ij}^{-1}=I$.
+
+*Proof.* Row $k$ of a product $EA$ is the combination of the rows of $A$ with weights taken from row $k$ of $E$ (this is the column rule of Day 2 turned on its side; Day 4 proves it as Proposition 2.30). Row $i$ of $E_{ij}$ has $1$ in position $i$, $-\ell$ in position $j$ and zeros elsewhere, so row $i$ of $E_{ij}A$ is $(\text{row }i)-\ell\,(\text{row }j)$. Every other row $k$ of $E_{ij}$ is $e_k^\top$, so row $k$ is unchanged. Applying the first statement to $E_{ij}^{-1}$ in place of $A$, the product $E_{ij}E_{ij}^{-1}$ subtracts $\ell$ times row $j$ of $E_{ij}^{-1}$, which is $e_j^\top$ because $i\neq j$, from its row $i$, $e_i^\top+\ell e_j^\top$. The result is $e_i^\top$, so the product is $I$; the other order is the same computation with $-\ell$ in place of $\ell$. $\square$
+
+For $E_{21}$: row 2 is $(-2,1,0)$, so row 2 of $E_{21}A$ is $-2\,(\text{row 1})+1\,(\text{row 2})$. Rows 1 and 3 have weights $(1,0,0)$ and $(0,0,1)$ and are unchanged. Similarly $E_{31}$ has $-4$ in position $(3,1)$ and $E_{32}$ has $-3$ in position $(3,2)$. The three steps give
 $$E_{32}E_{31}E_{21}\,A=U,\qquad U=\begin{pmatrix}2&1&1\\0&1&1\\0&0&2\end{pmatrix},$$
 an upper-triangular matrix. Multiplying out the three matrices gives $E=E_{32}E_{31}E_{21}=\begin{pmatrix}1&0&0\\-2&1&0\\2&-3&1\end{pmatrix}$. The multipliers have been *mixed*: the entry $2$ in the corner is $-4+(-3)(-2)$, not a multiplier you can read off.
 
-Now invert. Each $E^{-1}$ simply adds back what $E$ subtracted: it has $+2$, $+4$, $+3$ in place of $-2$, $-4$, $-3$. From $EA=U$ we get $A=E^{-1}U=E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}U$, and in *this* order the product does not mix the multipliers:
+Now invert. Each $E^{-1}$ simply adds back what $E$ subtracted (Proposition 2.22): it has $+2$, $+4$, $+3$ in place of $-2$, $-4$, $-3$. From $EA=U$ we get $A=E^{-1}U=E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}U$, and in *this* order the product does not mix the multipliers:
 $$L=E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}=\begin{pmatrix}1&0&0\\2&1&0\\4&3&1\end{pmatrix},\qquad A=LU.$$
-The entry $(i,j)$ of $L$ below the diagonal is the multiplier $\ell_{ij}$ used to clear that position. Check it by multiplying: row 3 of $LU$ is $4(2,1,1)+3(0,1,1)+1(0,0,2)=(8,7,9)$, the third row of $A$. The factorisation $A=LU$ is the elimination of Section 2, written down once. It pays off when you must solve for many right-hand sides: factor once, and each new $b$ needs only a forward substitution for $Ly=b$ and a back-substitution for $Ux=y$. Here $y=(5,3,2)^\top$, the right-hand column after elimination.
+The entry $(i,j)$ of $L$ below the diagonal is the multiplier $\ell_{ij}$ used to clear that position. Check it by multiplying: row 3 of $LU$ is $4(2,1,1)+3(0,1,1)+1(0,0,2)=(8,7,9)$, the third row of $A$. This is true for every size.
+
+> **Theorem 2.23 ($LU$ factorisation).** Let $A$ be an $n\times n$ matrix on which Gaussian elimination runs without row exchanges and with all $n$ pivots nonzero. Let $U$ be the upper-triangular matrix it produces and let $L$ be the lower-triangular matrix with $1$ on the diagonal and the multiplier $\ell_{ij}$ in each position $(i,j)$ with $i>j$. Then
+>
+> $$A=LU,$$
+>
+> and the diagonal entries of $U$ are the pivots.
+
+*Proof.* Write $u_k^\top$ for row $k$ of $U$. When row $j$ is used as the pivot row, at step $j$, it has already received all its updates (those came from rows $1,\dots,j-1$ at earlier steps), so it equals $u_j^\top$. Row $i$ of $A$ is changed only by subtracting $\ell_{ij}u_j^\top$ at each step $j<i$, after which it is $u_i^\top$. So
+$$u_i^\top=(\text{row }i\text{ of }A)-\sum_{j<i}\ell_{ij}u_j^\top,\qquad\text{that is}\qquad\text{row }i\text{ of }A=\sum_{j<i}\ell_{ij}u_j^\top+1\cdot u_i^\top.$$
+The right side is the combination of the rows of $U$ with weights from row $i$ of $L$, which is row $i$ of $LU$. The diagonal entry $u_{jj}$ is the $(j,j)$ entry at the moment it serves as pivot, since row $j$ never changes after that. $\square$
+
+The factorisation $A=LU$ is the elimination of Section 2, written down once. It pays off when you must solve for many right-hand sides: factor once, and each new $b$ needs only a forward substitution for $Ly=b$ and a back-substitution for $Ux=y$. Here $y=(5,3,2)^\top$, the right-hand column after elimination.
 
 ![Three panels of two lines each: two lines crossing at one point, two parallel lines that never meet, and two lines lying on top of each other](../../assets/figures/w02/d3-three-cases.svg)
 
@@ -57,7 +96,15 @@ Elimination divides by pivots, so a pivot must not be zero. There are two cases.
 
 *A row exchange repairs it.* Solve $2y+z=4$, $x+y+z=4$, $2x+3y+z=7$. The first equation has no $x$, so the first pivot position holds $0$. Exchange the first two equations:
 $$\left(\begin{array}{ccc|c}1&1&1&4\\0&2&1&4\\2&3&1&7\end{array}\right)\;\xrightarrow{R_3-2R_1}\;\left(\begin{array}{ccc|c}1&1&1&4\\0&2&1&4\\0&1&-1&-1\end{array}\right)\;\xrightarrow{R_3-\frac12R_2}\;\left(\begin{array}{ccc|c}1&1&1&4\\0&2&1&4\\0&0&-\frac32&-3\end{array}\right).$$
-The pivots are $1$, $2$ and $-\frac32$, and back-substitution gives $z=2$, $y=1$, $x=1$. In matrix form the exchange is multiplication by a permutation matrix $P$ and the factorisation becomes $PA=LU$ (stated here without proof).
+The pivots are $1$, $2$ and $-\frac32$, and back-substitution gives $z=2$, $y=1$, $x=1$. In matrix form the exchange is multiplication by a *permutation matrix* $P$, the identity with its rows reordered; here $P$ swaps rows 1 and 2.
+
+> **Theorem 2.24 ($PA=LU$).** For every $n\times n$ matrix $A$ there is a permutation matrix $P$ such that
+>
+> $$PA=LU,$$
+>
+> with $L$ lower triangular with $1$ on the diagonal and $U$ upper triangular. (Stated without proof.)
+
+The permutation records the row exchanges, done in advance, so that elimination on $PA$ needs none.
 
 *No exchange helps.* Consider
 $$x+y+z=3,\qquad 2x+2y+3z=8,\qquad 3x+3y+4z=b_3.$$
@@ -66,16 +113,29 @@ Subtract $2R_1$ and $3R_1$. Rows 2 and 3 become $(0,0,1\mid2)$ and $(0,0,1\mid b
 - If $b_3=11$, the last equation is $0=0$. There are only two equations of substance for three unknowns, and $y$ is *free*: set $y=t$, then $z=2$ and $x=1-t$. The solutions are $(1-t,\,t,\,2)$, a whole line. Check $t=0$: $(1,0,2)$ gives $3$, $8$, $11$.
 - If $b_3=12$, the last equation is $0=1$. It cannot hold, so there is no solution.
 
-The columns that contain pivots (here columns 1 and 3) are the **pivot columns**; the others (column 2) are **free columns**. This split is the key to Day 5.
+The general shape that elimination with skipped columns produces has a name.
+
+> **Definition 2.25 (Echelon form, pivot columns, free columns).** A matrix is in (row) echelon form if every zero row lies below every nonzero row, and the first nonzero entry of each nonzero row lies strictly to the right of the first nonzero entry of the row above. These first nonzero entries are the pivots. A column that contains a pivot is a pivot column; every other column is a free column, and its variable is a free variable.
+
+Elimination with row exchanges, moving to the next column whenever a column has no nonzero entry at or below the current row, brings every matrix to echelon form. In the example above the pivot columns are columns 1 and 3 and the free column is column 2. This split is the key to Day 5.
 
 ### 5. What the pivots tell you
 
-For a square system with $n$ equations in $n$ unknowns:
+> **Theorem 2.26 (Pivots decide the number of solutions).** Let $A$ be $n\times n$ and reduce it to echelon form by elimination with row exchanges.
+>
+> (a) If there are $n$ pivots, then $Ax=b$ has exactly one solution for every $b\in\mathbb{R}^n$.
+>
+> (b) If there are fewer than $n$ pivots, then $Ax=b$ has no solution for some $b$, and infinitely many solutions for every other $b$.
+>
+> In case (b), which case occurs for a given $b$ is read from the zero rows: no solution exactly when some zero row has a nonzero right-hand side $c$, an equation $0=c$.
 
-- **$n$ nonzero pivots:** exactly one solution for every right-hand side, and $A$ is invertible.
-- **Fewer than $n$ pivots:** for some right-hand sides there is no solution; for the others there are infinitely many. Which case occurs is decided by the rows $0=c$ after elimination.
+*Proof.* By Lemma 2.20 the reduced system has the same solutions as $Ax=b$. (a) With $n$ pivots in $n$ columns, every column is a pivot column and the echelon form is upper triangular with nonzero diagonal. Back-substitution then determines $x_n$, then $x_{n-1}$, and so on, each uniquely, whatever the right-hand side. (b) With $r<n$ pivots, the last $n-r$ rows of the echelon form are zero. If one of them has right-hand side $c\neq0$, it reads $0=c$ and there is no solution. Otherwise there are $n-r\ge1$ free variables; each can be set to any value and back-substitution then fixes the pivot variables, which gives infinitely many solutions. A $b$ with no solution exists: start from the reduced system with right-hand side $e_n$ (last row $0=1$) and undo the row operations (Lemma 2.20) to obtain the $b$ that leads to it. $\square$
 
-The product of the pivots, with a sign for each row exchange, is the determinant (stated here without proof). In the example of Section 2: $2\cdot1\cdot2=4=\det A$, and a zero pivot means a zero determinant, which matches Day 2's picture of columns that collapse.
+So for square $A$ the existence of a solution for every $b$ and its uniqueness come together. A square matrix with $n$ nonzero pivots is called *invertible* or *nonsingular*; Week 3 constructs its inverse. A square matrix with fewer than $n$ pivots is *singular*.
+
+> **Proposition 2.27 (Determinant from the pivots).** If elimination on an $n\times n$ matrix $A$ uses $s$ row exchanges and only operations (R1) and (R2), and ends with an upper-triangular $U$, then $\det A=(-1)^s\,u_{11}u_{22}\cdots u_{nn}$. When $A$ has $n$ pivots these diagonal entries are the pivots; otherwise one of them is $0$ and $\det A=0$. (Stated without proof; the determinant of an $n\times n$ matrix is defined in Week 3.)
+
+In the example of Section 2: $2\cdot1\cdot2=4=\det A$, and a zero pivot means a zero determinant, which matches Day 2's picture of columns that collapse. For a $2\times2$ matrix with $a\neq0$ you can check it against Definition 2.16: the pivots are $a$ and $d-\frac{c}{a}b$, and their product is $ad-bc$.
 
 ### 6. Check it by computer
 

@@ -24,6 +24,9 @@ for gname, rng in groups:
         L.append('      - %s/index.md' % d)
         for dd in w['days']:
             L.append('      - %s: %s/%s' % (q('Day %d. %s' % (dd['n'], plain(dd['title']))), d, dd['file']))
+        for f, t in (('reference.md', 'Reference sheet'), ('lab.md', 'Computational lab')):
+            if os.path.exists(os.path.join(ROOT, w['dir'], f)):
+                L.append('      - %s: %s/%s' % (q(t), d, f))
         if os.path.exists(os.path.join(ROOT, w['dir'], 'teaching-guide.md')):
             L.append('      - %s: %s/teaching-guide.md' % (q('Teaching guide'), d))
 L.append('  - For teachers and authors:')

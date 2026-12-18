@@ -1,6 +1,6 @@
 """Verification for Week 3. Every number in the new lesson material is recomputed here."""
 import numpy as np, sympy as sp
-from _check import Checker
+from _check import Checker, same_output
 c = Checker(3)
 
 # ---- Day 1: orthogonal projection onto a line
@@ -735,5 +735,89 @@ c.exact('D2 elimination second row coefficient', 14 - R(3, 2) * 6, 5)
 c.exact('G prereq 1 check', M([1 + 2 * 2, 3 * 1 - 2]), M([5, 1]))
 c.exact('D3 A2 column lengths', M([sp.sqrt(4 + 4 + 1) / 3, sp.sqrt(1 + 4 + 4) / 3]), M([1, 1]))
 c.exact('D5 self-test diag(3,-4) singular values', M(sorted([sp.sqrt(k) for k in (Dd.T * Dd).eigenvals().keys()], key=float, reverse=True)), M([4, 3]))
+
+# =====================================================================================
+# Formal layer, reference sheet and computational lab
+# =====================================================================================
+# Day 3: operation count of Gram-Schmidt, counted operation by operation
+def gs_count(m, n):
+    ops = 0
+    for j in range(n):
+        for i in range(j):
+            ops += m + (m - 1)          # dot product q_i . a_j
+            ops += 2 * m                # v -= r_ij q_i
+        ops += m + (m - 1) + 1          # norm: squares, additions, square root
+        ops += m                        # divisions
+    return ops
+for m_, n_ in [(3, 2), (10, 4), (50, 20), (200, 100)]:
+    c.exact('D3 GS count (%d,%d) = (4m-1)n(n-1)/2 + 3mn' % (m_, n_), gs_count(m_, n_), R((4 * m_ - 1) * n_ * (n_ - 1), 2) + 3 * m_ * n_)
+c.true('D3 GS count approaches 2 m n^2', abs(gs_count(2000, 1000) / (2 * 2000 * 1000 ** 2) - 1) < 0.01)
+# Day 2: trace(XY) = trace(YX) for rectangular X, Y (used in Proposition 3.13)
+Xr = M([[1, 2, 0], [3, -1, 4]]); Yr = M([[2, 1], [0, 5], [-3, 2]])
+c.exact('D2 tr(XY) = tr(YX)', (Xr * Yr).trace(), (Yr * Xr).trace())
+# Day 4: symmetric 2x2 discriminant identity (a+d)^2 - 4(ad-b^2) = (a-d)^2 + 4b^2
+a_s, b_s, d_s = sp.symbols('a b d', real=True)
+c.exact('D4 symmetric discriminant identity', sp.expand((a_s + d_s) ** 2 - 4 * (a_s * d_s - b_s ** 2)), sp.expand((a_s - d_s) ** 2 + 4 * b_s ** 2))
+# reference sheet: the pitfall example has non-real eigenvalues but singular values 2 sqrt2 and sqrt2
+c.true('REF [[2,2],[-1,1]] has non-real eigenvalues', all(sp.im(k) != 0 for k in A51.eigenvals().keys()))
+c.exact('REF machine epsilon and unit roundoff', M([2.0 ** -52, 2.0 ** -53]), M([R(1, 2 ** 52), R(1, 2 ** 53)]))
+c.close('REF machine epsilon about 2.2e-16', 2.0 ** -52, 2.2e-16, tol=1e-17)
+
+# lab.md: run every lab and compare its output with the Expected output block, character for character
+import re as _re, subprocess as _sp
+_lab = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'weeks', 'week-03-linear-algebra-ii', 'lab.md'), encoding='utf8').read()
+_codes = _re.findall(r'```python\n(.*?)```', _lab, flags=_re.S)
+_wants = _re.findall(r'<summary>Expected output</summary>\s*```text\n(.*?)```', _lab, flags=_re.S)
+c.true('LAB six labs with code and expected output', len(_codes) == 6 and len(_wants) == 6)
+_outs = []
+for k_, (code_, want_) in enumerate(zip(_codes, _wants), 1):
+    got_ = _sp.run([sys.executable, '-c', code_], capture_output=True, text=True, timeout=60, cwd='/tmp').stdout
+    _outs.append(got_)
+    c.true('LAB %d output matches the Expected output block' % k_, same_output(got_, want_)[0])
+_num = lambda s: [float(x) for x in _re.findall(r'-?\d+\.\d+(?:e[+-]\d+)?|-?\d+e[+-]\d+', s)]
+# Lab 1: trace 3, rank 3, eigenvalues 0 (three times) and 1 (three times)
+_rngl = np.random.default_rng(0); _Al = _rngl.standard_normal((6, 3)); _Pl = _Al @ np.linalg.solve(_Al.T @ _Al, _Al.T)
+c.close('LAB1 trace P = 3', np.trace(_Pl), 3); c.true('LAB1 rank P = 3', np.linalg.matrix_rank(_Pl) == 3)
+c.close('LAB1 eigenvalues 0,0,0,1,1,1', np.sort(np.linalg.eigvalsh((_Pl + _Pl.T) / 2)), [0, 0, 0, 1, 1, 1], tol=1e-10)
+# Lab 2: kappa about 1.06e5, normal equations within a factor of ten of kappa^2 u, QR below kappa u
+_v2 = _num(_outs[1]); kap2, kap2sq, kapAtA, ene, eqr = _v2
+_u = 2.0 ** -53
+kap2 = np.linalg.cond(np.vander(np.linspace(0.0, 1.0, 30), 8, increasing=True))   # unrounded
+c.close('LAB2 printed cond(A) 1.06e+05', round(kap2, -3), 1.06e5)
+c.close('LAB2 kappa^2 u about 1.3e-6', round(kap2 ** 2 * _u, 7), 1.3e-6, tol=1e-12)
+c.close('LAB2 kappa u about 1.2e-11', round(kap2 * _u, 12), 1.2e-11, tol=1e-15)
+c.true('LAB2 normal-equation error within a factor of ten of kappa^2 u', kap2 ** 2 * _u / 10 < ene < kap2 ** 2 * _u * 10)
+c.true('LAB2 QR error below kappa u', eqr < kap2 * _u)
+c.close('LAB2 cond(A^T A) = cond(A)^2 to the digits shown', kapAtA, kap2sq, tol=1e-12)
+c.true('LAB2 about five extra digits = log10 cond(A)', round(np.log10(ene / eqr)) == 5 and round(np.log10(kap2)) == 5)
+# Lab 3: classical about 3e-2, modified below kappa eps about 8e-10, library at rounding level
+kap3, ecgs, emgs, elib = _num(_outs[2])
+c.close('LAB3 classical GS error about 3e-2', round(ecgs, 2), 0.03, tol=1e-12)
+c.close('LAB3 kappa eps about 8e-10', round(kap3 * 2.0 ** -52, 10), 8e-10, tol=1e-15)
+c.true('LAB3 modified GS below kappa eps', emgs < kap3 * 2.0 ** -52)
+c.true('LAB3 library QR at rounding level', elib < 1e-14)
+# Lab 4: ratios 0.4 and about 0.9, eight correct digits for A, error about 0.12 and estimate 1.997 for B
+_v4 = _num(_outs[3])
+c.close('LAB4 ratio A = lambda2/lambda1 = 0.4', _v4[8], 0.4, tol=1e-12)
+c.true('LAB4 ratio B approaches 0.9', abs(_v4[9] - 0.9) < 0.002)
+c.true('LAB4 eight correct digits for A after 20 steps', 1e-9 < _v4[6] < 1e-8)
+c.close('LAB4 error B about 0.12', round(_v4[7], 2), 0.12, tol=1e-12)
+c.close('LAB4 estimate for B is 1.997', round(_v4[11], 3), 1.997, tol=1e-12)
+c.close('LAB4 eigenvalues of B are 2.0 and 1.8', sorted(np.linalg.eigvalsh(np.array([[1.9, 0.1], [0.1, 1.9]]))), [1.8, 2.0])
+# Lab 5: spectral error = sigma_{k+1}, Frobenius error = tail, both to six decimals
+_rng5 = np.random.default_rng(1); _A5 = _rng5.standard_normal((8, 6)); _U5, _s5, _V5 = np.linalg.svd(_A5)
+for k_ in range(1, 6):
+    _Ak = _U5[:, :k_] @ np.diag(_s5[:k_]) @ _V5[:k_]
+    c.close('LAB5 k=%d spectral error = sigma_k+1' % k_, np.linalg.norm(_A5 - _Ak, 2), _s5[k_], tol=1e-10)
+    c.close('LAB5 k=%d Frobenius error = tail' % k_, np.linalg.norm(_A5 - _Ak, 'fro'), np.sqrt(np.sum(_s5[k_:] ** 2)), tol=1e-10)
+# Lab 6: worst case equals kappa to five digits, kappa about 4/delta, random median about 1, largest 361 < 402
+_v6 = _num(_outs[5])
+for i_, d_ in enumerate((1e-2, 1e-4, 1e-6)):
+    kap_, amp_ = _v6[3 * i_ + 1], _v6[3 * i_ + 2]
+    c.close('LAB6 delta=%g amplification = kappa (5 digits)' % d_, amp_, kap_, tol=1e-12)
+    c.true('LAB6 delta=%g kappa about 4/delta' % d_, abs(kap_ * d_ / 4 - 1) < 0.01)
+c.close('LAB6 delta=0.01 kappa matches Day 5 (402)', round(_v6[1]), 402)
+c.close('LAB6 random median about 1', round(_v6[9]), 1); c.close('LAB6 random largest 361', round(_v6[10]), 361)
+c.true('LAB6 random largest below kappa', _v6[10] < _v6[1])
 
 c.done()

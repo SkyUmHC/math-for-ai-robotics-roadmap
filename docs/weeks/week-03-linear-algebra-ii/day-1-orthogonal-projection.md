@@ -24,6 +24,10 @@ Think of $b$ as a point in the air and the line as the ground: $p$ is the point 
 
 *Figure 3.1. The projection $p$ of $b$ onto the line through $a$. The error $e=b-p$ is perpendicular to $a$.*
 
+The set of all vectors perpendicular to the line is its **orthogonal complement**. The picture suggests the following definition, which uses perpendicularity rather than distance.
+
+> **Definition 3.1 (Orthogonal projection onto a line).** Let $a\in\mathbb{R}^n$ with $a\neq0$, and let $L=\{x\,a:x\in\mathbb{R}\}$ be the line spanned by $a$. Its orthogonal complement is $L^\perp=\{y\in\mathbb{R}^n:a\cdot y=0\}$. The orthogonal projection of $b\in\mathbb{R}^n$ onto $L$ is a point $p\in L$ whose error $e=b-p$ lies in $L^\perp$, that is, $a\cdot e=0$.
+
 ### 2. Deriving the formula
 
 **By calculus.** Every point of the line is $x\,a$ for some number $x$. The squared distance from $b$ is
@@ -31,11 +35,17 @@ $$f(x)=\lVert b-xa\rVert^2=(b-xa)\cdot(b-xa)=b\cdot b-2x\,(a\cdot b)+x^2\,(a\cdo
 This is a quadratic in $x$ with positive leading coefficient $a\cdot a>0$ (because $a\neq 0$), so it has exactly one minimum, where $f'(x)=0$:
 $$f'(x)=-2\,(a\cdot b)+2x\,(a\cdot a)=0\quad\Longrightarrow\quad \hat{x}=\frac{a\cdot b}{a\cdot a}=\frac{a^\top b}{a^\top a}.$$
 
-**By geometry.** Notice that $f'(x)=-2\,a\cdot(b-xa)$. So $f'(\hat{x})=0$ says exactly $a\cdot(b-\hat{x}a)=0$, that is, $a\cdot e=0$. The calculus condition and the picture agree: *the error is perpendicular to $a$*. You can start from either statement and get the other.
+**By geometry.** Notice that $f'(x)=-2\,a\cdot(b-xa)$. So $f'(\hat{x})=0$ says exactly $a\cdot(b-\hat{x}a)=0$, that is, $a\cdot e=0$. The calculus condition and the picture agree: *the error is perpendicular to $a$*. The theorem below states both facts together and proves them without calculus.
 
-**Why the perpendicular point is the closest.** Take any other point $t\,a$ of the line. Write $b-ta=e+(\hat{x}-t)\,a$. The two pieces are perpendicular ($e\cdot a=0$), so Pythagoras applies:
+> **Theorem 3.2 (Projection onto a line).** Let $a,b\in\mathbb{R}^n$ with $a\neq0$. The orthogonal projection of $b$ onto the line $L$ spanned by $a$ exists, is unique, and is
+>
+> $$p=\hat{x}\,a,\qquad \hat{x}=\frac{a^\top b}{a^\top a}.$$
+>
+> Moreover $p$ is the unique point of $L$ closest to $b$: for every $t\in\mathbb{R}$, $\lVert b-ta\rVert^2=\lVert e\rVert^2+(\hat{x}-t)^2\lVert a\rVert^2$, where $e=b-p$.
+
+*Proof.* A point $x\,a$ of $L$ is the projection exactly when $a\cdot(b-xa)=a\cdot b-x\,(a\cdot a)=0$. Since $a\cdot a>0$, this linear equation in $x$ has the single solution $x=\hat{x}$, which gives existence and uniqueness. For the distance, take any point $t\,a$ of the line and write $b-ta=e+(\hat{x}-t)\,a$. The two pieces are perpendicular ($e\cdot a=0$), so Pythagoras applies:
 $$\lVert b-ta\rVert^2=\lVert e\rVert^2+(\hat{x}-t)^2\lVert a\rVert^2\;\ge\;\lVert e\rVert^2,$$
-with equality only when $t=\hat{x}$. Every other point of the line is strictly farther away.
+with equality only when $t=\hat{x}$, because $\lVert a\rVert>0$. Every other point of the line is strictly farther away. $\square$
 
 The result in one line:
 $$\boxed{\,p=\frac{a^\top b}{a^\top a}\,a,\qquad e=b-p,\qquad a^\top e=0\,}$$
@@ -60,25 +70,45 @@ When the coefficient is negative the projection points the other way. For $b=(-2
 
 ### 5. The projection matrix
 
-Because $a^\top b$ is a number, $p=a\,\dfrac{a^\top b}{a^\top a}=\dfrac{a\,a^\top}{a^\top a}\,b$. So projection is multiplication by a matrix:
-$$P=\frac{aa^\top}{a^\top a}.$$
-Keep the two products apart: $a^\top a$ is a *number* (the squared length), while $aa^\top$ is an $n\times n$ *matrix* of rank one.
+Because $a^\top b$ is a number, $p=a\,\dfrac{a^\top b}{a^\top a}=\dfrac{a\,a^\top}{a^\top a}\,b$. So projection is multiplication by a matrix.
+
+> **Definition 3.3 (Projection matrix onto a line).** For $a\in\mathbb{R}^n$ with $a\neq0$, the projection matrix onto the line spanned by $a$ is the $n\times n$ matrix
+>
+> $$P=\frac{aa^\top}{a^\top a}.$$
+>
+> A square matrix $M$ with $M^2=M$ is called idempotent.
+
+Keep the two products apart: $a^\top a$ is a *number* (the squared length), while $aa^\top$ is an $n\times n$ *matrix*, the outer product of $a$ with itself.
 
 For $a=(1,2)^\top$: $aa^\top=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ and $a^\top a=5$, so $P=\tfrac15\begin{pmatrix}1&2\\2&4\end{pmatrix}$. Applied to $b=(3,1)^\top$ it gives $\tfrac15(5,10)^\top=(1,2)^\top$, which is $a$ itself; indeed $\hat{x}=\tfrac55=1$.
 
-Two properties follow, each with a one-line reason.
+> **Proposition 3.4 (Properties of the projection matrix).** Let $a\in\mathbb{R}^n$, $a\neq0$, and $P=aa^\top/(a^\top a)$. Then:
+>
+> (i) $Pb$ is the orthogonal projection of $b$ onto the line, for every $b\in\mathbb{R}^n$;
+>
+> (ii) $P^\top=P$ (symmetric) and $P^2=P$ (idempotent);
+>
+> (iii) $Pa=a$, and $Py=0$ for every $y$ with $a\cdot y=0$;
+>
+> (iv) $I-P$ is symmetric and idempotent, $P(I-P)=0$, and $(I-P)b=e$;
+>
+> (v) $\operatorname{rank}P=1$ and $\operatorname{tr}P=1$.
 
-- **$P^\top=P$ (symmetric).** $(aa^\top)^\top=aa^\top$, and $a^\top a$ is a number.
-- **$P^2=P$ (idempotent).** $P^2=\dfrac{a(a^\top a)a^\top}{(a^\top a)^2}=\dfrac{aa^\top}{a^\top a}=P$. In words: once a vector is on the line, projecting it again changes nothing.
+*Proof.* (i) is the computation above. (ii) $(aa^\top)^\top=aa^\top$ and $a^\top a$ is a number, so $P^\top=P$; and $P^2=\dfrac{a(a^\top a)a^\top}{(a^\top a)^2}=\dfrac{aa^\top}{a^\top a}=P$. (iii) $Pa=a\,\dfrac{a^\top a}{a^\top a}=a$, and $Py=a\,\dfrac{a^\top y}{a^\top a}=0$ when $a^\top y=0$. (iv) $(I-P)^\top=I-P^\top=I-P$, $(I-P)^2=I-2P+P^2=I-P$, $P(I-P)=P-P^2=0$, and $(I-P)b=b-p=e$. (v) Every column of $P$ is a multiple of $a$ and $Pa=a\neq0$, so the column space is the line and the rank is $1$. The diagonal entries of $aa^\top$ are $a_i^2$, so $\operatorname{tr}(aa^\top)=a^\top a$ and $\operatorname{tr}P=1$. $\square$
 
-Two more facts to carry forward. The rank of $P$ is $1$ and its trace is $1$. Its eigenvalues are $1$ (for vectors along $a$, which $P$ leaves alone) and $0$ (for vectors perpendicular to $a$, which $P$ sends to zero); Day 4 returns to this. The matrix $I-P$ gives the error, $e=(I-P)b$, and is itself a projection (onto the perpendicular direction): $(I-P)^2=I-P$ and $P(I-P)=0$.
+In words, (ii) says: once a vector is on the line, projecting it again changes nothing. By (iii), $P$ has eigenvalues $1$ (for vectors along $a$, which $P$ leaves alone) and $0$ (for vectors perpendicular to $a$, which $P$ sends to zero); Day 4 returns to this. By (iv), $I-P$ is itself a projection, onto the orthogonal complement $L^\perp$.
 
 ### 6. Lengths, and a free inequality
 
-Since $p$ and $e$ are perpendicular, $\lVert b\rVert^2=\lVert p\rVert^2+\lVert e\rVert^2$. Two consequences:
+> **Corollary 3.5 (Pythagoras for projections; Cauchy-Schwarz inequality).** Let $a,b\in\mathbb{R}^n$ with $a\neq0$, and let $p$ and $e$ be as in Theorem 3.2. Then
+>
+> $$\lVert b\rVert^2=\lVert p\rVert^2+\lVert e\rVert^2,\qquad \lVert p\rVert\le\lVert b\rVert,\qquad (a\cdot b)^2\le\lVert a\rVert^2\lVert b\rVert^2,$$
+>
+> and equality holds in the last two exactly when $b$ is a multiple of $a$.
 
-- $\lVert p\rVert\le\lVert b\rVert$: a projection is never longer than the vector it came from.
-- $\lVert p\rVert=\dfrac{\lvert a\cdot b\rvert}{\lVert a\rVert}=\lVert b\rVert\,\lvert\cos\theta\rvert$. Squaring $\lVert p\rVert\le\lVert b\rVert$ gives $(a\cdot b)^2\le\lVert a\rVert^2\lVert b\rVert^2$, the Cauchy-Schwarz inequality, with equality exactly when $e=0$, that is, when $b$ is already on the line.
+*Proof.* Since $p$ is a multiple of $a$ and $a\cdot e=0$, $p\cdot e=0$, so $\lVert b\rVert^2=(p+e)\cdot(p+e)=\lVert p\rVert^2+\lVert e\rVert^2$. Dropping $\lVert e\rVert^2\ge0$ gives $\lVert p\rVert\le\lVert b\rVert$. Next, $\lVert p\rVert=\lvert\hat{x}\rvert\,\lVert a\rVert=\dfrac{\lvert a\cdot b\rvert}{\lVert a\rVert}$, so squaring $\lVert p\rVert\le\lVert b\rVert$ and multiplying by $\lVert a\rVert^2$ gives $(a\cdot b)^2\le\lVert a\rVert^2\lVert b\rVert^2$. Equality holds exactly when $e=0$, that is, when $b=p$ lies on the line. $\square$
+
+So a projection is never longer than the vector it came from, and $\lVert p\rVert=\lVert b\rVert\,\lvert\cos\theta\rvert$, where $\theta$ is the angle between $a$ and $b$.
 
 ### 7. Check it by computer
 
@@ -226,6 +256,6 @@ Removing the part of a vector that lies along a given direction is a projection:
 
 ## Go further
 
-- Show that equality in $(a\cdot b)^2\le\lVert a\rVert^2\lVert b\rVert^2$ holds exactly when $b$ is a multiple of $a$.
+- Let $M$ be any symmetric idempotent $n\times n$ matrix. Show that $Mb$ and $(I-M)b$ are perpendicular for every $b$, and deduce $\lVert Mb\rVert\le\lVert b\rVert$ by the argument of Corollary 3.5.
 - For $a=(1,1,1)^\top$, find the eigenvectors of the $3\times3$ matrix $P$. Which eigenvalue goes with which vector? (This previews Day 4.)
 - Resource W03V2 carries the idea from a line to a subspace; read ahead of Day 2 if you finish early.
