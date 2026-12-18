@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Request every http(s) address found in README.md, docs/ and weeks/ once and report the status.
+"""Request every http(s) address found in README.md and docs/ once and report the status.
 
 Exit status 1 if any address fails for a reason other than a site that refuses scripts.
 Usage: python3 scripts/check_links.py [--verbose]
@@ -12,8 +12,7 @@ UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, 
 SOFT = ('mathworks.com', 'datacamp.com')
 
 def collect():
-    files = [os.path.join(ROOT, 'README.md')] + sorted(glob.glob(os.path.join(ROOT, 'docs', '*.md'))) \
-        + sorted(glob.glob(os.path.join(ROOT, 'weeks', '*.md')))
+    files = [os.path.join(ROOT, 'README.md')] + sorted(glob.glob(os.path.join(ROOT, 'docs', '**', '*.md'), recursive=True))
     urls = {}
     for f in files:
         for m in re.finditer(r'https?://[^\s)>\]`"\'<]+', open(f, encoding='utf8').read()):

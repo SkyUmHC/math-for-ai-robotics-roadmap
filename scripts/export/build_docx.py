@@ -32,7 +32,7 @@ yaml='''---
 title: "Mathematics for AI and Robotics"
 subtitle: "An 18-week mathematics roadmap with weekly learning plans"
 author: "Curriculum working draft"
-date: "Version 2.1 · 14 December 2026"
+date: "Version 2.2 · 18 December 2026"
 lang: en-GB
 ---
 

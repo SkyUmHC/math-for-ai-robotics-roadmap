@@ -9,12 +9,25 @@ permissions:
   contents: read
 
 jobs:
-  structure:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Structure and LaTeX-delimiter checks
-        run: python3 scripts/check_structure.py
+          cache: pip
+          cache-dependency-path: requirements-docs.txt
+      - run: pip install -r requirements-docs.txt
+      - name: Roadmap structure, resource IDs, LaTeX delimiters
+        run: python scripts/check_structure.py
+      - name: Lesson pages (template, plan blocks locked, code runs)
+        run: python scripts/check_lessons.py
+      - name: Recompute every number quoted in the lessons
+        run: python scripts/verify/run_all.py
+      - name: Figures redraw without error
+        run: python scripts/figures/run_all.py
+      - name: Website builds with no broken internal link
+        run: |
+          python scripts/site/gen_nav.py
+          mkdocs build --strict -d build/site

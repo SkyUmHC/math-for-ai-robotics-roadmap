@@ -1,0 +1,252 @@
+site_name: Mathematics for AI and Robotics
+site_description: An 18-week mathematics course for AI and robotics, with a lesson, practice with solutions and a checkpoint for every day.
+site_author: SkyUmHC
+site_url: https://skyumhc.github.io/math-for-ai-robotics-roadmap/
+repo_url: https://github.com/SkyUmHC/math-for-ai-robotics-roadmap
+repo_name: SkyUmHC/math-for-ai-robotics-roadmap
+edit_uri: edit/main/docs/
+docs_dir: docs
+site_dir: build/site
+copyright: Copyright &copy; 2026 SkyUmHC. Released under the MIT Licence.
+
+theme:
+  name: material
+  language: en
+  font: false
+  logo: assets/images/logo.svg
+  favicon: assets/images/logo.svg
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  icon:
+    repo: fontawesome/brands/github
+
+hooks:
+  - scripts/site/hooks.py
+
+plugins:
+  - search
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/enhance.js
+
+extra:
+  generator: false
+
+# nav:start
+nav:
+  - Home: index.md
+  - Start here: start-here.md
+  - The roadmap:
+    - "Key idea and strengths": guide/key-idea-and-strengths.md
+    - "Why learn this mathematics": guide/why-learn-this.md
+    - "18-week course map": guide/course-map.md
+    - "How to read the plan": guide/how-to-read-the-plan.md
+    - "Design decisions": guide/design-decisions.md
+    - "Conventions": guide/conventions.md
+    - "Resource verification": guide/resource-verification.md
+  - "Weeks 1-6":
+    - "Week 1. Foundations and Notation":
+      - weeks/week-01-foundations-and-notation/index.md
+      - "Day 1. Functions, Inverses, Exponentials, and Logarithms": weeks/week-01-foundations-and-notation/day-1-functions-inverses-exponentials-and-logarithms.md
+      - "Day 2. Trigonometry on the Unit Circle": weeks/week-01-foundations-and-notation/day-2-trigonometry-on-the-unit-circle.md
+      - "Day 3. Sets and Logic": weeks/week-01-foundations-and-notation/day-3-sets-and-logic.md
+      - "Day 4. Sums, Products, Geometric Series, and Number Bases": weeks/week-01-foundations-and-notation/day-4-sums-products-geometric-series-and-number-bases.md
+      - "Day 5. Complex Numbers": weeks/week-01-foundations-and-notation/day-5-complex-numbers.md
+      - "Day 6. Foundations Checkpoint": weeks/week-01-foundations-and-notation/day-6-foundations-checkpoint.md
+      - "Teaching guide": weeks/week-01-foundations-and-notation/teaching-guide.md
+    - "Week 2. Linear Algebra I":
+      - weeks/week-02-linear-algebra-i/index.md
+      - "Day 1. Vectors, the Dot Product, and Norms": weeks/week-02-linear-algebra-i/day-1-vectors-the-dot-product-and-norms.md
+      - "Day 2. Matrices as Maps and the Row and Column Pictures": weeks/week-02-linear-algebra-i/day-2-matrices-as-maps-and-the-row-and-column-pictures.md
+      - "Day 3. Gaussian Elimination and Pivots": weeks/week-02-linear-algebra-i/day-3-gaussian-elimination-and-pivots.md
+      - "Day 4. Matrix Multiplication and Operation Counts": weeks/week-02-linear-algebra-i/day-4-matrix-multiplication-and-operation-counts.md
+      - "Day 5. Subspaces, Rank, and the Four Fundamental Subspaces": weeks/week-02-linear-algebra-i/day-5-subspaces-rank-and-the-four-fundamental-subspaces.md
+      - "Day 6. Linear Algebra I Checkpoint": weeks/week-02-linear-algebra-i/day-6-linear-algebra-i-checkpoint.md
+      - "Teaching guide": weeks/week-02-linear-algebra-i/teaching-guide.md
+    - "Week 3. Linear Algebra II":
+      - weeks/week-03-linear-algebra-ii/index.md
+      - "Day 1. Orthogonal Projection": weeks/week-03-linear-algebra-ii/day-1-orthogonal-projection.md
+      - "Day 2. Least Squares as Projection": weeks/week-03-linear-algebra-ii/day-2-least-squares-as-projection.md
+      - "Day 3. Gram-Schmidt and the QR Factorisation": weeks/week-03-linear-algebra-ii/day-3-gram-schmidt-and-the-qr-factorisation.md
+      - "Day 4. Eigenvalues, Rotation, and Powers": weeks/week-03-linear-algebra-ii/day-4-eigenvalues-rotation-and-powers.md
+      - "Day 5. The SVD, Low-Rank Approximation, and Conditioning": weeks/week-03-linear-algebra-ii/day-5-the-svd-low-rank-approximation-and-conditioning.md
+      - "Day 6. Linear Algebra II Checkpoint": weeks/week-03-linear-algebra-ii/day-6-linear-algebra-ii-checkpoint.md
+    - "Week 4. Single-Variable Calculus and Numerical Error":
+      - weeks/week-04-single-variable-calculus-and-numerical-error/index.md
+      - "Day 1. Derivative as Linear and Quadratic Approximation": weeks/week-04-single-variable-calculus-and-numerical-error/day-1-derivative-as-linear-and-quadratic-approximation.md
+      - "Day 2. Taylor Series for e^x, sin x, cos x": weeks/week-04-single-variable-calculus-and-numerical-error/day-2-taylor-series-for-e-x-sin-x-cos-x.md
+      - "Day 3. Taylor Remainder and Error Bounds": weeks/week-04-single-variable-calculus-and-numerical-error/day-3-taylor-remainder-and-error-bounds.md
+      - "Day 4. Numerical Integration": weeks/week-04-single-variable-calculus-and-numerical-error/day-4-numerical-integration.md
+      - "Day 5. Floating Point, Rounding, and Cancellation": weeks/week-04-single-variable-calculus-and-numerical-error/day-5-floating-point-rounding-and-cancellation.md
+      - "Day 6. Calculus and Numerical Error Checkpoint": weeks/week-04-single-variable-calculus-and-numerical-error/day-6-calculus-and-numerical-error-checkpoint.md
+    - "Week 5. Multivariable Calculus":
+      - weeks/week-05-multivariable-calculus/index.md
+      - "Day 1. Partial Derivatives and the Tangent-Plane Approximation": weeks/week-05-multivariable-calculus/day-1-partial-derivatives-and-the-tangent-plane-approximation.md
+      - "Day 2. The Chain Rule, the Gradient, and the Jacobian": weeks/week-05-multivariable-calculus/day-2-the-chain-rule-the-gradient-and-the-jacobian.md
+      - "Day 3. The Hessian, Second-Order Taylor, and Least Squares": weeks/week-05-multivariable-calculus/day-3-the-hessian-second-order-taylor-and-least-squares.md
+      - "Day 4. Double Integrals and Polar Coordinates": weeks/week-05-multivariable-calculus/day-4-double-integrals-and-polar-coordinates.md
+      - "Day 5. Change of Variables and the Gaussian Integral": weeks/week-05-multivariable-calculus/day-5-change-of-variables-and-the-gaussian-integral.md
+      - "Day 6. Multivariable Calculus Checkpoint": weeks/week-05-multivariable-calculus/day-6-multivariable-calculus-checkpoint.md
+    - "Week 6. Matrix Calculus and Computation":
+      - weeks/week-06-matrix-calculus-and-computation/index.md
+      - "Day 1. Vector Derivatives and the Jacobian": weeks/week-06-matrix-calculus-and-computation/day-1-vector-derivatives-and-the-jacobian.md
+      - "Day 2. Derivatives with Respect to a Matrix": weeks/week-06-matrix-calculus-and-computation/day-2-derivatives-with-respect-to-a-matrix.md
+      - "Day 3. Chain Rule on a Computational Graph": weeks/week-06-matrix-calculus-and-computation/day-3-chain-rule-on-a-computational-graph.md
+      - "Day 4. Backpropagation Through a Linear Layer": weeks/week-06-matrix-calculus-and-computation/day-4-backpropagation-through-a-linear-layer.md
+      - "Day 5. Stable Softmax, Streaming Softmax, Quantization, and the Straight-Through Estimator": weeks/week-06-matrix-calculus-and-computation/day-5-stable-softmax-streaming-softmax-quantization-and-the-straight-through-estimator.md
+      - "Day 6. Matrix Calculus and Computation Checkpoint": weeks/week-06-matrix-calculus-and-computation/day-6-matrix-calculus-and-computation-checkpoint.md
+  - "Weeks 7-12":
+    - "Week 7. Ordinary Differential Equations and Difference Equations":
+      - weeks/week-07-ordinary-differential-equations-and-difference-equations/index.md
+      - "Day 1. First- and Second-Order ODEs and the State Form": weeks/week-07-ordinary-differential-equations-and-difference-equations/day-1-first-and-second-order-odes-and-the-state-form.md
+      - "Day 2. Systems x'=Ax and the Trace-Determinant Test": weeks/week-07-ordinary-differential-equations-and-difference-equations/day-2-systems-x-ax-and-the-trace-determinant-test.md
+      - "Day 3. The Matrix Exponential": weeks/week-07-ordinary-differential-equations-and-difference-equations/day-3-the-matrix-exponential.md
+      - "Day 4. Difference Equations": weeks/week-07-ordinary-differential-equations-and-difference-equations/day-4-difference-equations.md
+      - "Day 5. Euler and Runge-Kutta Methods, and Stability of the Step": weeks/week-07-ordinary-differential-equations-and-difference-equations/day-5-euler-and-runge-kutta-methods-and-stability-of-the-step.md
+      - "Day 6. Differential and Difference Equation Checkpoint": weeks/week-07-ordinary-differential-equations-and-difference-equations/day-6-differential-and-difference-equation-checkpoint.md
+    - "Week 8. Probability I":
+      - weeks/week-08-probability-i/index.md
+      - "Day 1. Counting and Events": weeks/week-08-probability-i/day-1-counting-and-events.md
+      - "Day 2. Conditioning, Bayes' Rule, Truncation, and Best-of-N": weeks/week-08-probability-i/day-2-conditioning-bayes-rule-truncation-and-best-of-n.md
+      - "Day 3. Random Variables, Expectation, and Variance": weeks/week-08-probability-i/day-3-random-variables-expectation-and-variance.md
+      - "Day 4. Continuous Random Variables and Inverse-CDF Sampling": weeks/week-08-probability-i/day-4-continuous-random-variables-and-inverse-cdf-sampling.md
+      - "Day 5. Poisson, Exponential, Hashing, and Expert Load": weeks/week-08-probability-i/day-5-poisson-exponential-hashing-and-expert-load.md
+      - "Day 6. Probability I Checkpoint": weeks/week-08-probability-i/day-6-probability-i-checkpoint.md
+    - "Week 9. Probability II":
+      - weeks/week-09-probability-ii/index.md
+      - "Day 1. Joint, Marginal, and Conditional Distributions": weeks/week-09-probability-ii/day-1-joint-marginal-and-conditional-distributions.md
+      - "Day 2. Covariance, Covariance Matrix, and Variance of Sums": weeks/week-09-probability-ii/day-2-covariance-covariance-matrix-and-variance-of-sums.md
+      - "Day 3. Law of Large Numbers and Monte Carlo": weeks/week-09-probability-ii/day-3-law-of-large-numbers-and-monte-carlo.md
+      - "Day 4. Central Limit Theorem and Rounding Noise": weeks/week-09-probability-ii/day-4-central-limit-theorem-and-rounding-noise.md
+      - "Day 5. The Multivariate Gaussian": weeks/week-09-probability-ii/day-5-the-multivariate-gaussian.md
+      - "Day 6. Probability II Checkpoint": weeks/week-09-probability-ii/day-6-probability-ii-checkpoint.md
+    - "Week 10. Statistics and Information":
+      - weeks/week-10-statistics-and-information/index.md
+      - "Day 1. Likelihood and Maximum-Likelihood Estimation": weeks/week-10-statistics-and-information/day-1-likelihood-and-maximum-likelihood-estimation.md
+      - "Day 2. Bayesian Estimation and the MAP Estimate": weeks/week-10-statistics-and-information/day-2-bayesian-estimation-and-the-map-estimate.md
+      - "Day 3. Information and Entropy": weeks/week-10-statistics-and-information/day-3-information-and-entropy.md
+      - "Day 4. Cross-Entropy and KL Divergence": weeks/week-10-statistics-and-information/day-4-cross-entropy-and-kl-divergence.md
+      - "Day 5. Softmax, Temperature, and Sequence Losses": weeks/week-10-statistics-and-information/day-5-softmax-temperature-and-sequence-losses.md
+      - "Day 6. Statistics and Information Checkpoint": weeks/week-10-statistics-and-information/day-6-statistics-and-information-checkpoint.md
+    - "Week 11. Optimization":
+      - weeks/week-11-optimization/index.md
+      - "Day 1. Convexity, Gradient Descent, and Step Size": weeks/week-11-optimization/day-1-convexity-gradient-descent-and-step-size.md
+      - "Day 2. Momentum": weeks/week-11-optimization/day-2-momentum.md
+      - "Day 3. Minibatch Gradients and the Adam Step": weeks/week-11-optimization/day-3-minibatch-gradients-and-the-adam-step.md
+      - "Day 4. Bias-Variance, Regularization, and Soft-Thresholding": weeks/week-11-optimization/day-4-bias-variance-regularization-and-soft-thresholding.md
+      - "Day 5. Lagrange Multipliers and KKT Conditions": weeks/week-11-optimization/day-5-lagrange-multipliers-and-kkt-conditions.md
+      - "Day 6. Optimization Checkpoint": weeks/week-11-optimization/day-6-optimization-checkpoint.md
+    - "Week 12. Stochastic Processes and Estimation":
+      - weeks/week-12-stochastic-processes-and-estimation/index.md
+      - "Day 1. Markov Chains and Transition Matrices": weeks/week-12-stochastic-processes-and-estimation/day-1-markov-chains-and-transition-matrices.md
+      - "Day 2. Stationary Distributions and Convergence": weeks/week-12-stochastic-processes-and-estimation/day-2-stationary-distributions-and-convergence.md
+      - "Day 3. Bayesian Updating with Gaussians": weeks/week-12-stochastic-processes-and-estimation/day-3-bayesian-updating-with-gaussians.md
+      - "Day 4. The Kalman Filter": weeks/week-12-stochastic-processes-and-estimation/day-4-the-kalman-filter.md
+      - "Day 5. Rejection Sampling and Speculative Decoding": weeks/week-12-stochastic-processes-and-estimation/day-5-rejection-sampling-and-speculative-decoding.md
+      - "Day 6. Stochastic Estimation Checkpoint": weeks/week-12-stochastic-processes-and-estimation/day-6-stochastic-estimation-checkpoint.md
+  - "Weeks 13-18":
+    - "Week 13. Decision Theory and Policy Gradients":
+      - weeks/week-13-decision-theory-and-policy-gradients/index.md
+      - "Day 1. Expected Value and the Bellman Equation as a Linear System": weeks/week-13-decision-theory-and-policy-gradients/day-1-expected-value-and-the-bellman-equation-as-a-linear-system.md
+      - "Day 2. Decision Processes and Value Iteration": weeks/week-13-decision-theory-and-policy-gradients/day-2-decision-processes-and-value-iteration.md
+      - "Day 3. The Policy-Gradient Identity": weeks/week-13-decision-theory-and-policy-gradients/day-3-the-policy-gradient-identity.md
+      - "Day 4. Baselines and Variance": weeks/week-13-decision-theory-and-policy-gradients/day-4-baselines-and-variance.md
+      - "Day 5. Importance Sampling and the Policy Ratio": weeks/week-13-decision-theory-and-policy-gradients/day-5-importance-sampling-and-the-policy-ratio.md
+      - "Day 6. Decision Theory Checkpoint": weeks/week-13-decision-theory-and-policy-gradients/day-6-decision-theory-checkpoint.md
+    - "Week 14. Discrete Mathematics I":
+      - weeks/week-14-discrete-mathematics-i/index.md
+      - "Day 1. Sets, Relations, and Functions": weeks/week-14-discrete-mathematics-i/day-1-sets-relations-and-functions.md
+      - "Day 2. Relational Algebra": weeks/week-14-discrete-mathematics-i/day-2-relational-algebra.md
+      - "Day 3. Graphs, Reachability, and Walks": weeks/week-14-discrete-mathematics-i/day-3-graphs-reachability-and-walks.md
+      - "Day 4. Counting Subsets and Arrangements": weeks/week-14-discrete-mathematics-i/day-4-counting-subsets-and-arrangements.md
+      - "Day 5. Counting Operations and Big-O": weeks/week-14-discrete-mathematics-i/day-5-counting-operations-and-big-o.md
+      - "Day 6. Discrete Mathematics I Checkpoint": weeks/week-14-discrete-mathematics-i/day-6-discrete-mathematics-i-checkpoint.md
+    - "Week 15. Discrete Mathematics II":
+      - weeks/week-15-discrete-mathematics-ii/index.md
+      - "Day 1. Binary Numbers and Integer Formats": weeks/week-15-discrete-mathematics-ii/day-1-binary-numbers-and-integer-formats.md
+      - "Day 2. Modular Arithmetic": weeks/week-15-discrete-mathematics-ii/day-2-modular-arithmetic.md
+      - "Day 3. Boolean Algebra": weeks/week-15-discrete-mathematics-ii/day-3-boolean-algebra.md
+      - "Day 4. The Assignment Problem and the Hungarian Algorithm": weeks/week-15-discrete-mathematics-ii/day-4-the-assignment-problem-and-the-hungarian-algorithm.md
+      - "Day 5. The Adjustment Step and the Dual Lower Bound": weeks/week-15-discrete-mathematics-ii/day-5-the-adjustment-step-and-the-dual-lower-bound.md
+      - "Day 6. Discrete Mathematics II Checkpoint": weeks/week-15-discrete-mathematics-ii/day-6-discrete-mathematics-ii-checkpoint.md
+    - "Week 16. Geometry and Rigid Transformations":
+      - weeks/week-16-geometry-and-rigid-transformations/index.md
+      - "Day 1. Two-Dimensional Rotation and Orthogonal Matrices": weeks/week-16-geometry-and-rigid-transformations/day-1-two-dimensional-rotation-and-orthogonal-matrices.md
+      - "Day 2. Rotations in Three Dimensions and Non-Commutativity": weeks/week-16-geometry-and-rigid-transformations/day-2-rotations-in-three-dimensions-and-non-commutativity.md
+      - "Day 3. Homogeneous Transformation Matrices": weeks/week-16-geometry-and-rigid-transformations/day-3-homogeneous-transformation-matrices.md
+      - "Day 4. Rotation as Complex Multiplication and Eigenvalues e^{± iθ}": weeks/week-16-geometry-and-rigid-transformations/day-4-rotation-as-complex-multiplication-and-eigenvalues-e-pm-i-theta.md
+      - "Day 5. Rotary Embeddings and Pose Chains": weeks/week-16-geometry-and-rigid-transformations/day-5-rotary-embeddings-and-pose-chains.md
+      - "Day 6. Geometry Checkpoint": weeks/week-16-geometry-and-rigid-transformations/day-6-geometry-checkpoint.md
+    - "Week 17. Fourier I":
+      - weeks/week-17-fourier-i/index.md
+      - "Day 1. Fourier Series with Complex Exponentials": weeks/week-17-fourier-i/day-1-fourier-series-with-complex-exponentials.md
+      - "Day 2. Inner Products, Orthogonality, and Parseval": weeks/week-17-fourier-i/day-2-inner-products-orthogonality-and-parseval.md
+      - "Day 3. Convergence and the Gibbs Phenomenon": weeks/week-17-fourier-i/day-3-convergence-and-the-gibbs-phenomenon.md
+      - "Day 4. The Discrete Fourier Transform as an Orthonormal Basis": weeks/week-17-fourier-i/day-4-the-discrete-fourier-transform-as-an-orthonormal-basis.md
+      - "Day 5. Convolution and the Unrolled Recurrence": weeks/week-17-fourier-i/day-5-convolution-and-the-unrolled-recurrence.md
+      - "Day 6. Fourier I Checkpoint": weeks/week-17-fourier-i/day-6-fourier-i-checkpoint.md
+    - "Week 18. Fourier II":
+      - weeks/week-18-fourier-ii/index.md
+      - "Day 1. The Fourier Transform and Parseval": weeks/week-18-fourier-ii/day-1-the-fourier-transform-and-parseval.md
+      - "Day 2. Shift, Stretch, and the Convolution Theorem": weeks/week-18-fourier-ii/day-2-shift-stretch-and-the-convolution-theorem.md
+      - "Day 3. Sampling and Aliasing": weeks/week-18-fourier-ii/day-3-sampling-and-aliasing.md
+      - "Day 4. DFT Bins, Resolution, Leakage, and Zero-Padding": weeks/week-18-fourier-ii/day-4-dft-bins-resolution-leakage-and-zero-padding.md
+      - "Day 5. The Fast Fourier Transform": weeks/week-18-fourier-ii/day-5-the-fast-fourier-transform.md
+      - "Day 6. Fourier II Checkpoint": weeks/week-18-fourier-ii/day-6-fourier-ii-checkpoint.md
+  - For teachers and authors:
+    - "How a teacher teaches with this roadmap": guide/teaching-guide.md
+    - "Authoring guide": guide/authoring-guide.md
+# nav:end
+
+# a fragment that scripts/assemble.py joins into the roadmap; not a page of its own
+not_in_nav: |
+  /weeks/*/daily-intro-*.md
