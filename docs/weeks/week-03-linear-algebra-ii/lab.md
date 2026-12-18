@@ -4,7 +4,7 @@ The six exercises below test the results of the week on a computer, at sizes and
 
 ## Setup
 
-You need Python 3 with NumPy. No other library is used. Each script runs on its own in well under ten seconds, uses fixed random seeds, and prints the same output every time on the same machine. Numbers at rounding level (those of size $10^{-7}$ or smaller in Labs 2 and 3) depend on the floating-point library, so on another machine their leading digit may differ slightly; their order of magnitude will not.
+You need Python 3 with NumPy. No other library is used. Each script runs on its own in well under ten seconds, uses fixed random seeds, and prints the same output every time on the same machine. The errors printed in Labs 2 and 3 are accumulated rounding errors, so they depend on the floating-point library: on another machine their digits may differ; their order of magnitude will not.
 
 Plan about 90 minutes. Do the lab after Day 5, because Labs 4 to 6 use eigenvalues, the SVD and the condition number. In a fast class, Labs 1 to 3 can be done as an extension after Day 3.
 

@@ -773,7 +773,7 @@ _outs = []
 for k_, (code_, want_) in enumerate(zip(_codes, _wants), 1):
     got_ = _sp.run([sys.executable, '-c', code_], capture_output=True, text=True, timeout=60, cwd='/tmp').stdout
     _outs.append(got_)
-    c.true('LAB %d output matches the Expected output block' % k_, same_output(got_, want_)[0])
+    c.true('LAB %d output matches the Expected output block' % k_, same_output(got_, want_, loose=k_ in (2, 3))[0])
 _num = lambda s: [float(x) for x in _re.findall(r'-?\d+\.\d+(?:e[+-]\d+)?|-?\d+e[+-]\d+', s)]
 # Lab 1: trace 3, rank 3, eigenvalues 0 (three times) and 1 (three times)
 _rngl = np.random.default_rng(0); _Al = _rngl.standard_normal((6, 3)); _Pl = _Al @ np.linalg.solve(_Al.T @ _Al, _Al.T)
