@@ -120,6 +120,7 @@ nav:
       - "Day 4. Eigenvalues, Rotation, and Powers": weeks/week-03-linear-algebra-ii/day-4-eigenvalues-rotation-and-powers.md
       - "Day 5. The SVD, Low-Rank Approximation, and Conditioning": weeks/week-03-linear-algebra-ii/day-5-the-svd-low-rank-approximation-and-conditioning.md
       - "Day 6. Linear Algebra II Checkpoint": weeks/week-03-linear-algebra-ii/day-6-linear-algebra-ii-checkpoint.md
+      - "Teaching guide": weeks/week-03-linear-algebra-ii/teaching-guide.md
     - "Week 4. Single-Variable Calculus and Numerical Error":
       - weeks/week-04-single-variable-calculus-and-numerical-error/index.md
       - "Day 1. Derivative as Linear and Quadratic Approximation": weeks/week-04-single-variable-calculus-and-numerical-error/day-1-derivative-as-linear-and-quadratic-approximation.md

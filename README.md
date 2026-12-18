@@ -6,7 +6,7 @@
   <img alt="Version" src="https://img.shields.io/badge/version-2.2-1F3A5F">
   <img alt="Weeks" src="https://img.shields.io/badge/weeks-18-2A7F8E">
   <img alt="Planned study" src="https://img.shields.io/badge/planned%20study-324%20h-2A7F8E">
-  <img alt="Written lessons" src="https://img.shields.io/badge/written%20lessons-weeks%201--2-D9822B">
+  <img alt="Written lessons" src="https://img.shields.io/badge/written%20lessons-weeks%201--3-D9822B">
   <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-5B6670">
 </p>
 
@@ -14,7 +14,7 @@
 
 An 18-week course in the mathematics that students of AI and robotics need to read modern systems and the technologies that follow them. The mathematics comes first. Applications (model training and inference, robotics and signal processing, controllers, simulation, hardware, databases) appear only as short examples that show why a topic matters. Engineering depth belongs to later technical roadmaps.
 
-The course has two layers. **The roadmap** (complete for all 18 weeks) gives every day a plan: what to watch and read, a task, a checked answer and what to keep. **The written lessons** (complete for Weeks 1 and 2, the other weeks in preparation) turn each day into a full lesson page with study notes, worked examples, figures, practice with solutions, common mistakes, a self-test and teacher's notes, plus a teaching guide for every week. Every number in a written lesson is recomputed by a script in this repository.
+The course has two layers. **The roadmap** (complete for all 18 weeks) gives every day a plan: what to watch and read, a task, a checked answer and what to keep. **The written lessons** (complete for Weeks 1 to 3, the other weeks in preparation) turn each day into a full lesson page with study notes, worked examples, figures, practice with solutions, common mistakes, a self-test and teacher's notes, plus a teaching guide for every week. Every number in a written lesson is recomputed by a script in this repository.
 
 **Download the roadmap:** [PDF](downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.2.pdf) · [Word](downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.2.docx) (the 18-week plan in one file; the written lessons are on the website and in `docs/weeks/`).
 
@@ -30,7 +30,7 @@ Every subject is taught as mathematics that a student can calculate by hand, and
 |---|---|
 | Length | 18 weeks, six three-hour sessions a week (Day 7 free), 324 planned study hours |
 | Daily routine | Watch, Read, Task, Check, Keep. Every Task has a recomputed answer on its Check line |
-| Written lessons | Study notes with derivations, worked examples and figures drawn from code; graded practice with folded solutions; common mistakes; a self-test; teacher's notes. Weeks 1 and 2 complete |
+| Written lessons | Study notes with derivations, worked examples and figures drawn from code; graded practice with folded solutions; common mistakes; a self-test; teacher's notes. Weeks 1 to 3 complete |
 | For teachers | A teaching guide per written week: outcomes, prerequisite check, a timed plan for each session, misconceptions, pacing, oral questions and how to mark the checkpoint |
 | Assessment | Day 6 of each week is a closed-notes checkpoint with a repair path that names the day to redo |
 | Load | Weeks 2, 3, 17 and 18 are heavy by design; Week 16 is light |
@@ -48,7 +48,7 @@ Every subject is taught as mathematics that a student can calculate by hand, and
 |---:|---|:---:|:---:|---|
 | 1 | [Foundations and notation](docs/weeks/week-01-foundations-and-notation/index.md) | Medium | Lessons | Functions, exp/log, trig, sums and products, sets and logic, complex numbers (polar, Euler), number bases (positional, binary, scientific notation) |
 | 2 | [Linear algebra I](docs/weeks/week-02-linear-algebra-i/index.md) | Heavy | Lessons | Vectors, norms ($\ell_0,\ell_1,\ell_2$), dot product, matrices as maps, elimination, rank, subspaces, operation counts for matrix-vector vs matrix-matrix products |
-| 3 | [Linear algebra II](docs/weeks/week-03-linear-algebra-ii/index.md) | Heavy | Plan | Projection, Gram-Schmidt and QR, least squares, eigenvalues (real and complex), SVD and truncated SVD, PCA, conditioning |
+| 3 | [Linear algebra II](docs/weeks/week-03-linear-algebra-ii/index.md) | Heavy | Lessons | Projection, Gram-Schmidt and QR, least squares, eigenvalues (real and complex), SVD and truncated SVD, PCA, conditioning |
 | 4 | [Single-variable calculus and numerical error](docs/weeks/week-04-single-variable-calculus-and-numerical-error/index.md) | Medium | Plan | Derivatives, Taylor with error term, integrals, numerical integration, floating point, rounding, cancellation |
 | 5 | [Multivariable calculus](docs/weeks/week-05-multivariable-calculus/index.md) | Medium | Plan | Gradient, Jacobian, Hessian, 2nd-order Taylor, multiple integrals, change of variables |
 | 6 | [Matrix calculus and computation](docs/weeks/week-06-matrix-calculus-and-computation/index.md) | Medium | Plan | Matrix derivatives, chain rule on graphs (backprop), stable softmax and log-sum-exp, affine quantization map $q=\text{round}(x/s)+z$, straight-through estimator |

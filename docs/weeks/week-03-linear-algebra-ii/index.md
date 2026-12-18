@@ -2,6 +2,21 @@
 
 18 hours in six sessions. Load: heavy. Builds on: Week 2 (subspaces, rank, elimination) and Week 1 (complex numbers, for rotation eigenvalues).
 
+<!-- site:start -->
+**Lessons this week**
+
+| Day | Lesson | Kind |
+|:---:|---|---|
+| 1 | [Orthogonal Projection](day-1-orthogonal-projection.md) | Lesson |
+| 2 | [Least Squares as Projection](day-2-least-squares-as-projection.md) | Lesson |
+| 3 | [Gram-Schmidt and the QR Factorisation](day-3-gram-schmidt-and-the-qr-factorisation.md) | Lesson |
+| 4 | [Eigenvalues, Rotation, and Powers](day-4-eigenvalues-rotation-and-powers.md) | Lesson |
+| 5 | [The SVD, Low-Rank Approximation, and Conditioning](day-5-the-svd-low-rank-approximation-and-conditioning.md) | Lesson |
+| 6 | [Linear Algebra II Checkpoint](day-6-linear-algebra-ii-checkpoint.md) | Closed-notes checkpoint |
+
+For the teacher: [Week 3 teaching guide](teaching-guide.md), with the session plans, misconceptions, pacing and how to mark the checkpoint.
+<!-- site:end -->
+
 ## Why this week matters
 
 **Why learn it.** Real data never fits exactly, so engineers fit models by least squares, compress with low-rank approximations, and ask whether a repeated update settles or blows up. These are the working tools of data analysis.

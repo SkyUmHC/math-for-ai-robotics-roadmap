@@ -2,6 +2,10 @@
 
 All notable changes to the roadmap are listed here, newest first.
 
+## 2.3: 18 December 2026
+
+- Written lessons for Week 3 (Linear Algebra II): projection, least squares, Gram-Schmidt and QR, eigenvalues including complex eigenvalues and powers, the SVD with low-rank approximation and conditioning, and a closed-notes checkpoint, with a teaching guide and seven figures drawn by code. `scripts/verify/w03.py` recomputes every number (592 checks).
+
 ## 2.2: 18 December 2026
 
 - Written lessons for Weeks 1 and 2: twelve day pages with study notes, worked examples, figures, practice with folded solutions, common mistakes, a self-test and teacher's notes, two closed-notes checkpoints with marking schemes and repair paths, and a teaching guide for each week. The other sixteen weeks keep their complete daily plans; their lessons are in preparation.

@@ -77,6 +77,6 @@ def on_page_markdown(markdown, page, config, files):
         if not w.get('lessons'):
             note = ('<div class="mf-pending"><b>The written lesson for this day is in preparation.</b> '
                     'The day\'s plan below is complete: watch, read, do the task and check your answer. '
-                    'Weeks 1 and 2 show the full lesson format.</div>\n\n')
+                    'The weeks marked Lessons show the full lesson format.</div>\n\n')
             markdown = re.sub(r'(<!-- plan:start -->)', note.replace('\\', '\\\\') + r'\1', markdown, count=1)
     return markdown
