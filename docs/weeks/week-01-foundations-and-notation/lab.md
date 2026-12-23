@@ -205,7 +205,7 @@ all imaginary parts below 1e-12: True
 
 </details>
 
-Corollary 1.48 says the exact sum is $0$; the computed sums are below $10^{-13}$, which is rounding error of a few multiples of $\epsilon$ per term. The sum of $k$-th powers is a geometric sum with ratio $\omega^k$ (Theorem 1.33): it equals $8$ when $\omega^k=1$, that is when $8$ divides $k$, and $0$ otherwise. This pattern is the orthogonality behind the Discrete Fourier Transform of Week 16. The two values of $(\sqrt3+i)^6$ agree with $-64$ (Corollary 1.44, Example 6 of Day 5).
+Corollary 1.48 says the exact sum is $0$; the computed sums are below $10^{-13}$, which is rounding error of a few multiples of $\epsilon$ per term. The sum of $k$-th powers is a geometric sum with ratio $\omega^k$ (Theorem 1.33): it equals $8$ when $\omega^k=1$, that is when $8$ divides $k$, and $0$ otherwise. This pattern is the orthogonality behind the Discrete Fourier Transform of Week 15. The two values of $(\sqrt3+i)^6$ agree with $-64$ (Corollary 1.44, Example 6 of Day 5).
 
 ### Lab 6: De Morgan's laws on all subsets and on random sets
 

@@ -21,6 +21,6 @@ The roadmap is built so that the teacher does not have to lecture. The teacher s
 
 **Using the examples.** The examples answer "why does this matter" and nothing more. Use them for five minutes at the start of a day, and when a student asks "where would I use this". Do not turn them into engineering lessons; the later AI, robotics, hardware, and database roadmaps teach those.
 
-**Heavy and light weeks.** In Weeks 2, 3, 16, and 17 the teacher should expect the class to need every optional resource list and the "drop it if over budget" notes. Weeks 14 and 15 are light on purpose, so use the spare time in Week 15 to consolidate Week 14.
+**Heavy and light weeks.** In Weeks 2, 3, 15, and 16 the teacher should expect the class to need every optional resource list and the "drop it if over budget" notes. Weeks 13 and 14 are light on purpose, so use the spare time in Week 14 to consolidate Week 13.
 
 **Self-study.** A student without a teacher follows the same daily routine. The Check lines and the Day 6 repair paths take the place of the teacher's marking.

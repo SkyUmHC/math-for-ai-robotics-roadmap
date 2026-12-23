@@ -212,7 +212,7 @@ Let $u=\tanh1=0.761594$. Then $g'(1)=(1-\tanh^2u)\cdot(1-\tanh^21)=0.587817\time
 
 <summary>Solution</summary>
 
-The step in the formula is $h=x-a=0.2$, not $x=1.2$. A sanity check shows the answer is impossible: $1.2<e$, so $\ln1.2<\ln e=1$, yet the student got $1.2$. Correct: $\ln1.2\approx0+1\cdot0.2=0.2$, and with the curvature term, $0.2-\tfrac12(0.2)^2=0.18$. The true value is $0.1823$.
+The step in the formula is $h=x-a=0.2$, not $x=1.2$. A sanity check shows the answer is impossible: $1.2 < e$, so $\ln1.2<\ln e=1$, yet the student got $1.2$. Correct: $\ln1.2\approx0+1\cdot0.2=0.2$, and with the curvature term, $0.2-\tfrac12(0.2)^2=0.18$. The true value is $0.1823$.
 
 </details>
 

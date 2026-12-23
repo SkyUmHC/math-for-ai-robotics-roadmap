@@ -169,7 +169,7 @@ Week 3 is a heavy week, and the sources carry more than the sessions can hold. U
 
 **After a failed part.** The student redoes the day named in the repair path, retries a different problem of the same type before the next week begins, and is marked on the retry. Note that the repair path of the plan lists Days 1, 2, 4 and 5; Day 3 is repaired through part (b) when a student used $QR$, and the checkpoint does not test it separately, so ask one oral question about $QR$ (question 4 of the oral checks below) during marking. If most of the class fails the same part, reteach it first, and use the failure to decide what to cut from Week 5, which uses least squares for the gradient of $\lVert Ax-b\rVert^2$.
 
-**Bridge and review.** The bridge problem needs complex numbers in polar form (Week 1) and the four fundamental subspaces (Week 2). If more than a third of the class cannot do part (i), schedule a short revision of polar form before Week 7 and Week 15; if part (ii) fails, revisit the left null space.
+**Bridge and review.** The bridge problem needs complex numbers in polar form (Week 1) and the four fundamental subspaces (Week 2). If more than a third of the class cannot do part (i), schedule a short revision of polar form before Week 7 and Week 14; if part (ii) fails, revisit the left null space.
 
 ## Materials
 

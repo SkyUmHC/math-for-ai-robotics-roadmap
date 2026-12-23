@@ -228,7 +228,7 @@ $\lVert a_1\rVert=5$, $q_1=\tfrac15(4,3)^\top$, $r_{12}=q_1\cdot a_2=\tfrac{4+21
 
 ## Why it matters
 
-Library routines solve least-squares problems through a QR factorisation because it avoids the rounding trouble of $A^\top A$ (Train, Sim). The idea "subtract what is already explained, keep the rest" returns in Week 16 as projection onto an orthonormal family of sines and cosines, and orthogonal matrices are the rotations and reflections of Week 15 (Rob).
+Library routines solve least-squares problems through a QR factorisation because it avoids the rounding trouble of $A^\top A$ (Train, Sim). The idea "subtract what is already explained, keep the rest" returns in Week 15 as projection onto an orthonormal family of sines and cosines, and orthogonal matrices are the rotations and reflections of Week 14 (Rob).
 
 ## Self-test
 

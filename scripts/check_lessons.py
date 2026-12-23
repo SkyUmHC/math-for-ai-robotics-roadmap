@@ -52,6 +52,10 @@ def common(path, t, new_text):
         if '—' in l: err('em dash (use a comma, colon or full stop): ' + l[:60])
         if re.search(r'https?://', l): err('web address in new material (cite resource IDs instead): ' + l[:60])
         if re.search('[\U0001F300-\U0001FAFF\u2600-\u27BF]', l): err('emoji or pictograph: ' + l[:50])
+    for block in re.findall(r'<details[^>]*>(.*?)</details>', t, flags=re.S):
+        block = re.sub(r'```.*?```', ' ', block, flags=re.S)
+        for m in re.finditer(r'<(?!(?:/?(?:summary|details|br|a|sup|sub|em|strong|b|i)\b|!--))(?=[A-Za-z/!])', block):
+            err('"<" directly before a letter inside a hidden block is read as an HTML tag (write "a < b"): ' + block[max(0, m.start() - 20):m.start() + 20].replace('\n', ' '))
     for m in re.finditer(r'!\[[^\]]*\]\(([^)]+)\)', t):
         img = os.path.normpath(os.path.join(os.path.dirname(path), m.group(1)))
         if not os.path.exists(img): err('image not found: ' + m.group(1))

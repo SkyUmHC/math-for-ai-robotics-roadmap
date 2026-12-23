@@ -4,7 +4,7 @@
 
 A practical three-hour allocation is 60 minutes for selected video portions, 30 minutes for reading, 75 minutes for calculations, and 15 minutes for checking and correcting the work. These are planning budgets, not claims about source-video runtimes. Video runtimes are recorded only where a page or playlist displayed them; otherwise a resource says so. Where the assigned videos for a day can exceed 60 minutes, the day or the week's "Known gaps" paragraph says what to drop.
 
-Load ratings in the course map are estimates of the amount of new material: L is light, M is medium, H is heavy. Each week's plan is written against its rating; Weeks 2, 3, 16, and 17 are the heavy ones.
+Load ratings in the course map are estimates of the amount of new material: L is light, M is medium, H is heavy. Each week's plan is written against its rating; Weeks 2, 3, 15, and 16 are the heavy ones.
 
 <a id="guide-how-to-read"></a>
 

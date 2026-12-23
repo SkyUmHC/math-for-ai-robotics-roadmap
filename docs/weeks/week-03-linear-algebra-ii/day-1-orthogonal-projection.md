@@ -250,7 +250,7 @@ Removing the part of a vector that lies along a given direction is a projection:
 
 **Spot the misconception.** Walk the room during the Task. Any $p$ longer than $b$ means a $\lVert a\rVert$ versus $\lVert a\rVert^2$ slip; have the student apply the length check themselves.
 
-**If time is short.** Do A1, B1 and D1 in class; leave C1 and E1 for Day 7. C1 is worth returning to in Week 15 (reflections and rotations).
+**If time is short.** Do A1, B1 and D1 in class; leave C1 and E1 for Day 7. C1 is worth returning to in Week 14 (reflections and rotations).
 
 </details>
 

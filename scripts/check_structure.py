@@ -4,7 +4,7 @@
 Each week is read as its index.md plus the plan block of each day page (the roadmap view of the
 week). Lesson content is checked by check_lessons.py.
 
-Checks: 17 weeks, required sections, six days per week with Watch/Task/Check/Keep,
+Checks: 16 weeks, required sections, six days per week with Watch/Task/Check/Keep,
 resource IDs used in a day resolve to a table row, unique IDs, table shape, LaTeX
 delimiters, and that docs/ + weeks/ assemble into the single Markdown file the exports use.
 """
@@ -30,7 +30,7 @@ for w in man['weeks']:
         parts.append(assemble.plan_block(assemble.read(w['dir'] + '/' + d['file']), d['file']))
     WEEKS[w['dir']] = '\n\n'.join(parts)
 files = sorted(WEEKS)
-if len(files) != 17: err('expected 17 weeks, found %d' % len(files))
+if len(files) != 16: err('expected 16 weeks, found %d' % len(files))
 all_ids = {}
 SECTIONS = ['Why this week matters', 'Overall purpose', 'Connecting the mathematics to examples', 'Resources',
             'Alternative video sources (not YouTube)']
@@ -85,7 +85,7 @@ for d in man['docs']:
     if not os.path.exists(os.path.join(ROOT, d['file'])): err('missing doc ' + d['file'])
 try:
     out = assemble.assemble()
-    if out.count('\n##### Day ') != 102: err('assembled file has %d Day headings, expected 102' % out.count('\n##### Day '))
+    if out.count('\n##### Day ') != 96: err('assembled file has %d Day headings, expected 96' % out.count('\n##### Day '))
 except Exception as e:
     err('assembly failed: %r' % e)
 n_alt = sum(1 for i in all_ids if i[3] == 'A')

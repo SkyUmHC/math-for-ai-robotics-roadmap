@@ -39,6 +39,7 @@ Teach calculus as the mathematics of approximation, and then teach what a comput
 - **Approximating a function a chip cannot compute directly.** A low-degree Taylor polynomial with a known error bound can replace $e^x$ on a small interval; the exercise in Day 3 bounds that error for a degree-2 polynomial (no verified source gives a hardware example, so the exercise is the example).
 - **Small steps in finite differences.** A numerical derivative improves as the step shrinks, until rounding error takes over (Day 5).
 - **Overflow in exponentials.** $e^{x}$ overflows in double precision near $x=710$, which is why Week 6 computes softmax with a shift.
+- **PID controller.** A robot command built from an error, its integral and its derivative uses the trapezoid rule and a difference quotient (Day 4). Week 7 asks whether the controlled system settles.
 
 ## Resources
 

@@ -125,7 +125,7 @@ Why it works: each division by $2$ peels off the lowest bit, because an integer 
 
 *Proof.* Each term $d_ib^i$ is at least $0$ and at most $(b-1)b^i$. Summing over $i=0,\dots,k-1$ and using Theorem 1.33, the value is at most $(b-1)\dfrac{b^k-1}{b-1}=b^k-1$, with equality exactly when every digit is $b-1$. $\square$
 
-Every integer from $0$ to $b^k-1$ does have a $k$-digit representation (repeated division produces it), and it is unique (see Go further). So $k$ bits hold exactly $2^k$ different values, $0$ to $2^k-1$. A byte ($k=8$) holds $0$ to $255$. To label $N$ different items you need $\lceil\log_2N\rceil$ bits: for $N=1000$, $\log_21000\approx9.9658$, so $10$ bits (and $2^{10}=1024\ge1000>2^9$). Hexadecimal, base $16$ with digits $0$ to $9$ and $A$ to $F$, is a compact way to write groups of four bits: $\mathrm{FF}_{16}=255$. Multiplying by $2$ shifts every bit one place left: $101_2\cdot2=1010_2$. Week 14 returns to binary arithmetic and integer formats.
+Every integer from $0$ to $b^k-1$ does have a $k$-digit representation (repeated division produces it), and it is unique (see Go further). So $k$ bits hold exactly $2^k$ different values, $0$ to $2^k-1$. A byte ($k=8$) holds $0$ to $255$. To label $N$ different items you need $\lceil\log_2N\rceil$ bits: for $N=1000$, $\log_21000\approx9.9658$, so $10$ bits (and $2^{10}=1024\ge1000>2^9$). Hexadecimal, base $16$ with digits $0$ to $9$ and $A$ to $F$, is a compact way to write groups of four bits: $\mathrm{FF}_{16}=255$. Multiplying by $2$ shifts every bit one place left: $101_2\cdot2=1010_2$. Week 13 returns to binary arithmetic and integer formats.
 
 ### 6. Scientific notation and orders of magnitude
 

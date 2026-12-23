@@ -363,6 +363,17 @@ c.close('D4 T_2n = (T_n + M_n)/2', (trap(np.exp, 0, 1, 8), trap(np.sin, 0, np.pi
 c.close('D4 S_2n = (T_n + 2M_n)/3', simp(np.exp, 0, 1, 8), (trap(np.exp, 0, 1, 4) + 2 * mid(np.exp, 0, 1, 4)) / 3, 1e-12)
 c.close('D4 Prop 4.26 trapezoid E/h^2 tends to -(f\'(b)-f\'(a))/12', (ex - trap(np.exp, 0, 1, 256)) * 256 ** 2, -(math.e - 1) / 12, 1e-5)
 
+# Section 8: one PID step
+kp, ki, kd, h_pid = sp.Integer(2), sp.Integer(1), sp.Rational(1, 2), sp.Rational(1, 10)
+e_pid = [sp.Integer(1), sp.Rational(4, 5), sp.Rational(1, 2)]
+T_pid = h_pid / 2 * (e_pid[0] + 2 * e_pid[1] + e_pid[2])
+slope_pid = (e_pid[2] - e_pid[1]) / h_pid
+c.exact('D4 PID proportional term', kp * e_pid[2], sp.Integer(1))
+c.exact('D4 PID trapezoid integral', T_pid, sp.Rational(155, 1000))
+c.exact('D4 PID difference quotient', slope_pid, sp.Integer(-3))
+c.exact('D4 PID derivative term', kd * slope_pid, sp.Rational(-3, 2))
+c.exact('D4 PID command', kp * e_pid[2] + ki * T_pid + kd * slope_pid, sp.Rational(-345, 1000))
+
 # ==== Day 5 (lesson writer) ====
 # ---- Section 2: formats, the toy system, epsilon and u
 from fractions import Fraction as Fr

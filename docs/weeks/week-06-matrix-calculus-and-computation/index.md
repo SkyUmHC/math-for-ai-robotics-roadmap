@@ -2,6 +2,23 @@
 
 18 hours in six sessions. Load: medium. Builds on: Week 5 (gradient, Jacobian, chain rule, Hessian), Week 3 (matrix products, least squares), Week 4 (overflow, rounding).
 
+<!-- site:start -->
+**Lessons this week**
+
+| Day | Lesson | Kind |
+|:---:|---|---|
+| 1 | [Vector Derivatives and the Jacobian](day-1-vector-derivatives-and-the-jacobian.md) | Lesson |
+| 2 | [Derivatives with Respect to a Matrix](day-2-derivatives-with-respect-to-a-matrix.md) | Lesson |
+| 3 | [Chain Rule on a Computational Graph](day-3-chain-rule-on-a-computational-graph.md) | Lesson |
+| 4 | [Backpropagation Through a Linear Layer](day-4-backpropagation-through-a-linear-layer.md) | Lesson |
+| 5 | [Stable Softmax, Streaming Softmax, Quantization, and the Straight-Through Estimator](day-5-stable-softmax-streaming-softmax-quantization-and-the-straight-through-estimator.md) | Lesson |
+| 6 | [Matrix Calculus and Computation Checkpoint](day-6-matrix-calculus-and-computation-checkpoint.md) | Closed-notes checkpoint |
+
+Also this week: the [reference sheet](reference.md) (notation, definitions, results and formulas on one page) and the [computational lab](lab.md) (numerical experiments with checked output).
+
+For the teacher: [Week 6 teaching guide](teaching-guide.md), with the session plans, misconceptions, pacing and how to mark the checkpoint.
+<!-- site:end -->
+
 ## Why this week matters
 
 **Why learn it.** Backpropagation is the chain rule written with matrices. Every deep-learning framework applies it automatically, but someone who can do it by hand can find out why a training run fails.
@@ -39,7 +56,7 @@ All pages inspected on 13 December 2026. 18.S096 has 17 video parts with no dura
 | W06R1 | Justin Johnson, "Derivatives, Backpropagation, and Vectorization" (Stanford CS231n handout, 7 pp.). [PDF](https://cs231n.stanford.edu/handouts/derivatives.pdf). Sections 1.1-1.3 (pp. 1-4) on Day 1; section 2 "Backpropagation with Tensors" (pp. 5-7) on Day 3 | Core, Days 1 and 3 | Free | Content checked. Scalar, gradient, Jacobian, and the chain rule as matrix products |
 | W06R2 | MIT 18.S096 notes chapter 5, section 5.1 (PDF pp. 1-3). [PDF](https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_lec05.pdf) | Core, Day 2 | Free | Content checked. Frobenius inner product $\langle A,B\rangle=\mathrm{tr}(A^\top B)$; gradient has the shape of $x$; $f(x)=x^\top Ax$ has $\nabla f=(A+A^\top)x$ |
 | W06R3 | Stanford CS231n, "Backpropagation, Intuitions". [Page](https://cs231n.github.io/optimization-2/) | Core, Day 3 | Free | Content checked (section level): chain rule, sigmoid example, patterns in backward flow, gradients for vectorised operations. It does not use the term "computational graph" and does not discuss stable softmax |
-| W06R4 | Justin Johnson, "Backpropagation for a Linear Layer" (4 pp.). [PDF](https://cs231n.stanford.edu/handouts/linear-backprop.pdf) | Core, Day 4 | Free | Content checked. $Y=XW$ gives $\partial L/\partial X=(\partial L/\partial Y)W^\top$ and $\partial L/\partial W=X^\top(\partial L/\partial Y)$. With $L=\Vert XW-y\Vert ^2$ the second formula gives $X^\top$ times the residual, matching Week 5 |
+| W06R4 | Justin Johnson, "Backpropagation for a Linear Layer" (4 pp.). [PDF](https://cs231n.stanford.edu/handouts/linear-backprop.pdf) | Core, Day 4 | Free | Content checked. $Y=XW$ gives $\partial L/\partial X=(\partial L/\partial Y)W^\top$ and $\partial L/\partial W=X^\top(\partial L/\partial Y)$. With $L=\Vert XW-y\Vert ^2$ the second formula gives $2X^\top$ times the residual, matching Week 5 |
 | W06R5 | Nick Higham, "What Is the Log-Sum-Exp Function?" (5 January 2021). [Blog](https://nhigham.com/2021/01/05/what-is-the-log-sum-exp-function/) | Core, Day 5 | Free | Content checked. $\mathrm{lse}(x)=\max(x)+\log\sum e^{x_i-\max(x)}$. Overflow near $12$ (half), $89$ (single), $710$ (double). Worked values: $\mathrm{lse}[1,2,3]\approx3.407605964444380$, $\mathrm{lse}[1,2,30]\approx30.00000000000095$ |
 | W06R6 | Milakov and Gimelshein, "Online normalizer calculation for softmax" (NVIDIA), sections 2-3 (pp. 2-3). [arXiv](https://arxiv.org/abs/1805.02867) | Core, Day 5 | Free | Content checked. Safe softmax uses $x_i-\max$; the online version updates $d_j=d_{j-1}e^{m_{j-1}-m_j}+e^{x_j-m_j}$ in one pass |
 | W06R7 | Jacob et al., "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference", section 2.1 (p. 2) and section 3. [arXiv](https://arxiv.org/abs/1712.05877) | Core, Day 5 | Free | Content checked. Equation 1 is $r=S(q-Z)$. The inverse $q=\mathrm{round}(r/S)+Z$ is implied rather than written as such. Section 3 describes simulated quantization in the forward pass |

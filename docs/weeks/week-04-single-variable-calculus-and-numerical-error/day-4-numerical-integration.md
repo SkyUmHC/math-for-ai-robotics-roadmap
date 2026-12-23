@@ -153,6 +153,22 @@ for n in (4, 8, 16):
 
 Each time $n$ doubles, the first error column falls by a factor of about $4$ and the second by about $16$.
 
+### 8. Example: a PID controller
+
+A controller watches an error $e(t)$, the difference between where a robot joint should be and where it is (Ctrl). A PID controller builds its command $u$ from three terms: one proportional to the error, one to its integral and one to its derivative.
+
+$$u(t)=K_p\,e(t)+K_i\int_0^te(s)\,ds+K_d\,e'(t).$$
+
+The constants $K_p$, $K_i$ and $K_d$ are called the gains. A computer has only samples of $e$, so it uses the trapezoid rule for the integral and a difference quotient for the derivative.
+
+**Worked example 4 (one PID step).** Take $K_p=2$, $K_i=1$, $K_d=0.5$, a step $h=0.1$ and the errors $e_0=1.0$, $e_1=0.8$, $e_2=0.5$ at the times $0$, $0.1$ and $0.2$.
+Proportional term: $K_pe_2=1.0$.
+Integral term: $T_2=\tfrac h2(e_0+2e_1+e_2)=0.155$, so the term is $K_iT_2=0.155$.
+Derivative term: $(e_2-e_1)/h=-3$, so the term is $K_d(-3)=-1.5$.
+Command: $u=1.0+0.155-1.5=-0.345$.
+
+The error is still positive, yet the command is negative. The error is falling fast, so the derivative term brakes before the target is reached. Whether the controlled system settles is a question about differential equations, which Week 7 takes up.
+
 ## Today's work
 
 <!-- plan:start -->

@@ -2,6 +2,17 @@
 
 All notable changes to the roadmap are listed here, newest first.
 
+## 2.7: 23 December 2026
+
+- Written lessons for Week 6 (Matrix Calculus and Computation): vector and matrix derivatives, computational graphs and the reverse pass, backpropagation through a linear layer, stable softmax, quantization and the straight-through estimator, and a closed-notes checkpoint. 44 numbered definitions and results, 8 figures.
+- Written lessons for Week 7 (Ordinary Differential Equations and Difference Equations): first and second-order equations, the trace-determinant test, the matrix exponential, difference equations, Euler and Runge-Kutta methods and the stability of the step, and a closed-notes checkpoint. 49 numbered definitions and results, 11 figures.
+- Both weeks have a teaching guide, a reference sheet and a computational lab. `scripts/verify/w06.py` (425 checks) and `w07.py` (605 checks) recompute the numbers. Verification now covers 3,679 checks for Weeks 1 to 7.
+- The lesson checker now rejects `<` written directly before a letter inside a hidden block, which the website can read as an HTML tag.
+- The week on decision theory and policy gradients is removed. The course is now 16 weeks (288 planned hours) and no longer teaches the Bellman equation, value iteration, policy gradients or importance sampling. No other week depended on it. Speculative decoding stays, through rejection sampling in Week 12.
+- Binary numbers, Geometry and the two Fourier weeks move from Weeks 14 to 17 to Weeks 13 to 16, with their resource IDs.
+- Week 4, Day 4 gains a short example of a PID controller, with one step worked by hand.
+- The PDF and Word downloads are rebuilt as version 2.7.
+
 ## 2.6: 23 December 2026
 
 - The course is now 17 weeks (306 planned hours), down from 18. The two discrete mathematics weeks are replaced by one light week, Week 14: Binary Numbers and Boolean Algebra (binary and hexadecimal, two's complement and overflow, truth tables and laws, simplification and logic gates, binary addition from gates, and a checkpoint).

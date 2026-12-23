@@ -13,10 +13,10 @@ cover=r'''```{=latex}
 \vspace{0.5cm}
 {\color{teal}\rule{\textwidth}{1.6pt}}\par
 \vspace{0.4cm}
-{\raggedright\sffamily\fontsize{15}{20}\selectfont\color{greyt} A 17-week mathematics roadmap\\ with weekly learning plans\par}
+{\raggedright\sffamily\fontsize{15}{20}\selectfont\color{greyt} A 16-week mathematics roadmap\\ with weekly learning plans\par}
 \vspace{1.6cm}
 {\sffamily\color{greyt} Curriculum working draft\par}
-{\sffamily\bfseries\large\color{navy} Version 2.6 \textperiodcentered{} 23 December 2026\par}
+{\sffamily\bfseries\large\color{navy} Version 2.7 \textperiodcentered{} 23 December 2026\par}
 \vspace{1.2cm}
 ```
 
@@ -32,7 +32,7 @@ cover+=intro+r'''
 ```
 
 '''
-rest=rest.replace('# 17-week course map','```{=latex}\n\\clearpage\n```\n\n# 17-week course map',1)
+rest=rest.replace('# 16-week course map','```{=latex}\n\\clearpage\n```\n\n# 16-week course map',1)
 for hd in ('# How this roadmap differs from a normal one',):
     rest=rest.replace(hd,'```{=latex}\n\\clearpage\n```\n\n'+hd,1)
 rest=rest.replace('\n### Resources\n','\n```{=latex}\n\\Needspace{14\\baselineskip}\n```\n\n### Resources\n')

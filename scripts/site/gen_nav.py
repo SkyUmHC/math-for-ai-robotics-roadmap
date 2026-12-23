@@ -11,10 +11,10 @@ def q(s): return '"' + s.replace('"', '\\"') + '"'
 
 L = ['nav:', '  - Home: index.md', '  - Start here: start-here.md', '  - The roadmap:']
 for f, t in [('key-idea-and-strengths', 'Key idea and strengths'), ('why-learn-this', 'Why learn this mathematics'),
-             ('course-map', '17-week course map'), ('how-to-read-the-plan', 'How to read the plan'),
+             ('course-map', '16-week course map'), ('how-to-read-the-plan', 'How to read the plan'),
              ('design-decisions', 'Design decisions'), ('conventions', 'Conventions'), ('resource-verification', 'Resource verification')]:
     L.append('    - %s: guide/%s.md' % (q(t), f))
-groups = [('Weeks 1-6', range(1, 7)), ('Weeks 7-12', range(7, 13)), ('Weeks 13-17', range(13, 18))]
+groups = [('Weeks 1-6', range(1, 7)), ('Weeks 7-12', range(7, 13)), ('Weeks 13-16', range(13, 17))]
 for gname, rng in groups:
     L.append('  - %s:' % q(gname))
     for w in man['weeks']:

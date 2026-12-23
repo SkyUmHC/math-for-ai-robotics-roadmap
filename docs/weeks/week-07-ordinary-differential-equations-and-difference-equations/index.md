@@ -2,6 +2,23 @@
 
 18 hours in six sessions. Load: medium. Builds on: Week 1 (complex numbers), Week 3 (eigenvalues), Week 4 (Taylor series and Euler's method for integrals).
 
+<!-- site:start -->
+**Lessons this week**
+
+| Day | Lesson | Kind |
+|:---:|---|---|
+| 1 | [First- and Second-Order ODEs and the State Form](day-1-first-and-second-order-odes-and-the-state-form.md) | Lesson |
+| 2 | [Systems $x'=Ax$ and the Trace-Determinant Test](day-2-systems-x-ax-and-the-trace-determinant-test.md) | Lesson |
+| 3 | [The Matrix Exponential](day-3-the-matrix-exponential.md) | Lesson |
+| 4 | [Difference Equations](day-4-difference-equations.md) | Lesson |
+| 5 | [Euler and Runge-Kutta Methods, and Stability of the Step](day-5-euler-and-runge-kutta-methods-and-stability-of-the-step.md) | Lesson |
+| 6 | [Differential and Difference Equation Checkpoint](day-6-differential-and-difference-equation-checkpoint.md) | Closed-notes checkpoint |
+
+Also this week: the [reference sheet](reference.md) (notation, definitions, results and formulas on one page) and the [computational lab](lab.md) (numerical experiments with checked output).
+
+For the teacher: [Week 7 teaching guide](teaching-guide.md), with the session plans, misconceptions, pacing and how to mark the checkpoint.
+<!-- site:end -->
+
 ## Why this week matters
 
 **Why learn it.** A robot, a controller, a physics simulation, and a recurrent layer all update themselves step by step. Their behaviour is an ODE or a difference equation, and its eigenvalues decide whether it stays stable.
@@ -18,7 +35,7 @@ Show that the behaviour of a system that updates itself, whether continuously ($
 
 - **Robot state update and feedback stability.** A state estimate or a controlled joint is $x_{k+1}=Ax_k$ or $x'=Ax$. Whether it settles is the eigenvalue test of Days 2 to 4.
 - **Simulation step size.** Day 5 shows a step size that is too large turns a decaying solution into a growing one.
-- **Recurrent and state-space layers.** A layer that updates a hidden state as $h_{k+1}=Ah_k+Bu_k$ is Day 4's equation with an input. Week 16 unrolls it into a convolution.
+- **Recurrent and state-space layers.** A layer that updates a hidden state as $h_{k+1}=Ah_k+Bu_k$ is Day 4's equation with an input. Week 15 unrolls it into a convolution.
 - **Diffusion sampling as ODE solving.** Generating a sample can be done by integrating an ODE in steps; fewer steps mean more error (Day 5). One sentence only.
 
 ## Resources

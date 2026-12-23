@@ -27,7 +27,7 @@ For the teacher: [Week 1 teaching guide](teaching-guide.md), with the session pl
 
 ## Overall purpose
 
-Give every student the same working vocabulary before the heavy weeks begin: functions and their inverses, exponentials and logarithms, trigonometry on the unit circle, sets and logic, sum and product notation, positional number systems, and complex numbers in rectangular and polar form. The aim is fluency, not new theory. Two ideas carry forward most often. Logarithms turn products into sums, which is why long products of probabilities are handled as sums of logs from Week 10 onward. The polar form $re^{i\theta}$ turns multiplication into adding angles, which returns in Weeks 3, 15, 16, and 17.
+Give every student the same working vocabulary before the heavy weeks begin: functions and their inverses, exponentials and logarithms, trigonometry on the unit circle, sets and logic, sum and product notation, positional number systems, and complex numbers in rectangular and polar form. The aim is fluency, not new theory. Two ideas carry forward most often. Logarithms turn products into sums, which is why long products of probabilities are handled as sums of logs from Week 10 onward. The polar form $re^{i\theta}$ turns multiplication into adding angles, which returns in Weeks 3, 14, 15, and 16.
 
 **Scope and fit:** There is no single famous-university video course for this material, so the week mixes MIT pieces (Strang's *Highlights of Calculus*, RES.6-012 sets, 6.1200J notes, 18.03SC complex numbers), a University of Utah trigonometry course, and CS50 for binary. It is a patchwork, and the Known gaps note says where. Calculus (Weeks 4-6), proofs, and floating-point detail are outside this week; a short optional floating-point reading is listed but not scheduled.
 
@@ -36,7 +36,7 @@ Give every student the same working vocabulary before the heavy weeks begin: fun
 - **Log-probabilities.** A sequence of tokens with probabilities $0.5$, $0.25$, $0.1$ has probability $0.0125$, and the sum of the natural logs is $-4.382$. Models score sequences by summing logs because long products underflow (Day 1).
 - **Tables as sets.** A database table is a set of rows; selecting rows and combining tables are set operations.
 - **Binary and number bases.** A byte holds $8$ binary digits and represents $0$ to $255$; the number system explains why hardware uses powers of two (Day 4).
-- **Euler's formula and rotation.** $e^{i\theta}$ moves around the unit circle; this is the seed of rotations in Week 15 and of Fourier analysis in Weeks 16-17 (Day 5).
+- **Euler's formula and rotation.** $e^{i\theta}$ moves around the unit circle; this is the seed of rotations in Week 14 and of Fourier analysis in Weeks 15-16 (Day 5).
 
 ## Resources
 

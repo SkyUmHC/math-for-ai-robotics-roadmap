@@ -6,7 +6,7 @@
 
 Use column vectors and column gradients unless a resource explicitly states another convention. The Markov-chain example uses row distributions with row-stochastic transition matrices. Translate the layout before multiplying. Natural logarithms give information quantities in nats.
 
-For continuous Fourier calculations use frequency $f$ in hertz and the kernel $e^{- 2\pi ift}$. Some resources use angular frequency $\omega = 2\pi f$ and $j = i$. Their inverse-transform normalization differs. State the convention before comparing formulas. The DFT here uses a negative forward exponent and inverse scaling $\frac{1}{N}$; the normalised version used in Week 16 puts $\frac{1}{\sqrt N}$ on both the forward and the inverse transform, which makes it an orthonormal change of basis. Machine epsilon is written $\epsilon=2^{-52}$ (the spacing above $1$) and unit roundoff $u=2^{-53}$; sources differ on which they call "machine epsilon".
+For continuous Fourier calculations use frequency $f$ in hertz and the kernel $e^{- 2\pi ift}$. Some resources use angular frequency $\omega = 2\pi f$ and $j = i$. Their inverse-transform normalization differs. State the convention before comparing formulas. The DFT here uses a negative forward exponent and inverse scaling $\frac{1}{N}$; the normalised version used in Week 15 puts $\frac{1}{\sqrt N}$ on both the forward and the inverse transform, which makes it an orthonormal change of basis. Machine epsilon is written $\epsilon=2^{-52}$ (the spacing above $1$) and unit roundoff $u=2^{-53}$; sources differ on which they call "machine epsilon".
 
 <a id="guide-daily-resources-and-practice"></a>
 

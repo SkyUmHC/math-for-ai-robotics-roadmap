@@ -8,7 +8,7 @@
 4. On Day 6, work the checkpoint with closed notes and no new video. If a part fails, the repair path names the Day to redo. Redo that Day's Task before the next week.
 5. Day 7 is free: use it for optional resources or to catch up.
 
-Weeks 2, 3, 16 and 17 are heavy and Weeks 14 and 15 are light. In a heavy week, use the "drop it if over budget" notes instead of skipping the Task.
+Weeks 2, 3, 15 and 16 are heavy and Weeks 13 and 14 are light. In a heavy week, use the "drop it if over budget" notes instead of skipping the Task.
 
 A calculator or a short script may check arithmetic after the mathematics is written down. It does not replace the written work.
 

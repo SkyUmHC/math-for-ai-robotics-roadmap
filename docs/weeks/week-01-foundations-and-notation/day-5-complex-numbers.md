@@ -132,13 +132,13 @@ Rearranging the terms of an infinite series needs care that Week 4 supplies, so 
 
 *Proof.* (i) is Theorem 1.43 in the new notation. (ii) is Proposition 1.13. (iii) By Proposition 1.14 (ii), $e^{-i\theta}=\cos\theta-i\sin\theta=\overline{e^{i\theta}}$, and by (i) $e^{i\theta}e^{-i\theta}=e^{0}=1$. (iv) Add and subtract $e^{i\theta}=\cos\theta+i\sin\theta$ and $e^{-i\theta}=\cos\theta-i\sin\theta$. (v) Read the points of the unit circle at $\frac\pi2$, $\pi$ and $2\pi$. $\square$
 
-The value $e^{i\pi}=-1$ is often written $e^{i\pi}+1=0$. The formulas (iv) are how Fourier series are written in Week 16.
+The value $e^{i\pi}=-1$ is often written $e^{i\pi}+1=0$. The formulas (iv) are how Fourier series are written in Week 15.
 
 ### 6. Rotation of the plane
 
 Treat the point $(x,y)$ as the number $x+iy$. Multiplying by $e^{i\theta}$ gives
 $$(x+iy)(\cos\theta+i\sin\theta)=(x\cos\theta-y\sin\theta)+i(x\sin\theta+y\cos\theta).$$
-So the point $(x,y)$ moves to $(x\cos\theta-y\sin\theta,\;x\sin\theta+y\cos\theta)$, which is $(x,y)$ turned anticlockwise by $\theta$ about the origin. This is multiplication by the rotation matrix of Week 15, and the fact that rotating twice is multiplying twice is the rule $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$.
+So the point $(x,y)$ moves to $(x\cos\theta-y\sin\theta,\;x\sin\theta+y\cos\theta)$, which is $(x,y)$ turned anticlockwise by $\theta$ about the origin. This is multiplication by the rotation matrix of Week 14, and the fact that rotating twice is multiplying twice is the rule $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$.
 
 **Example 7.** Rotate $(3,-2)$ by a quarter turn: $i(3-2i)=3i+2=2+3i$, the point $(2,3)$. Check: the lengths $\sqrt{13}$ agree and the dot product $3\cdot2+(-2)\cdot3=0$, so the two vectors are perpendicular. Rotate $(2,0)$ by $\frac\pi3$: $2e^{i\pi/3}=1+\sqrt3\,i$, the point $(1,\sqrt3)$.
 
@@ -166,7 +166,7 @@ For $k\ge n$ the values repeat.
 $$1+\omega+\dots+\omega^{n-1}=\frac{\omega^n-1}{\omega-1}=0,$$
 because $\omega^n=e^{2\pi i}=1$. $\square$
 
-Geometrically the $n$ unit vectors, placed head to tail, close up into a regular polygon (Figure 1.7, right, for $n=6$). The Discrete Fourier Transform of Week 16 is built from these numbers.
+Geometrically the $n$ unit vectors, placed head to tail, close up into a regular polygon (Figure 1.7, right, for $n=6$). The Discrete Fourier Transform of Week 15 is built from these numbers.
 
 ![Left: the four fourth roots of minus sixteen on a circle of radius two at 45, 135, 225 and 315 degrees. Right: six unit vectors, the powers of omega, placed head to tail forming a closed regular hexagon](../../assets/figures/w01/d5-roots.svg)
 
@@ -271,7 +271,7 @@ The ratio $\frac{-1}{-1}=1$ hides the signs, so $\arctan$ cannot see that the po
 
 ## Why it matters
 
-Euler's formula $e^{i\theta}=\cos\theta+i\sin\theta$ turns a rotation into a single multiplication, which is how rotations in the plane are first written in robotics (Rob) and how rotary position encodings are described in some sequence models (Inf). Complex eigenvalues of a real matrix, met in Week 3, come in conjugate pairs of this form and describe oscillation in a state update (Ctrl). The numbers $e^{2\pi ik/n}$ are the basis of the Fourier analysis of Weeks 16 and 17 (Rob, HW).
+Euler's formula $e^{i\theta}=\cos\theta+i\sin\theta$ turns a rotation into a single multiplication, which is how rotations in the plane are first written in robotics (Rob) and how rotary position encodings are described in some sequence models (Inf). Complex eigenvalues of a real matrix, met in Week 3, come in conjugate pairs of this form and describe oscillation in a state update (Ctrl). The numbers $e^{2\pi ik/n}$ are the basis of the Fourier analysis of Weeks 15 and 16 (Rob, HW).
 
 ## Self-test
 
@@ -305,7 +305,7 @@ Euler's formula $e^{i\theta}=\cos\theta+i\sin\theta$ turns a rotation into a sin
 
 **Spot the misconception.** A student who gives one cube root, or who adds moduli, or who places $-1-i$ in the first quadrant. Ask for a sketch before the formula.
 
-**If time is short.** Cover sections 1 to 5 and the rotation formula in section 6. Leave roots of unity for Day 6 or Week 16, but keep the single sentence that the $n$ roots are equally spaced.
+**If time is short.** Cover sections 1 to 5 and the rotation formula in section 6. Leave roots of unity for Day 6 or Week 15, but keep the single sentence that the $n$ roots are equally spaced.
 
 </details>
 

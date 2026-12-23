@@ -10,7 +10,7 @@
 
 ## Overall purpose
 
-Extend uncertainty from one random variable to a sequence of states. Students propagate a Markov chain, find its stationary distribution, combine a Gaussian prior with a Gaussian measurement as a precision-weighted average, and assemble these pieces into the Kalman filter: predict with a state recurrence, then correct with a measurement. The week ends with rejection sampling, whose acceptance rule $\min(1,p/q)$ returns in Week 13 as an importance ratio.
+Extend uncertainty from one random variable to a sequence of states. Students propagate a Markov chain, find its stationary distribution, combine a Gaussian prior with a Gaussian measurement as a precision-weighted average, and assemble these pieces into the Kalman filter: predict with a state recurrence, then correct with a measurement. The week ends with rejection sampling and its acceptance rule $\min(1,p/q)$.
 
 **Scope and fit:** MIT 6.041SC supplies the Markov-chain and Bayesian lectures. The Kalman filter is built from three short sources: the MathWorks series for the picture, Faragher's note for the one-dimensional derivation, and Stanford EE363 slides for the matrix form through Gaussian conditioning. Rejection sampling comes from MacKay (Cambridge). Nonlinear filters (EKF), Riccati recursion, observer design, hidden Markov models, and Markov-chain Monte Carlo are outside this week.
 
@@ -39,7 +39,7 @@ All pages inspected on 13 December 2026. "Transcript read" means the official tr
 | W12R5 | Stanford EE363 (Sanjay Lall), "The Kalman filter" slides: Gauss-Markov model, measurement update, time update. [PDF, 28 slides](https://ee363.stanford.edu/lectures/021_kf.pdf) | Core, Day 4 | Free | Content checked. Skip the steady-state and Riccati slides |
 | W12R6 | MacKay, *Information Theory, Inference, and Learning Algorithms*, section 29.3 (pp. 364-365), optionally 29.1-29.2. [Free PDF of the book](http://www.inference.org.uk/itprnn/book.pdf) | Core, Day 5 | Free for on-screen viewing | Content checked |
 | W12R7 | Stanford MS&E 319, Lecture 10 slides, "Speculative Decoding and Efficient Inference" (course term not stated on the slides). The acceptance rule and residual slides only. [PDF](https://web.stanford.edu/class/msande319/lectures/lecture-10-slides-animated.pdf) | Optional, example only | Free | Content checked (acceptance rule $\min(1,p/q)$, residual $[p-q]_+$, proof that the output is $p$) |
-| W12R8 | Leviathan, Kalman, Matias, "Fast Inference from Transformers via Speculative Decoding", section 2.3 and Appendix A. [arXiv](https://arxiv.org/abs/2211.17192) | Optional, example only | Free | Content checked in the Week 13 research (PDF text extracted) |
+| W12R8 | Leviathan, Kalman, Matias, "Fast Inference from Transformers via Speculative Decoding", section 2.3 and Appendix A. [arXiv](https://arxiv.org/abs/2211.17192) | Optional, example only | Free | Content checked (PDF text extracted) |
 
 ## Alternative video sources (not YouTube)
 
