@@ -83,9 +83,9 @@ Everything the week defines and proves, in one place, with the numbering used in
 - **Proposition 1.41 (Quadratics with negative discriminant)**, Day 5: for real $a\ne0$, $b$, $c$ with $\Delta=b^2-4ac<0$, the roots are $\frac{-b\pm i\sqrt{-\Delta}}{2a}$, a conjugate pair. Use: solving every real quadratic.
 - **Theorem 1.43 (Multiplication in polar form)**, Day 5: moduli multiply and arguments add. Use: products, powers and rotations without expanding.
 - **Corollary 1.44 (De Moivre's formula)**, Day 5: $\left(r(\cos\theta+i\sin\theta)\right)^n=r^n(\cos n\theta+i\sin n\theta)$ for integers $n\ge1$. Use: high powers and multiple-angle identities.
-- **Proposition 1.46 (Properties of $e^{i\theta}$)**, Day 5: $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$, $\lvert e^{i\theta}\rvert=1$, $\overline{e^{i\theta}}=e^{-i\theta}$, the exponential forms of $\cos$ and $\sin$, and $e^{i\pi}=-1$. Use: Fourier analysis in Weeks 17 and 18.
+- **Proposition 1.46 (Properties of $e^{i\theta}$)**, Day 5: $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$, $\lvert e^{i\theta}\rvert=1$, $\overline{e^{i\theta}}=e^{-i\theta}$, the exponential forms of $\cos$ and $\sin$, and $e^{i\pi}=-1$. Use: Fourier analysis in Weeks 16 and 17.
 - **Theorem 1.47 ($n$-th roots)**, Day 5: for $n\ge1$ and $w=Re^{i\varphi}\ne0$, $z^n=w$ has exactly $n$ roots $R^{1/n}e^{i(\varphi+2\pi k)/n}$, $k=0,\dots,n-1$. Use: listing all roots, equally spaced on a circle.
-- **Corollary 1.48 (Roots of unity sum to zero)**, Day 5: $\sum_{k=0}^{n-1}\omega^k=0$ for $n\ge2$. Use: the Discrete Fourier Transform of Week 17.
+- **Corollary 1.48 (Roots of unity sum to zero)**, Day 5: $\sum_{k=0}^{n-1}\omega^k=0$ for $n\ge2$. Use: the Discrete Fourier Transform of Week 16.
 
 ## Formulas and identities
 

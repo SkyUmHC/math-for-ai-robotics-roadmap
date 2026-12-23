@@ -1,5 +1,5 @@
 site_name: Mathematics for AI and Robotics
-site_description: An 18-week mathematics course for AI and robotics, with a lesson, practice with solutions and a checkpoint for every day.
+site_description: A 17-week mathematics course for AI and robotics, with a lesson, practice with solutions and a checkpoint for every day.
 site_author: SkyUmHC
 site_url: https://skyumhc.github.io/math-for-ai-robotics-roadmap/
 repo_url: https://github.com/SkyUmHC/math-for-ai-robotics-roadmap
@@ -88,7 +88,7 @@ nav:
   - The roadmap:
     - "Key idea and strengths": guide/key-idea-and-strengths.md
     - "Why learn this mathematics": guide/why-learn-this.md
-    - "18-week course map": guide/course-map.md
+    - "17-week course map": guide/course-map.md
     - "How to read the plan": guide/how-to-read-the-plan.md
     - "Design decisions": guide/design-decisions.md
     - "Conventions": guide/conventions.md
@@ -206,7 +206,7 @@ nav:
       - "Day 4. The Kalman Filter": weeks/week-12-stochastic-processes-and-estimation/day-4-the-kalman-filter.md
       - "Day 5. Rejection Sampling and Speculative Decoding": weeks/week-12-stochastic-processes-and-estimation/day-5-rejection-sampling-and-speculative-decoding.md
       - "Day 6. Stochastic Estimation Checkpoint": weeks/week-12-stochastic-processes-and-estimation/day-6-stochastic-estimation-checkpoint.md
-  - "Weeks 13-18":
+  - "Weeks 13-17":
     - "Week 13. Decision Theory and Policy Gradients":
       - weeks/week-13-decision-theory-and-policy-gradients/index.md
       - "Day 1. Expected Value and the Bellman Equation as a Linear System": weeks/week-13-decision-theory-and-policy-gradients/day-1-expected-value-and-the-bellman-equation-as-a-linear-system.md
@@ -215,46 +215,38 @@ nav:
       - "Day 4. Baselines and Variance": weeks/week-13-decision-theory-and-policy-gradients/day-4-baselines-and-variance.md
       - "Day 5. Importance Sampling and the Policy Ratio": weeks/week-13-decision-theory-and-policy-gradients/day-5-importance-sampling-and-the-policy-ratio.md
       - "Day 6. Decision Theory Checkpoint": weeks/week-13-decision-theory-and-policy-gradients/day-6-decision-theory-checkpoint.md
-    - "Week 14. Discrete Mathematics I":
-      - weeks/week-14-discrete-mathematics-i/index.md
-      - "Day 1. Sets, Relations, and Functions": weeks/week-14-discrete-mathematics-i/day-1-sets-relations-and-functions.md
-      - "Day 2. Relational Algebra": weeks/week-14-discrete-mathematics-i/day-2-relational-algebra.md
-      - "Day 3. Graphs, Reachability, and Walks": weeks/week-14-discrete-mathematics-i/day-3-graphs-reachability-and-walks.md
-      - "Day 4. Counting Subsets and Arrangements": weeks/week-14-discrete-mathematics-i/day-4-counting-subsets-and-arrangements.md
-      - "Day 5. Counting Operations and Big-O": weeks/week-14-discrete-mathematics-i/day-5-counting-operations-and-big-o.md
-      - "Day 6. Discrete Mathematics I Checkpoint": weeks/week-14-discrete-mathematics-i/day-6-discrete-mathematics-i-checkpoint.md
-    - "Week 15. Discrete Mathematics II":
-      - weeks/week-15-discrete-mathematics-ii/index.md
-      - "Day 1. Binary Numbers and Integer Formats": weeks/week-15-discrete-mathematics-ii/day-1-binary-numbers-and-integer-formats.md
-      - "Day 2. Modular Arithmetic": weeks/week-15-discrete-mathematics-ii/day-2-modular-arithmetic.md
-      - "Day 3. Boolean Algebra": weeks/week-15-discrete-mathematics-ii/day-3-boolean-algebra.md
-      - "Day 4. The Assignment Problem and the Hungarian Algorithm": weeks/week-15-discrete-mathematics-ii/day-4-the-assignment-problem-and-the-hungarian-algorithm.md
-      - "Day 5. The Adjustment Step and the Dual Lower Bound": weeks/week-15-discrete-mathematics-ii/day-5-the-adjustment-step-and-the-dual-lower-bound.md
-      - "Day 6. Discrete Mathematics II Checkpoint": weeks/week-15-discrete-mathematics-ii/day-6-discrete-mathematics-ii-checkpoint.md
-    - "Week 16. Geometry and Rigid Transformations":
-      - weeks/week-16-geometry-and-rigid-transformations/index.md
-      - "Day 1. Two-Dimensional Rotation and Orthogonal Matrices": weeks/week-16-geometry-and-rigid-transformations/day-1-two-dimensional-rotation-and-orthogonal-matrices.md
-      - "Day 2. Rotations in Three Dimensions and Non-Commutativity": weeks/week-16-geometry-and-rigid-transformations/day-2-rotations-in-three-dimensions-and-non-commutativity.md
-      - "Day 3. Homogeneous Transformation Matrices": weeks/week-16-geometry-and-rigid-transformations/day-3-homogeneous-transformation-matrices.md
-      - "Day 4. Rotation as Complex Multiplication and Eigenvalues e^{± iθ}": weeks/week-16-geometry-and-rigid-transformations/day-4-rotation-as-complex-multiplication-and-eigenvalues-e-pm-i-theta.md
-      - "Day 5. Rotary Embeddings and Pose Chains": weeks/week-16-geometry-and-rigid-transformations/day-5-rotary-embeddings-and-pose-chains.md
-      - "Day 6. Geometry Checkpoint": weeks/week-16-geometry-and-rigid-transformations/day-6-geometry-checkpoint.md
-    - "Week 17. Fourier I":
-      - weeks/week-17-fourier-i/index.md
-      - "Day 1. Fourier Series with Complex Exponentials": weeks/week-17-fourier-i/day-1-fourier-series-with-complex-exponentials.md
-      - "Day 2. Inner Products, Orthogonality, and Parseval": weeks/week-17-fourier-i/day-2-inner-products-orthogonality-and-parseval.md
-      - "Day 3. Convergence and the Gibbs Phenomenon": weeks/week-17-fourier-i/day-3-convergence-and-the-gibbs-phenomenon.md
-      - "Day 4. The Discrete Fourier Transform as an Orthonormal Basis": weeks/week-17-fourier-i/day-4-the-discrete-fourier-transform-as-an-orthonormal-basis.md
-      - "Day 5. Convolution and the Unrolled Recurrence": weeks/week-17-fourier-i/day-5-convolution-and-the-unrolled-recurrence.md
-      - "Day 6. Fourier I Checkpoint": weeks/week-17-fourier-i/day-6-fourier-i-checkpoint.md
-    - "Week 18. Fourier II":
-      - weeks/week-18-fourier-ii/index.md
-      - "Day 1. The Fourier Transform and Parseval": weeks/week-18-fourier-ii/day-1-the-fourier-transform-and-parseval.md
-      - "Day 2. Shift, Stretch, and the Convolution Theorem": weeks/week-18-fourier-ii/day-2-shift-stretch-and-the-convolution-theorem.md
-      - "Day 3. Sampling and Aliasing": weeks/week-18-fourier-ii/day-3-sampling-and-aliasing.md
-      - "Day 4. DFT Bins, Resolution, Leakage, and Zero-Padding": weeks/week-18-fourier-ii/day-4-dft-bins-resolution-leakage-and-zero-padding.md
-      - "Day 5. The Fast Fourier Transform": weeks/week-18-fourier-ii/day-5-the-fast-fourier-transform.md
-      - "Day 6. Fourier II Checkpoint": weeks/week-18-fourier-ii/day-6-fourier-ii-checkpoint.md
+    - "Week 14. Binary Numbers and Boolean Algebra":
+      - weeks/week-14-binary-numbers-and-boolean-algebra/index.md
+      - "Day 1. Binary Numbers and Integer Formats": weeks/week-14-binary-numbers-and-boolean-algebra/day-1-binary-numbers-and-integer-formats.md
+      - "Day 2. Two's Complement and Overflow": weeks/week-14-binary-numbers-and-boolean-algebra/day-2-twos-complement-and-overflow.md
+      - "Day 3. Boolean Algebra": weeks/week-14-binary-numbers-and-boolean-algebra/day-3-boolean-algebra.md
+      - "Day 4. Simplifying Expressions and Logic Gates": weeks/week-14-binary-numbers-and-boolean-algebra/day-4-simplifying-expressions-and-logic-gates.md
+      - "Day 5. Adding Binary Numbers with Logic Gates": weeks/week-14-binary-numbers-and-boolean-algebra/day-5-adding-binary-numbers-with-logic-gates.md
+      - "Day 6. Binary Numbers and Boolean Algebra Checkpoint": weeks/week-14-binary-numbers-and-boolean-algebra/day-6-binary-numbers-and-boolean-algebra-checkpoint.md
+    - "Week 15. Geometry and Rigid Transformations":
+      - weeks/week-15-geometry-and-rigid-transformations/index.md
+      - "Day 1. Two-Dimensional Rotation and Orthogonal Matrices": weeks/week-15-geometry-and-rigid-transformations/day-1-two-dimensional-rotation-and-orthogonal-matrices.md
+      - "Day 2. Rotations in Three Dimensions and Non-Commutativity": weeks/week-15-geometry-and-rigid-transformations/day-2-rotations-in-three-dimensions-and-non-commutativity.md
+      - "Day 3. Homogeneous Transformation Matrices": weeks/week-15-geometry-and-rigid-transformations/day-3-homogeneous-transformation-matrices.md
+      - "Day 4. Rotation as Complex Multiplication and Eigenvalues e^{± iθ}": weeks/week-15-geometry-and-rigid-transformations/day-4-rotation-as-complex-multiplication-and-eigenvalues-e-pm-i-theta.md
+      - "Day 5. Rotary Embeddings and Pose Chains": weeks/week-15-geometry-and-rigid-transformations/day-5-rotary-embeddings-and-pose-chains.md
+      - "Day 6. Geometry Checkpoint": weeks/week-15-geometry-and-rigid-transformations/day-6-geometry-checkpoint.md
+    - "Week 16. Fourier I":
+      - weeks/week-16-fourier-i/index.md
+      - "Day 1. Fourier Series with Complex Exponentials": weeks/week-16-fourier-i/day-1-fourier-series-with-complex-exponentials.md
+      - "Day 2. Inner Products, Orthogonality, and Parseval": weeks/week-16-fourier-i/day-2-inner-products-orthogonality-and-parseval.md
+      - "Day 3. Convergence and the Gibbs Phenomenon": weeks/week-16-fourier-i/day-3-convergence-and-the-gibbs-phenomenon.md
+      - "Day 4. The Discrete Fourier Transform as an Orthonormal Basis": weeks/week-16-fourier-i/day-4-the-discrete-fourier-transform-as-an-orthonormal-basis.md
+      - "Day 5. Convolution and the Unrolled Recurrence": weeks/week-16-fourier-i/day-5-convolution-and-the-unrolled-recurrence.md
+      - "Day 6. Fourier I Checkpoint": weeks/week-16-fourier-i/day-6-fourier-i-checkpoint.md
+    - "Week 17. Fourier II":
+      - weeks/week-17-fourier-ii/index.md
+      - "Day 1. The Fourier Transform and Parseval": weeks/week-17-fourier-ii/day-1-the-fourier-transform-and-parseval.md
+      - "Day 2. Shift, Stretch, and the Convolution Theorem": weeks/week-17-fourier-ii/day-2-shift-stretch-and-the-convolution-theorem.md
+      - "Day 3. Sampling and Aliasing": weeks/week-17-fourier-ii/day-3-sampling-and-aliasing.md
+      - "Day 4. DFT Bins, Resolution, Leakage, and Zero-Padding": weeks/week-17-fourier-ii/day-4-dft-bins-resolution-leakage-and-zero-padding.md
+      - "Day 5. The Fast Fourier Transform": weeks/week-17-fourier-ii/day-5-the-fast-fourier-transform.md
+      - "Day 6. Fourier II Checkpoint": weeks/week-17-fourier-ii/day-6-fourier-ii-checkpoint.md
   - For teachers and authors:
     - "How a teacher teaches with this roadmap": guide/teaching-guide.md
     - "Authoring guide": guide/authoring-guide.md

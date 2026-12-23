@@ -49,7 +49,7 @@
    "anchor0": "guide-source-verification"
   }
  ],
- "glue": "---\n\n## Weekly plans\n\nThe 18 weekly plans follow in order. Each week uses the same layout.",
+ "glue": "---\n\n## Weekly plans\n\nThe 17 weekly plans follow in order. Each week uses the same layout.",
  "weeks": [
   {
    "n": 1,
@@ -808,39 +808,39 @@
   },
   {
    "n": 14,
-   "title": "Discrete Mathematics I",
-   "dir": "docs/weeks/week-14-discrete-mathematics-i",
+   "title": "Binary Numbers and Boolean Algebra",
+   "dir": "docs/weeks/week-14-binary-numbers-and-boolean-algebra",
    "index": "index.md",
    "days": [
     {
      "n": 1,
-     "title": "Sets, Relations, and Functions",
-     "file": "day-1-sets-relations-and-functions.md"
+     "title": "Binary Numbers and Integer Formats",
+     "file": "day-1-binary-numbers-and-integer-formats.md"
     },
     {
      "n": 2,
-     "title": "Relational Algebra",
-     "file": "day-2-relational-algebra.md"
+     "title": "Two's Complement and Overflow",
+     "file": "day-2-twos-complement-and-overflow.md"
     },
     {
      "n": 3,
-     "title": "Graphs, Reachability, and Walks",
-     "file": "day-3-graphs-reachability-and-walks.md"
+     "title": "Boolean Algebra",
+     "file": "day-3-boolean-algebra.md"
     },
     {
      "n": 4,
-     "title": "Counting Subsets and Arrangements",
-     "file": "day-4-counting-subsets-and-arrangements.md"
+     "title": "Simplifying Expressions and Logic Gates",
+     "file": "day-4-simplifying-expressions-and-logic-gates.md"
     },
     {
      "n": 5,
-     "title": "Counting Operations and Big-O",
-     "file": "day-5-counting-operations-and-big-o.md"
+     "title": "Adding Binary Numbers with Logic Gates",
+     "file": "day-5-adding-binary-numbers-with-logic-gates.md"
     },
     {
      "n": 6,
-     "title": "Discrete Mathematics I Checkpoint",
-     "file": "day-6-discrete-mathematics-i-checkpoint.md"
+     "title": "Binary Numbers and Boolean Algebra Checkpoint",
+     "file": "day-6-binary-numbers-and-boolean-algebra-checkpoint.md"
     }
    ],
    "groups": [
@@ -866,66 +866,8 @@
   },
   {
    "n": 15,
-   "title": "Discrete Mathematics II",
-   "dir": "docs/weeks/week-15-discrete-mathematics-ii",
-   "index": "index.md",
-   "days": [
-    {
-     "n": 1,
-     "title": "Binary Numbers and Integer Formats",
-     "file": "day-1-binary-numbers-and-integer-formats.md"
-    },
-    {
-     "n": 2,
-     "title": "Modular Arithmetic",
-     "file": "day-2-modular-arithmetic.md"
-    },
-    {
-     "n": 3,
-     "title": "Boolean Algebra",
-     "file": "day-3-boolean-algebra.md"
-    },
-    {
-     "n": 4,
-     "title": "The Assignment Problem and the Hungarian Algorithm",
-     "file": "day-4-the-assignment-problem-and-the-hungarian-algorithm.md"
-    },
-    {
-     "n": 5,
-     "title": "The Adjustment Step and the Dual Lower Bound",
-     "file": "day-5-the-adjustment-step-and-the-dual-lower-bound.md"
-    },
-    {
-     "n": 6,
-     "title": "Discrete Mathematics II Checkpoint",
-     "file": "day-6-discrete-mathematics-ii-checkpoint.md"
-    }
-   ],
-   "groups": [
-    {
-     "heading": "Week 15. Daily study: Days 1-3",
-     "days": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "heading": "Week 15. Daily study: Days 4-6",
-     "days": [
-      4,
-      5,
-      6
-     ]
-    }
-   ],
-   "shift": 2,
-   "lessons": false
-  },
-  {
-   "n": 16,
    "title": "Geometry and Rigid Transformations",
-   "dir": "docs/weeks/week-16-geometry-and-rigid-transformations",
+   "dir": "docs/weeks/week-15-geometry-and-rigid-transformations",
    "index": "index.md",
    "days": [
     {
@@ -961,7 +903,7 @@
    ],
    "groups": [
     {
-     "heading": "Week 16. Daily study: Days 1-3",
+     "heading": "Week 15. Daily study: Days 1-3",
      "days": [
       1,
       2,
@@ -969,7 +911,7 @@
      ]
     },
     {
-     "heading": "Week 16. Daily study: Days 4-6",
+     "heading": "Week 15. Daily study: Days 4-6",
      "days": [
       4,
       5,
@@ -981,9 +923,9 @@
    "lessons": false
   },
   {
-   "n": 17,
+   "n": 16,
    "title": "Fourier I",
-   "dir": "docs/weeks/week-17-fourier-i",
+   "dir": "docs/weeks/week-16-fourier-i",
    "index": "index.md",
    "days": [
     {
@@ -1019,7 +961,7 @@
    ],
    "groups": [
     {
-     "heading": "Week 17. Daily study: Days 1-3",
+     "heading": "Week 16. Daily study: Days 1-3",
      "days": [
       1,
       2,
@@ -1027,7 +969,7 @@
      ]
     },
     {
-     "heading": "Week 17. Daily study: Days 4-6",
+     "heading": "Week 16. Daily study: Days 4-6",
      "days": [
       4,
       5,
@@ -1039,9 +981,9 @@
    "lessons": false
   },
   {
-   "n": 18,
+   "n": 17,
    "title": "Fourier II",
-   "dir": "docs/weeks/week-18-fourier-ii",
+   "dir": "docs/weeks/week-17-fourier-ii",
    "index": "index.md",
    "days": [
     {
@@ -1077,7 +1019,7 @@
    ],
    "groups": [
     {
-     "heading": "Week 18. Daily study: Days 1-3",
+     "heading": "Week 17. Daily study: Days 1-3",
      "days": [
       1,
       2,
@@ -1085,7 +1027,7 @@
      ]
     },
     {
-     "heading": "Week 18. Daily study: Days 4-6",
+     "heading": "Week 17. Daily study: Days 4-6",
      "days": [
       4,
       5,

@@ -3,7 +3,7 @@ import glob, html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MAN = json.load(open(os.path.join(ROOT, 'scripts', 'manifest.json'), encoding='utf8'))
-LOAD = {1: 'Medium', 2: 'Heavy', 3: 'Heavy', 16: 'Light', 17: 'Heavy', 18: 'Heavy'}
+LOAD = {1: 'Medium', 2: 'Heavy', 3: 'Heavy', 14: 'Light', 15: 'Light', 16: 'Heavy', 17: 'Heavy'}
 _stats = {}
 
 def plain(title):

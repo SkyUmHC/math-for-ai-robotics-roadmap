@@ -13,10 +13,10 @@ cover=r'''```{=latex}
 \vspace{0.5cm}
 {\color{teal}\rule{\textwidth}{1.6pt}}\par
 \vspace{0.4cm}
-{\raggedright\sffamily\fontsize{15}{20}\selectfont\color{greyt} An 18-week mathematics roadmap\\ with weekly learning plans\par}
+{\raggedright\sffamily\fontsize{15}{20}\selectfont\color{greyt} A 17-week mathematics roadmap\\ with weekly learning plans\par}
 \vspace{1.6cm}
 {\sffamily\color{greyt} Curriculum working draft\par}
-{\sffamily\bfseries\large\color{navy} Version 2.2 \textperiodcentered{} 18 December 2026\par}
+{\sffamily\bfseries\large\color{navy} Version 2.6 \textperiodcentered{} 23 December 2026\par}
 \vspace{1.2cm}
 ```
 
@@ -32,10 +32,10 @@ cover+=intro+r'''
 ```
 
 '''
-rest=rest.replace('# 18-week course map','```{=latex}\n\\clearpage\n```\n\n# 18-week course map',1)
+rest=rest.replace('# 17-week course map','```{=latex}\n\\clearpage\n```\n\n# 17-week course map',1)
 for hd in ('# How this roadmap differs from a normal one',):
     rest=rest.replace(hd,'```{=latex}\n\\clearpage\n```\n\n'+hd,1)
-rest=rest.replace('\n### Resources\n','\n```{=latex}\n\\needspace{14\\baselineskip}\n```\n\n### Resources\n')
+rest=rest.replace('\n### Resources\n','\n```{=latex}\n\\Needspace{14\\baselineskip}\n```\n\n### Resources\n')
 rest=rest.replace('\n# Design decisions','\n```{=latex}\n\\needspace{10\\baselineskip}\n```\n\n# Design decisions',1)
 rest=rest.replace('# Weekly plans','```{=latex}\n\\clearpage\\weekpagebreaks\n```\n\n# Weekly plans',1)
 rest=rest.replace('LINKLISTSTART','```{=latex}\n\\begingroup\\sffamily\\scriptsize\\raggedright\\setlength{\\parskip}{0pt}\\setlength{\\emergencystretch}{3em}\\vspace{2pt}\n```\n').replace('LINKLISTEND','\n```{=latex}\n\\endgroup\n```\n')
@@ -47,4 +47,6 @@ subprocess.run(['pandoc',X+'pdf_in.md','-f','markdown+smart','--lua-filter='+X+'
 t=open(X+'out.tex').read()
 n=t.count('\\toprule\\noalign{}')
 t=t.replace('\\toprule\\noalign{}','\\toprule\\noalign{}\\rowcolor{navy}')
+# a header of two or more lines rose above its coloured band; a little space inside each header cell covers it
+t=t.replace('\\raggedright\n\\textcolor{white}','\\raggedright\\vspace*{3pt}\n\\textcolor{white}')
 open(X+'out.tex','w').write(t); print('header rows',n)

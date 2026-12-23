@@ -56,7 +56,7 @@ for i,l in enumerate(L):
     if m:
         h,t=len(m.group(1)),m.group(2)
         if i<wk:
-            if h==3 and t in ('18-week course map','Conventions and resource use'): l='# '+t
+            if h==3 and t in ('17-week course map','Conventions and resource use'): l='# '+t
             elif h==4 and t in front_h1: l='# '+t
             elif h==4: l='## '+t
         else:

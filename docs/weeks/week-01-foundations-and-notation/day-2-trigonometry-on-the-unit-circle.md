@@ -141,7 +141,7 @@ Day 5 meets these formulas again: multiplying two complex numbers on the unit ci
 
 *Proof.* Set $\alpha=\beta=\theta$ in Theorem 1.17. $\square$
 
-The second reason to care is the wave. The graph of $\sin x$ in Figure 1.3 is the height of a point travelling round the circle at constant speed. The function $\sin(2\pi ft)$ completes $f$ cycles each second, so its period is $1/f$: for $f=5$ it is $0.2$ seconds. This is the form in which sinusoids enter Weeks 17 and 18.
+The second reason to care is the wave. The graph of $\sin x$ in Figure 1.3 is the height of a point travelling round the circle at constant speed. The function $\sin(2\pi ft)$ completes $f$ cycles each second, so its period is $1/f$: for $f=5$ it is $0.2$ seconds. This is the form in which sinusoids enter Weeks 16 and 17.
 
 ### 7. Check it by computer
 
@@ -238,7 +238,7 @@ The student added the values instead of their squares. Correct: $\left(\frac{\sq
 
 ## Why it matters
 
-A point on a circle of radius $r$ at angle $\theta$ is $(r\cos\theta,r\sin\theta)$, and that single formula converts polar coordinates to rectangular ones in robot kinematics (Rob) and describes the rotation of a planar body (Ctrl). The rotation matrices of Week 16 are built from exactly these two functions. Sinusoids $\sin(2\pi ft)$ are the building blocks of signals in Weeks 17 and 18 (Rob, HW), and sinusoidal position features appear in some sequence models (Inf).
+A point on a circle of radius $r$ at angle $\theta$ is $(r\cos\theta,r\sin\theta)$, and that single formula converts polar coordinates to rectangular ones in robot kinematics (Rob) and describes the rotation of a planar body (Ctrl). The rotation matrices of Week 15 are built from exactly these two functions. Sinusoids $\sin(2\pi ft)$ are the building blocks of signals in Weeks 16 and 17 (Rob, HW), and sinusoidal position features appear in some sequence models (Inf).
 
 ## Self-test
 

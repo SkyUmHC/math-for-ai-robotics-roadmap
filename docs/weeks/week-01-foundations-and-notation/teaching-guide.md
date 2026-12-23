@@ -9,10 +9,10 @@ Week 1 is the entry week, with medium load. It gives every student the same work
 | Day | Topic | What carries forward |
 |---|---|---|
 | 1 | Functions, inverses, exponentials and logarithms | The product law for logarithms, used in Weeks 8, 10 and 11 |
-| 2 | Trigonometry on the unit circle | Reference angles, radians, the point $(r\cos\theta,r\sin\theta)$, used in Weeks 5, 16 and 17 |
-| 3 | Sets and logic | Events as sets in Week 8, relations in Week 14, Boolean algebra in Week 15 |
-| 4 | Sums, products, geometric series, number bases | Dot products in Week 2, floating point in Week 4, integer formats in Week 15 |
-| 5 | Complex numbers | Polar form and Euler's formula in Weeks 3, 7, 16, 17 and 18 |
+| 2 | Trigonometry on the unit circle | Reference angles, radians, the point $(r\cos\theta,r\sin\theta)$, used in Weeks 5, 15 and 16 |
+| 3 | Sets and logic | Events as sets in Week 8, Boolean algebra in Week 14 |
+| 4 | Sums, products, geometric series, number bases | Dot products in Week 2, floating point in Week 4, integer formats in Week 14 |
+| 5 | Complex numbers | Polar form and Euler's formula in Weeks 3, 7, 15, 16 and 17 |
 | 6 | Checkpoint | Diagnostic for repair before Week 2 |
 
 Two threads matter most. Logarithms turn products into sums. The polar form $re^{i\theta}$ turns multiplication into adding angles. If a student leaves with only those two facts secure and understood, the week has done its job.
@@ -128,7 +128,7 @@ Times are minutes from the start of the three-hour session. The watching times u
 
 ### Day 5: Complex numbers
 
-**Aim.** The most reused idea of the week: polar form, the product rule and Euler's formula. Be exact about the argument and about $e^{i\theta}$, because Weeks 3, 7, 16, 17 and 18 depend on them.
+**Aim.** The most reused idea of the week: polar form, the product rule and Euler's formula. Be exact about the argument and about $e^{i\theta}$, because Weeks 3, 7, 15, 16 and 17 depend on them.
 
 - 0 to 10. Retrieval: the reference angle of a point in the third quadrant.
 - 10 to 25. Board: rectangular arithmetic; conjugate and division; powers of $i$.
@@ -177,7 +177,7 @@ Times are minutes from the start of the three-hour session. The watching times u
 
 Week 1 is a medium-load week, so there is some slack. Use it to fix gaps, not to add topics.
 
-**Slow class.** Skip W01V5 (Day 2), W01V8 (Day 3) and W01V2 (Day 4); these are explicitly optional or replaceable in the plan. Treat Day 2 sections 1 to 4 as essential and move the equation-solving examples to the work block. On Day 3 drop the double-quantifier example and the distributive law. On Day 4 spend the saved time on repeated division and the geometric sum with an explicit first term, and leave scientific notation to a short worked example. On Day 5 keep sections 1 to 5 and the rotation formula; leave the roots of unity for the start of Week 16 if needed (keep the single sentence that the $n$ roots are equally spaced). On Day 6 mark only parts (a) to (d) in class and set the bridge problem as homework.
+**Slow class.** Skip W01V5 (Day 2), W01V8 (Day 3) and W01V2 (Day 4); these are explicitly optional or replaceable in the plan. Treat Day 2 sections 1 to 4 as essential and move the equation-solving examples to the work block. On Day 3 drop the double-quantifier example and the distributive law. On Day 4 spend the saved time on repeated division and the geometric sum with an explicit first term, and leave scientific notation to a short worked example. On Day 5 keep sections 1 to 5 and the rotation formula; leave the roots of unity for the start of Week 15 if needed (keep the single sentence that the $n$ roots are equally spaced). On Day 6 mark only parts (a) to (d) in class and set the bridge problem as homework.
 
 **Fast class.** Add the Go further items: the three-set inclusion and exclusion formula (Day 3), the proof of the sum of squares by induction (Day 4), the trigonometric identities from $(\cos\theta+i\sin\theta)^n$ (Day 5). Ask them to derive the formula for $\tan(\alpha+\beta)$ from Theorem 1.17 on Day 2, and on Day 5 to show that the squares of the $n$-th roots of unity also sum to zero when $n\ge3$ (the ratio $\omega^2$ is then not $1$). Resource W01R9 (optional, not scheduled) is a preview of Week 4 and suits a fast student.
 

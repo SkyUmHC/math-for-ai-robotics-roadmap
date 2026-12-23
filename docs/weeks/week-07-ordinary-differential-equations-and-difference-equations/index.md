@@ -18,7 +18,7 @@ Show that the behaviour of a system that updates itself, whether continuously ($
 
 - **Robot state update and feedback stability.** A state estimate or a controlled joint is $x_{k+1}=Ax_k$ or $x'=Ax$. Whether it settles is the eigenvalue test of Days 2 to 4.
 - **Simulation step size.** Day 5 shows a step size that is too large turns a decaying solution into a growing one.
-- **Recurrent and state-space layers.** A layer that updates a hidden state as $h_{k+1}=Ah_k+Bu_k$ is Day 4's equation with an input. Week 17 unrolls it into a convolution.
+- **Recurrent and state-space layers.** A layer that updates a hidden state as $h_{k+1}=Ah_k+Bu_k$ is Day 4's equation with an input. Week 16 unrolls it into a convolution.
 - **Diffusion sampling as ODE solving.** Generating a sample can be done by integrating an ODE in steps; fewer steps mean more error (Day 5). One sentence only.
 
 ## Resources

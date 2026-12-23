@@ -5,7 +5,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 man = json.load(open(os.path.join(here, '..', 'manifest.json'), encoding='utf8'))
 complete = {w['n'] for w in man['weeks'] if w.get('lessons')}
 bad = 0
-for n in range(1, 19):
+for n in range(1, 18):
     p = os.path.join(here, 'w%02d.py' % n)
     if not os.path.exists(p):
         if n in complete:

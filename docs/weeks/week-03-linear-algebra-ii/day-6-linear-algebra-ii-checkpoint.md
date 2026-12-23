@@ -1,6 +1,6 @@
 # Day 6: Linear Algebra II Checkpoint
 
-**Purpose.** Show, on paper and without notes, that you can project onto a line, fit a model by least squares, find eigenvalues, and read singular values and the Eckart-Young error. The mathematics of this week feeds directly into Week 5 (the gradient of $\lVert Ax-b\rVert^2$), Week 7 (eigenvalues and stability) and Week 16 (orthogonal matrices and complex eigenvalues), so a gap found today is cheapest to repair today.
+**Purpose.** Show, on paper and without notes, that you can project onto a line, fit a model by least squares, find eigenvalues, and read singular values and the Eckart-Young error. The mathematics of this week feeds directly into Week 5 (the gradient of $\lVert Ax-b\rVert^2$), Week 7 (eigenvalues and stability) and Week 15 (orthogonal matrices and complex eigenvalues), so a gap found today is cheapest to repair today.
 
 **Rules.** Closed notes and no new video. Work the four parts of the Task in about 75 minutes, then mark yourself against the scheme below (or have a teacher do it) in about 15 minutes. Show every step: a correct number with no working earns half the marks. Run the check that belongs to each part (perpendicularity, $A^\top e=0$, trace and determinant, sum of squares) before you move on. The bridge problem and the cumulative review are done afterwards, with notes allowed.
 
@@ -180,7 +180,7 @@ Write a few sentences for each.
 
 **Common failures.** In (a), dividing by $\lVert a\rVert$ instead of $a^\top a$. In (b), a wrong top-left entry of $A^\top A$ or a $b$ that is not the vector of $y$ values. In (c), forgetting that triangular matrices show their eigenvalues on the diagonal and doing needless work, or sign errors in $A-\lambda I$. In (d), reporting $3$ and $-4$, or $9$ and $16$, as singular values, and naming $\sigma_1$ (or $\sigma_2$ misread as $\sigma_1$) as the error.
 
-**Bridge and review.** The bridge problem is the real test of whether Weeks 1 and 2 are secure. If more than a third of the class cannot do (i), plan a short Week 1 revision on polar form before Week 16; if (ii) fails, revisit the four subspaces. The review questions are short; set them as homework if the checkpoint takes the whole session.
+**Bridge and review.** The bridge problem is the real test of whether Weeks 1 and 2 are secure. If more than a third of the class cannot do (i), plan a short Week 1 revision on polar form before Week 15; if (ii) fails, revisit the four subspaces. The review questions are short; set them as homework if the checkpoint takes the whole session.
 
 **If time is short.** Mark (a) to (d) in class and leave the review for Day 7.
 

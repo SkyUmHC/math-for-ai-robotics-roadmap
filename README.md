@@ -1,47 +1,47 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Mathematics for AI and Robotics: an 18-week roadmap" width="760">
+  <img src="assets/banner.svg" alt="Mathematics for AI and Robotics: a 17-week roadmap" width="760">
 </p>
 
 <p align="center">
   <img alt="Version" src="https://img.shields.io/badge/version-2.2-1F3A5F">
-  <img alt="Weeks" src="https://img.shields.io/badge/weeks-18-2A7F8E">
-  <img alt="Planned study" src="https://img.shields.io/badge/planned%20study-324%20h-2A7F8E">
+  <img alt="Weeks" src="https://img.shields.io/badge/weeks-17-2A7F8E">
+  <img alt="Planned study" src="https://img.shields.io/badge/planned%20study-306%20h-2A7F8E">
   <img alt="Written lessons" src="https://img.shields.io/badge/written%20lessons-weeks%201--5-D9822B">
   <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-5B6670">
 </p>
 
 # Mathematics for AI and Robotics
 
-An 18-week course in the mathematics that students of AI and robotics need to read modern systems and the technologies that follow them. The mathematics comes first. Applications (model training and inference, robotics and signal processing, controllers, simulation, hardware, databases) appear only as short examples that show why a topic matters. Engineering depth belongs to later technical roadmaps.
+A 17-week course in the mathematics that students of AI and robotics need to read modern systems and the technologies that follow them. The mathematics comes first. Applications (model training and inference, robotics and signal processing, controllers, simulation, hardware, databases) appear only as short examples that show why a topic matters. Engineering depth belongs to later technical roadmaps.
 
-The course has two layers. **The roadmap** (complete for all 18 weeks) gives every day a plan: what to watch and read, a task, a checked answer and what to keep. **The written lessons** (complete for Weeks 1 to 5, the other weeks in preparation) turn each day into a full lesson page with study notes, worked examples, figures, practice with solutions, common mistakes, a self-test and teacher's notes, plus a teaching guide for every week. Every number in a written lesson is recomputed by a script in this repository.
+The course has two layers. **The roadmap** (complete for all 17 weeks) gives every day a plan: what to watch and read, a task, a checked answer and what to keep. **The written lessons** (complete for Weeks 1 to 5, the other weeks in preparation) turn each day into a full lesson page with study notes, worked examples, figures, practice with solutions, common mistakes, a self-test and teacher's notes, plus a teaching guide for every week. Every number in a written lesson is recomputed by a script in this repository.
 
-**Download the roadmap:** [PDF](downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.2.pdf) · [Word](downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.2.docx) (the 18-week plan in one file; the written lessons are on the website and in `docs/weeks/`).
+**Download the roadmap:** [PDF](downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.6.pdf) · [Word](downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.6.docx) (the 17-week plan in one file; the written lessons are on the website and in `docs/weeks/`).
 
 ---
 
 ## The idea in one paragraph
 
-Every subject is taught as mathematics that a student can calculate by hand, and a small set of ideas returns week after week: a matrix is a map, a function can be approximated by a line, uncertainty can be computed, and a rotation or a wave is a complex number. A student who finishes the 18 weeks should be able to open a new AI or robotics paper, recognise the mathematics underneath it, and check the key equations without waiting for a specialist course. Read [the key idea and strengths](docs/guide/key-idea-and-strengths.md) for the longer version, and [why this mathematics matters in practice](docs/guide/why-learn-this.md).
+Every subject is taught as mathematics that a student can calculate by hand, and a small set of ideas returns week after week: a matrix is a map, a function can be approximated by a line, uncertainty can be computed, and a rotation or a wave is a complex number. A student who finishes the 17 weeks should be able to open a new AI or robotics paper, recognise the mathematics underneath it, and check the key equations without waiting for a specialist course. Read [the key idea and strengths](docs/guide/key-idea-and-strengths.md) for the longer version, and [why this mathematics matters in practice](docs/guide/why-learn-this.md).
 
 ## At a glance
 
 | | |
 |---|---|
-| Length | 18 weeks, six three-hour sessions a week (Day 7 free), 324 planned study hours |
+| Length | 17 weeks, six three-hour sessions a week (Day 7 free), 306 planned study hours |
 | Daily routine | Watch, Read, Task, Check, Keep. Every Task has a recomputed answer on its Check line |
 | Written lessons | Study notes with derivations, worked examples and figures drawn from code; graded practice with folded solutions; common mistakes; a self-test; teacher's notes. Weeks 1 to 5 complete |
 | For teachers | A teaching guide per written week: outcomes, prerequisite check, a timed plan for each session, misconceptions, pacing, oral questions and how to mark the checkpoint |
 | Assessment | Day 6 of each week is a closed-notes checkpoint with a repair path that names the day to redo |
-| Load | Weeks 2, 3, 17 and 18 are heavy by design; Week 16 is light |
+| Load | Weeks 2, 3, 16 and 17 are heavy by design; Weeks 14 and 15 are light |
 | Order | Each tool is taught before it is used: complex numbers in Week 1 before complex eigenvalues, difference equations in Week 7 before Kalman filtering, Fourier last |
 | Resources | Well-known university courses, chosen by weekly unit, with a verification label on every resource. Each week also lists lectures hosted outside YouTube (Coursera, DataCamp, NPTEL and others) |
-| Left out | Laplace and Z transforms. Inference techniques (quantization, distillation, sampling, KV cache, expert routing) are examples inside existing weeks, not extra subjects |
+| Left out | Laplace and Z transforms. Inference techniques (quantization, distillation, sampling, expert routing) are examples inside existing weeks, not extra subjects |
 
-## The 18 weeks
+## The 17 weeks
 
 <p align="center">
-  <img src="docs/assets/images/roadmap-line.svg" alt="The 18 weeks drawn as one line in eight blocks, shaded by planned load" width="820">
+  <img src="docs/assets/images/roadmap-line.svg" alt="The 17 weeks drawn as one line in eight blocks, shaded by planned load" width="820">
 </p>
 
 | Week | Subject | Load | Written lessons | Core mathematics |
@@ -59,11 +59,10 @@ Every subject is taught as mathematics that a student can calculate by hand, and
 | 11 | [Optimization](docs/weeks/week-11-optimization/index.md) | Medium | Plan | Convexity, GD, SGD, momentum, Adam, bias-variance and regularization (MAP: Gaussian prior is $\ell_2$, Laplace prior is $\ell_1$), Lagrange and KKT, $\ell_1$ soft-thresholding, step size vs conditioning |
 | 12 | [Stochastic processes and estimation](docs/weeks/week-12-stochastic-processes-and-estimation/index.md) | Medium | Plan | Markov chains, rejection sampling, Bayesian updating, Gaussian estimation (Kalman as the worked case) |
 | 13 | [Decision theory and policy gradients](docs/weeks/week-13-decision-theory-and-policy-gradients/index.md) | Medium | Plan | Expected value, MDP, Bellman equation, policy-gradient identity, baselines, importance sampling |
-| 14 | [Discrete mathematics I](docs/weeks/week-14-discrete-mathematics-i/index.md) | Medium | Plan | Sets, relations and relational algebra, graphs and reachability, counting and choosing $k$ of $n$, complexity counting |
-| 15 | [Discrete mathematics II](docs/weeks/week-15-discrete-mathematics-ii/index.md) | Medium | Plan | Binary arithmetic, integer formats (two's complement), modular arithmetic, Boolean algebra, assignment and the Hungarian algorithm |
-| 16 | [Geometry and rigid transformations](docs/weeks/week-16-geometry-and-rigid-transformations/index.md) | Light | Plan | Rotations in 2-D and 3-D, orthogonal matrices, homogeneous transforms, composition, rotation as complex multiplication ($e^{\pm i\theta}$ eigenvalues) |
-| 17 | [Fourier I](docs/weeks/week-17-fourier-i/index.md) | Heavy | Plan | Function inner products and orthogonality, Fourier series (sine/cosine and complex form), series as projection, convergence and the Gibbs effect, DFT as an orthonormal basis, discrete and continuous convolution, delta, an unrolled recurrence is a convolution |
-| 18 | [Fourier II](docs/weeks/week-18-fourier-ii/index.md) | Heavy | Plan | Fourier transform and its properties (linearity, shift, scaling, differentiation, Parseval), narrow in time means wide in frequency, convolution theorem, sampling and aliasing, DFT bins and frequency resolution, zero-padding, windowing and spectral leakage, FFT by even/odd splitting and its $N\log N$ cost. |
+| 14 | [Binary numbers and Boolean algebra](docs/weeks/week-14-binary-numbers-and-boolean-algebra/index.md) | Light | Plan | Binary and hexadecimal, two's complement and overflow, truth tables and laws of Boolean algebra, logic gates, binary addition |
+| 15 | [Geometry and rigid transformations](docs/weeks/week-15-geometry-and-rigid-transformations/index.md) | Light | Plan | Rotations in 2-D and 3-D, orthogonal matrices, homogeneous transforms, composition, rotation as complex multiplication ($e^{\pm i\theta}$ eigenvalues) |
+| 16 | [Fourier I](docs/weeks/week-16-fourier-i/index.md) | Heavy | Plan | Function inner products and orthogonality, Fourier series (sine/cosine and complex form), series as projection, convergence and the Gibbs effect, DFT as an orthonormal basis, discrete and continuous convolution, delta, an unrolled recurrence is a convolution |
+| 17 | [Fourier II](docs/weeks/week-17-fourier-ii/index.md) | Heavy | Plan | Fourier transform and its properties (linearity, shift, scaling, differentiation, Parseval), narrow in time means wide in frequency, convolution theorem, sampling and aliasing, DFT bins and frequency resolution, zero-padding, windowing and spectral leakage, FFT by even/odd splitting and its $N\log N$ cost. |
 
 **Lessons** means every day has a full written lesson and the week has a teaching guide. **Plan** means the daily plan, resources and checkpoint are complete and the written lessons are in preparation.
 

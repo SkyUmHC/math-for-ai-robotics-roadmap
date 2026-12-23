@@ -283,7 +283,7 @@ Whether a repeated update $x_{k+1}=Ax_k$ settles or blows up is decided by the e
 
 **Spot the misconception.** A student who writes the eigenvalues as the diagonal of the echelon form needs the trace check. A student who says a rotation "has no eigenvalues" has confused real eigenvectors with eigenvalues. A student who tests $\lambda<1$ misses negative and complex cases.
 
-**If time is short.** Drop the diagonalisation matrices (Section 4) and keep the coefficient method of Section 3, which is all the Task needs. Keep the complex-eigenvalue section: Weeks 7 and 16 use it. Do A1, B1 and D1 in class; leave C1 and E1 for Day 7.
+**If time is short.** Drop the diagonalisation matrices (Section 4) and keep the coefficient method of Section 3, which is all the Task needs. Keep the complex-eigenvalue section: Weeks 7 and 15 use it. Do A1, B1 and D1 in class; leave C1 and E1 for Day 7.
 
 </details>
 

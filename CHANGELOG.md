@@ -2,6 +2,14 @@
 
 All notable changes to the roadmap are listed here, newest first.
 
+## 2.6: 23 December 2026
+
+- The course is now 17 weeks (306 planned hours), down from 18. The two discrete mathematics weeks are replaced by one light week, Week 14: Binary Numbers and Boolean Algebra (binary and hexadecimal, two's complement and overflow, truth tables and laws, simplification and logic gates, binary addition from gates, and a checkpoint).
+- No longer taught: relations and relational algebra, graphs, general modular arithmetic, and the assignment problem with the Hungarian algorithm. Sets stay in Week 1 and counting in Week 8. The KV cache and sparse attention examples went with the removed weeks.
+- Geometry and the two Fourier weeks move from Weeks 16 to 18 to Weeks 15 to 17, with their resource IDs. The Fast Fourier Transform day gains a short note on $O(g(N))$ and divide and conquer.
+- The PDF and Word downloads are rebuilt as version 2.6.
+- Two PDF layout faults are fixed: table headers printed with no rows under them, and the first line of two-line headers falling outside the coloured band.
+
 ## 2.5: 23 December 2026
 
 - Written lessons for Week 4 (Single-Variable Calculus and Numerical Error): linear and quadratic approximation, Taylor series, the Taylor remainder, numerical integration, floating point and cancellation, and a closed-notes checkpoint.

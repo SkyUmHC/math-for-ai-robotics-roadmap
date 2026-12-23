@@ -49,7 +49,7 @@ $$A\cup B=\{2,3,4,6,8,9,10\},\quad A\cap B=\{6\},\quad A\setminus B=\{2,4,8,10\}
 
 Here $5+3-1=7$, which matches the seven listed elements.
 
-**Database view.** A table is a set of rows. Selecting the rows that satisfy two conditions is an intersection of two row sets; allowing either condition is a union; excluding a condition is a complement. Week 14 builds on this.
+**Database view.** A table is a set of rows. Selecting the rows that satisfy two conditions is an intersection of two row sets; allowing either condition is a union; excluding a condition is a complement.
 
 ### 3. Proving a set identity: follow an element
 
@@ -127,7 +127,7 @@ To deny "for every", find one failure. To deny "there exists", show that all fai
 
 *Proof.* Let the set be $\{a_1,\dots,a_n\}$. A subset is fixed by deciding, for each $a_k$, "in" or "out", and by Definition 1.19 different sequences of decisions give different subsets, since the subsets then differ in some element. So subsets correspond one-to-one to sequences of $n$ decisions with two options each, and there are $2\cdot2\cdots2=2^n$ such sequences. For $n=0$ the only subset is $\varnothing$, and $2^0=1$. $\square$
 
-The set of all subsets of $A$ is the *power set* of $A$. For $\{a,b,c\}$ the eight subsets are $\varnothing$, $\{a\}$, $\{b\}$, $\{c\}$, $\{a,b\}$, $\{a,c\}$, $\{b,c\}$, $\{a,b,c\}$. A set of $5$ elements has $32$ subsets, and a set of $10$ elements has $1024$. This doubling is why the number of possible subsets of a large vocabulary is beyond any enumeration, a point Week 14 makes precise.
+The set of all subsets of $A$ is the *power set* of $A$. For $\{a,b,c\}$ the eight subsets are $\varnothing$, $\{a\}$, $\{b\}$, $\{c\}$, $\{a,b\}$, $\{a,c\}$, $\{b,c\}$, $\{a,b,c\}$. A set of $5$ elements has $32$ subsets, and a set of $10$ elements has $1024$. This doubling is why the number of possible subsets of a large vocabulary is beyond any enumeration, a point the counting of Week 8 makes precise.
 
 ### 7. Check it by computer
 
@@ -224,7 +224,7 @@ The student negated the quantifier wrongly: the negation of "for every" is "ther
 
 ## Why it matters
 
-Selecting rows of a table that satisfy several conditions is an intersection, a union or a complement of sets of rows (DB), and the same operations describe which tokens survive a filter on a vocabulary (Inf). Statements with "for every" and "there exists" are the language of every definition in later weeks, such as the definition of a derivative in Week 4 and events in Week 8, where an event is a set of outcomes and De Morgan's laws are used to compute the probability of "at least one". Counting subsets, $2^n$, is the first step towards the counting of Week 14.
+Selecting rows of a table that satisfy several conditions is an intersection, a union or a complement of sets of rows (DB), and the same operations describe which tokens survive a filter on a vocabulary (Inf). Statements with "for every" and "there exists" are the language of every definition in later weeks, such as the definition of a derivative in Week 4 and events in Week 8, where an event is a set of outcomes and De Morgan's laws are used to compute the probability of "at least one". Counting subsets, $2^n$, is the first step towards the counting of Week 8.
 
 ## Self-test
 

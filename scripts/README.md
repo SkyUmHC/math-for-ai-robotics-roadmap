@@ -23,8 +23,8 @@
 
 ```bash
 make pdf docx
-cp build/Mathematics_for_AI_and_Robotics_Roadmap_v2.pdf  downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.2.pdf
-cp build/Mathematics_for_AI_and_Robotics_Roadmap_v2.docx downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.2.docx
+cp build/Mathematics_for_AI_and_Robotics_Roadmap_v2.pdf  downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.6.pdf
+cp build/Mathematics_for_AI_and_Robotics_Roadmap_v2.docx downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.6.docx
 ```
 
 The version label on the cover and in the footer is set in `export/build_pdf.py`, `export/build_docx.py`, `export/post_docx.py` and `export/pdf_header.tex`. Change all four when you release a new version.

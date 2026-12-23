@@ -19,7 +19,7 @@ Turn derivatives and curvature into update rules, and show why step size, condit
 - **Training.** The quadratic in Day 1 is the smallest model of a loss surface; the rate $(\kappa-1)/(\kappa+1)$ explains why badly scaled problems train slowly.
 - **Adam.** Day 3 shows that the first Adam step has size about the learning rate whatever the gradient scale.
 - **Pruning toward zeros.** Soft-thresholding (Day 4) sets small values exactly to zero, while $\ell_2$ shrinks without zeroing. This is the mathematical fact behind sparsity penalties.
-- **Constrained problems.** A multiplier (Day 5) is the price of a constraint. Week 15 reuses this idea for the assignment problem.
+- **Constrained problems.** A multiplier (Day 5) is the price of a constraint.
 
 ## Resources
 
