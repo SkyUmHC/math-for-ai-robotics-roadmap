@@ -2,6 +2,13 @@
 
 All notable changes to the roadmap are listed here, newest first.
 
+## 2.5: 23 December 2026
+
+- Written lessons for Week 4 (Single-Variable Calculus and Numerical Error): linear and quadratic approximation, Taylor series, the Taylor remainder, numerical integration, floating point and cancellation, and a closed-notes checkpoint.
+- Written lessons for Week 5 (Multivariable Calculus): partial derivatives and the tangent plane, the chain rule, gradient and Jacobian, the Hessian and least squares, double integrals, change of variables and the Gaussian integral, and a closed-notes checkpoint.
+- Both weeks follow the formal layout of Weeks 1 to 3, with 37 numbered definitions and results each, a teaching guide, a reference sheet and a computational lab. 21 new figures are drawn by code.
+- `scripts/verify/w04.py` (493 checks) and `w05.py` (554 checks) recompute the numbers. Verification now covers 2,644 checks for Weeks 1 to 5.
+
 ## 2.4: 18 December 2026
 
 - Weeks 1 to 3 made more formal: 131 numbered definitions, theorems, propositions, lemmas and corollaries (48 in Week 1, 45 in Week 2, 38 in Week 3) with exact hypotheses, each result followed by its proof or marked as stated without proof.

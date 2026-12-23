@@ -135,6 +135,9 @@ nav:
       - "Day 4. Numerical Integration": weeks/week-04-single-variable-calculus-and-numerical-error/day-4-numerical-integration.md
       - "Day 5. Floating Point, Rounding, and Cancellation": weeks/week-04-single-variable-calculus-and-numerical-error/day-5-floating-point-rounding-and-cancellation.md
       - "Day 6. Calculus and Numerical Error Checkpoint": weeks/week-04-single-variable-calculus-and-numerical-error/day-6-calculus-and-numerical-error-checkpoint.md
+      - "Reference sheet": weeks/week-04-single-variable-calculus-and-numerical-error/reference.md
+      - "Computational lab": weeks/week-04-single-variable-calculus-and-numerical-error/lab.md
+      - "Teaching guide": weeks/week-04-single-variable-calculus-and-numerical-error/teaching-guide.md
     - "Week 5. Multivariable Calculus":
       - weeks/week-05-multivariable-calculus/index.md
       - "Day 1. Partial Derivatives and the Tangent-Plane Approximation": weeks/week-05-multivariable-calculus/day-1-partial-derivatives-and-the-tangent-plane-approximation.md
@@ -143,6 +146,9 @@ nav:
       - "Day 4. Double Integrals and Polar Coordinates": weeks/week-05-multivariable-calculus/day-4-double-integrals-and-polar-coordinates.md
       - "Day 5. Change of Variables and the Gaussian Integral": weeks/week-05-multivariable-calculus/day-5-change-of-variables-and-the-gaussian-integral.md
       - "Day 6. Multivariable Calculus Checkpoint": weeks/week-05-multivariable-calculus/day-6-multivariable-calculus-checkpoint.md
+      - "Reference sheet": weeks/week-05-multivariable-calculus/reference.md
+      - "Computational lab": weeks/week-05-multivariable-calculus/lab.md
+      - "Teaching guide": weeks/week-05-multivariable-calculus/teaching-guide.md
     - "Week 6. Matrix Calculus and Computation":
       - weeks/week-06-matrix-calculus-and-computation/index.md
       - "Day 1. Vector Derivatives and the Jacobian": weeks/week-06-matrix-calculus-and-computation/day-1-vector-derivatives-and-the-jacobian.md

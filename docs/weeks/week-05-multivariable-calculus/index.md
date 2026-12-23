@@ -2,6 +2,23 @@
 
 18 hours in six sessions. Load: medium. Builds on: Week 4 (linear and quadratic approximation), Week 3 (matrices, least squares, symmetric matrices).
 
+<!-- site:start -->
+**Lessons this week**
+
+| Day | Lesson | Kind |
+|:---:|---|---|
+| 1 | [Partial Derivatives and the Tangent-Plane Approximation](day-1-partial-derivatives-and-the-tangent-plane-approximation.md) | Lesson |
+| 2 | [The Chain Rule, the Gradient, and the Jacobian](day-2-the-chain-rule-the-gradient-and-the-jacobian.md) | Lesson |
+| 3 | [The Hessian, Second-Order Taylor, and Least Squares](day-3-the-hessian-second-order-taylor-and-least-squares.md) | Lesson |
+| 4 | [Double Integrals and Polar Coordinates](day-4-double-integrals-and-polar-coordinates.md) | Lesson |
+| 5 | [Change of Variables and the Gaussian Integral](day-5-change-of-variables-and-the-gaussian-integral.md) | Lesson |
+| 6 | [Multivariable Calculus Checkpoint](day-6-multivariable-calculus-checkpoint.md) | Closed-notes checkpoint |
+
+Also this week: the [reference sheet](reference.md) (notation, definitions, results and formulas on one page) and the [computational lab](lab.md) (numerical experiments with checked output).
+
+For the teacher: [Week 5 teaching guide](teaching-guide.md), with the session plans, misconceptions, pacing and how to mark the checkpoint.
+<!-- site:end -->
+
 ## Why this week matters
 
 **Why learn it.** Training a model means moving downhill on a function of millions of variables, and a robot arm's motion is governed by how its joints affect its hand. Both are derivatives of functions of many variables.

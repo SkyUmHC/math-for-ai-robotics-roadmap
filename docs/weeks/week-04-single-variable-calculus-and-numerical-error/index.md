@@ -2,6 +2,23 @@
 
 18 hours in six sessions. Load: medium. Builds on: Week 1 (exponentials, logarithms, trigonometry, series) and Week 3 (least-squares fits as a model for approximation).
 
+<!-- site:start -->
+**Lessons this week**
+
+| Day | Lesson | Kind |
+|:---:|---|---|
+| 1 | [Derivative as Linear and Quadratic Approximation](day-1-derivative-as-linear-and-quadratic-approximation.md) | Lesson |
+| 2 | [Taylor Series for $e^x$, $\sin x$, $\cos x$](day-2-taylor-series-for-e-x-sin-x-cos-x.md) | Lesson |
+| 3 | [Taylor Remainder and Error Bounds](day-3-taylor-remainder-and-error-bounds.md) | Lesson |
+| 4 | [Numerical Integration](day-4-numerical-integration.md) | Lesson |
+| 5 | [Floating Point, Rounding, and Cancellation](day-5-floating-point-rounding-and-cancellation.md) | Lesson |
+| 6 | [Calculus and Numerical Error Checkpoint](day-6-calculus-and-numerical-error-checkpoint.md) | Closed-notes checkpoint |
+
+Also this week: the [reference sheet](reference.md) (notation, definitions, results and formulas on one page) and the [computational lab](lab.md) (numerical experiments with checked output).
+
+For the teacher: [Week 4 teaching guide](teaching-guide.md), with the session plans, misconceptions, pacing and how to mark the checkpoint.
+<!-- site:end -->
+
 ## Why this week matters
 
 **Why learn it.** A computer never computes a function exactly. It approximates and rounds. This week gives the tools to say how large the error is and where it comes from.

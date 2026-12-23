@@ -281,7 +281,7 @@
     }
    ],
    "shift": 2,
-   "lessons": false
+   "lessons": true
   },
   {
    "n": 5,
@@ -339,7 +339,7 @@
     }
    ],
    "shift": 2,
-   "lessons": false
+   "lessons": true
   },
   {
    "n": 6,
