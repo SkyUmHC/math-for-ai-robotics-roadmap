@@ -943,12 +943,12 @@ c.close('D6 (b) single-sample updates', d6_th - 0.1 * d6_gs, [[0.8, 1], [1, 0.6]
 c.close('D6 (b) average of the single updates', (d6_th - 0.1 * d6_gs).mean(0), [0.9, 0.8])
 c.close('D6 (b) variance', np.sum((d6_gs - d6_gs.mean(0))**2, 1).mean(), 5)
 d6_p, d6_q, d6_l, d6_cc = sp.symbols('d6_p d6_q d6_l d6_cc', real=True)
-d6_sol = sp.solve([2 * d6_p - d6_l, 2 * d6_q - d6_l, d6_p + d6_q - d6_cc], [d6_p, d6_q, d6_l], dict=True)[0]
-c.exact('D6 (c) solution', sp.Matrix([d6_sol[d6_p], d6_sol[d6_q], d6_sol[d6_l]]).subs(d6_cc, 1), sp.Matrix([R(1, 2), R(1, 2), 1]))
-d6_min = d6_sol[d6_p]**2 + d6_sol[d6_q]**2
-c.exact('D6 (c) minimum as a function of c', d6_min, d6_cc**2 / 2)
-c.exact('D6 (c) value and price at 1', sp.Matrix([d6_min.subs(d6_cc, 1), sp.diff(d6_min, d6_cc).subs(d6_cc, 1)]), sp.Matrix([R(1, 2), 1]))
-c.exact('D6 (c) substitution', sp.diff(d6_p**2 + (1 - d6_p)**2, d6_p), 4 * d6_p - 2)
+d6_sol = sp.solve([6 * d6_p - d6_l, 2 * d6_q - d6_l, d6_p + d6_q - d6_cc], [d6_p, d6_q, d6_l], dict=True)[0]
+c.exact('D6 (c) solution', sp.Matrix([d6_sol[d6_p], d6_sol[d6_q], d6_sol[d6_l]]).subs(d6_cc, 8), sp.Matrix([2, 6, 12]))
+d6_min = 3 * d6_sol[d6_p]**2 + d6_sol[d6_q]**2
+c.exact('D6 (c) minimum as a function of c', d6_min, 3 * d6_cc**2 / 4)
+c.exact('D6 (c) value and price at 8', sp.Matrix([d6_min.subs(d6_cc, 8), sp.diff(d6_min, d6_cc).subs(d6_cc, 8)]), sp.Matrix([48, 12]))
+c.exact('D6 (c) substitution', sp.diff(3 * d6_p**2 + (8 - d6_p)**2, d6_p), 8 * d6_p - 16)
 c.close('D6 (d) values', d4_soft(np.array([2.5, -0.4]), 1.0), [1.5, 0])
 c.close('D6 (d) one-sided slopes at 0', [0.4 + 1, 0.4 - 1], [1.4, -0.6])
 c.close('D6 (d) l2 comparison', np.array([2.5, -0.4]) / 2, [1.25, -0.2])

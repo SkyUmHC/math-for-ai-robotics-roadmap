@@ -7,6 +7,7 @@ All notable changes to the roadmap are listed here, newest first.
 - Written lessons for Week 11 (Optimization): convexity, gradient descent and step size; momentum; minibatch gradients and Adam; bias and variance, ridge, soft-thresholding and MAP; Lagrange multipliers, KKT conditions and projected gradient; and a closed-notes checkpoint. 46 numbered definitions and results and 10 figures, with a teaching guide, a reference sheet and a computational lab. `scripts/verify/w11.py` (2,200 checks) recomputes the numbers. Verification now covers 5,879 checks for Weeks 1 to 7 and 11.
 - Weeks 8 to 10 do not have written lessons yet, so the Week 11 lessons define the probability and statistics they use.
 - Corrected in Week 11, Day 1: the plan's Check (c) said about 345 steps. 346 steps are needed.
+- Week 11 checkpoint: question (c) repeated the Day 5 task, so it is replaced by a new multiplier problem.
 - The PDF and Word downloads are rebuilt as version 2.8.
 
 ## 2.7: 23 December 2026

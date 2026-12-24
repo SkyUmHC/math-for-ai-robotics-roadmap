@@ -35,9 +35,9 @@ Copy this onto a card.
 <!-- plan:start -->
 Closed notes. No new video. Repair path: if (a) fails, redo Day 1; (b), redo Day 3; (c), redo Day 5; (d), redo Day 4; then retry a different problem of the same type.
 
-**Task.** (a) For $L=\frac12\|Ax-b\|^2$ with $A=\mathrm{diag}(1,2)$, $b=(1,0)^\top$, and $x=(0,1)^\top$, take one step of size $\frac14$. (b) Average the sample gradients $(2,0)^\top$ and $(0,4)^\top$ and update $\theta=(1,1)^\top$ with step $0.1$. (c) Minimise $x^2+y^2$ subject to $x+y=1$ using a multiplier. (d) Apply soft-thresholding with $\lambda=1$ to $2.5$ and to $-0.4$.
+**Task.** (a) For $L=\frac12\|Ax-b\|^2$ with $A=\mathrm{diag}(1,2)$, $b=(1,0)^\top$, and $x=(0,1)^\top$, take one step of size $\frac14$. (b) Average the sample gradients $(2,0)^\top$ and $(0,4)^\top$ and update $\theta=(1,1)^\top$ with step $0.1$. (c) Minimise $3x^2+y^2$ subject to $x+y=8$ using a multiplier. (d) Apply soft-thresholding with $\lambda=1$ to $2.5$ and to $-0.4$.
 
-**Check.** (a) Gradient $A^\top(Ax-b)=(-1,4)^\top$, new $x=(\frac14,0)^\top$. (b) Mean gradient $(1,2)^\top$, new $\theta=(0.9,0.8)^\top$. (c) $x=y=\frac12$. (d) $1.5$ and $0$.
+**Check.** (a) Gradient $A^\top(Ax-b)=(-1,4)^\top$, new $x=(\frac14,0)^\top$. (b) Mean gradient $(1,2)^\top$, new $\theta=(0.9,0.8)^\top$. (c) $x=2$, $y=6$, with multiplier $12$. (d) $1.5$ and $0$.
 
 **Keep:** Corrected answers, with the failed step named.
 
@@ -88,13 +88,13 @@ and the update is $\theta_1=(1,1)^\top-0.1\,(1,2)^\top=(0.9,0.8)^\top$.
 <details markdown="1">
 <summary>Worked solution (c)</summary>
 
-Put $h(x,y)=x+y-1$. Its gradient $(1,1)^\top$ is never zero, so Theorem 11.37 applies:
+Put $h(x,y)=x+y-8$. Its gradient $(1,1)^\top$ is never zero, so Theorem 11.37 applies:
 
-$$2x=\lambda,\qquad2y=\lambda,\qquad x+y=1.$$
+$$6x=\lambda,\qquad2y=\lambda,\qquad x+y=8.$$
 
-The first two give $x=y=\lambda/2$, and the constraint gives $\lambda=1$. So $x=y=\tfrac12$, with value $\tfrac12$.
+The first two give $x=\lambda/6$ and $y=\lambda/2$, and the constraint gives $\tfrac23\lambda=8$, so $\lambda=12$. So $x=2$ and $y=6$, with value $48$.
 
-*Check by substitution.* With $y=1-x$ the function is $x^2+(1-x)^2$, whose derivative $4x-2$ vanishes at $x=\tfrac12$. The point is a global minimum, because $f$ is convex and the constraint is affine (Theorem 11.43, with $\nu=-\lambda$). For $x+y=c$ the minimum is $c^2/2$, whose derivative at $c=1$ is $1=\lambda$.
+*Check by substitution.* With $y=8-x$ the function is $3x^2+(8-x)^2$, whose derivative $8x-16$ vanishes at $x=2$. The point is a global minimum, because $f$ is convex and the constraint is affine (Theorem 11.43, with $\nu=-\lambda$). For $x+y=c$ the minimum is $3c^2/4$, whose derivative at $c=8$ is $12=\lambda$.
 
 </details>
 
@@ -251,7 +251,7 @@ Write a few sentences for each.
 
 **Marking.** Mark against the scheme and record which parts are secure for each student. To pass, a student needs at least $15$ of the $20$ marks and no part below half. Read the working: in (a) a missing transpose does no harm here, because $A$ is diagonal, so ask for the formula.
 
-**Common failures.** In (a), using $Ax-b$ as the gradient, which leaves out $A^\top$, or adding the gradient instead of subtracting it. In (b), adding the two sample gradients without halving. In (c), stopping at $x=y$ and never using the constraint, or giving no multiplier. In (d), writing $S_1(-0.4)=0.6$ or $-1.4$: the value has been shifted without stopping at zero.
+**Common failures.** In (a), using $Ax-b$ as the gradient, which leaves out $A^\top$, or adding the gradient instead of subtracting it. In (b), adding the two sample gradients without halving. In (c), stopping at $y=3x$ and never using the constraint, or giving no multiplier. In (d), writing $S_1(-0.4)=0.6$ or $-1.4$: the value has been shifted without stopping at zero.
 
 **Bridge and review.** The bridge problem joins the week to Weeks 3, 5 and 7: one small fit seen as normal equations, as a recurrence, as Euler's method and as a MAP estimate. If more than a third of the class cannot do steps 3 and 4, go back over Day 1, Sections 4 and 5. Step 5 is worth doing aloud.
 
