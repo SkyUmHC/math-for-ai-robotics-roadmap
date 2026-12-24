@@ -16,7 +16,7 @@ cover=r'''```{=latex}
 {\raggedright\sffamily\fontsize{15}{20}\selectfont\color{greyt} A 16-week mathematics roadmap\\ with weekly learning plans\par}
 \vspace{1.6cm}
 {\sffamily\color{greyt} Curriculum working draft\par}
-{\sffamily\bfseries\large\color{navy} Version 2.7 \textperiodcentered{} 23 December 2026\par}
+{\sffamily\bfseries\large\color{navy} Version 2.8 \textperiodcentered{} 24 December 2026\par}
 \vspace{1.2cm}
 ```
 

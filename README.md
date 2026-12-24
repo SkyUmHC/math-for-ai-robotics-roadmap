@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-2.7-1F3A5F">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.8-1F3A5F">
   <img alt="Weeks" src="https://img.shields.io/badge/weeks-16-2A7F8E">
   <img alt="Planned study" src="https://img.shields.io/badge/planned%20study-288%20h-2A7F8E">
-  <img alt="Written lessons" src="https://img.shields.io/badge/written%20lessons-weeks%201--7-D9822B">
+  <img alt="Written lessons" src="https://img.shields.io/badge/written%20lessons-weeks%201--7%20%2B%2011-D9822B">
   <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-5B6670">
 </p>
 
@@ -14,9 +14,9 @@
 
 A 16-week course in the mathematics that students of AI and robotics need to read modern systems and the technologies that follow them. The mathematics comes first. Applications (model training and inference, robotics and signal processing, controllers, simulation, hardware, databases) appear only as short examples that show why a topic matters. Engineering depth belongs to later technical roadmaps.
 
-The course has two layers. **The roadmap** (complete for all 16 weeks) gives every day a plan: what to watch and read, a task, a checked answer and what to keep. **The written lessons** (complete for Weeks 1 to 7, the other weeks in preparation) turn each day into a full lesson page with study notes, worked examples, figures, practice with solutions, common mistakes, a self-test and teacher's notes, plus a teaching guide for every week. Every number in a written lesson is recomputed by a script in this repository.
+The course has two layers. **The roadmap** (complete for all 16 weeks) gives every day a plan: what to watch and read, a task, a checked answer and what to keep. **The written lessons** (complete for Weeks 1 to 7 and Week 11, the other weeks in preparation) turn each day into a full lesson page with study notes, worked examples, figures, practice with solutions, common mistakes, a self-test and teacher's notes, plus a teaching guide for every week. Every number in a written lesson is recomputed by a script in this repository.
 
-**Download the roadmap:** [PDF](downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.7.pdf) · [Word](downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.7.docx) (the 16-week plan in one file; the written lessons are on the website and in `docs/weeks/`).
+**Download the roadmap:** [PDF](downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.8.pdf) · [Word](downloads/Mathematics-for-AI-and-Robotics-Roadmap-v2.8.docx) (the 16-week plan in one file; the written lessons are on the website and in `docs/weeks/`).
 
 ---
 
@@ -30,7 +30,7 @@ Every subject is taught as mathematics that a student can calculate by hand, and
 |---|---|
 | Length | 16 weeks, six three-hour sessions a week (Day 7 free), 288 planned study hours |
 | Daily routine | Watch, Read, Task, Check, Keep. Every Task has a recomputed answer on its Check line |
-| Written lessons | Study notes with derivations, worked examples and figures drawn from code; graded practice with folded solutions; common mistakes; a self-test; teacher's notes. Weeks 1 to 7 complete |
+| Written lessons | Study notes with derivations, worked examples and figures drawn from code; graded practice with folded solutions; common mistakes; a self-test; teacher's notes. Weeks 1 to 7 and Week 11 complete |
 | For teachers | A teaching guide per written week: outcomes, prerequisite check, a timed plan for each session, misconceptions, pacing, oral questions and how to mark the checkpoint |
 | Assessment | Day 6 of each week is a closed-notes checkpoint with a repair path that names the day to redo |
 | Load | Weeks 2, 3, 15 and 16 are heavy by design; Weeks 13 and 14 are light |
@@ -56,7 +56,7 @@ Every subject is taught as mathematics that a student can calculate by hand, and
 | 8 | [Probability I](docs/weeks/week-08-probability-i/index.md) | Medium | Plan | Counting, conditioning, Bayes, random variables, expectation, distributions, sampling from a categorical, top-$k$ and top-$p$ as conditioning on an event, dropped probability mass |
 | 9 | [Probability II](docs/weeks/week-09-probability-ii/index.md) | Medium | Plan | Random vectors, covariance, multivariate Gaussian, LLN and CLT, Monte Carlo, variance of a dot product, quantization noise ($\Delta^2/12$) |
 | 10 | [Statistics and information](docs/weeks/week-10-statistics-and-information/index.md) | Medium | Plan | MLE and MAP, entropy, cross-entropy, KL, temperature softmax |
-| 11 | [Optimization](docs/weeks/week-11-optimization/index.md) | Medium | Plan | Convexity, GD, SGD, momentum, Adam, bias-variance and regularization (MAP: Gaussian prior is $\ell_2$, Laplace prior is $\ell_1$), Lagrange and KKT, $\ell_1$ soft-thresholding, step size vs conditioning |
+| 11 | [Optimization](docs/weeks/week-11-optimization/index.md) | Medium | Lessons | Convexity, GD, SGD, momentum, Adam, bias-variance and regularization (MAP: Gaussian prior is $\ell_2$, Laplace prior is $\ell_1$), Lagrange and KKT, $\ell_1$ soft-thresholding, step size vs conditioning |
 | 12 | [Stochastic processes and estimation](docs/weeks/week-12-stochastic-processes-and-estimation/index.md) | Medium | Plan | Markov chains, rejection sampling, Bayesian updating, Gaussian estimation (Kalman as the worked case) |
 | 13 | [Binary numbers and Boolean algebra](docs/weeks/week-13-binary-numbers-and-boolean-algebra/index.md) | Light | Plan | Binary and hexadecimal, two's complement and overflow, truth tables and laws of Boolean algebra, logic gates, binary addition |
 | 14 | [Geometry and rigid transformations](docs/weeks/week-14-geometry-and-rigid-transformations/index.md) | Light | Plan | Rotations in 2-D and 3-D, orthogonal matrices, homogeneous transforms, composition, rotation as complex multiplication ($e^{\pm i\theta}$ eigenvalues) |

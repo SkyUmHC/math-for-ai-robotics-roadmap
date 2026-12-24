@@ -2,6 +2,23 @@
 
 18 hours in six sessions. Load: medium. Builds on: Week 3 (eigenvalues), Week 5 (gradient and Hessian), Week 7 (difference equations), Week 10 (MAP).
 
+<!-- site:start -->
+**Lessons this week**
+
+| Day | Lesson | Kind |
+|:---:|---|---|
+| 1 | [Convexity, Gradient Descent, and Step Size](day-1-convexity-gradient-descent-and-step-size.md) | Lesson |
+| 2 | [Momentum](day-2-momentum.md) | Lesson |
+| 3 | [Minibatch Gradients and the Adam Step](day-3-minibatch-gradients-and-the-adam-step.md) | Lesson |
+| 4 | [Bias-Variance, Regularization, and Soft-Thresholding](day-4-bias-variance-regularization-and-soft-thresholding.md) | Lesson |
+| 5 | [Lagrange Multipliers and KKT Conditions](day-5-lagrange-multipliers-and-kkt-conditions.md) | Lesson |
+| 6 | [Optimization Checkpoint](day-6-optimization-checkpoint.md) | Closed-notes checkpoint |
+
+Also this week: the [reference sheet](reference.md) (notation, definitions, results and formulas on one page) and the [computational lab](lab.md) (numerical experiments with checked output).
+
+For the teacher: [Week 11 teaching guide](teaching-guide.md), with the session plans, misconceptions, pacing and how to mark the checkpoint.
+<!-- site:end -->
+
 ## Why this week matters
 
 **Why learn it.** Training is optimization. Step size, curvature, and regularization decide whether a model learns, learns slowly, or does not learn at all.

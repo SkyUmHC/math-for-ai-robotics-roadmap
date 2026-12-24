@@ -204,6 +204,9 @@ nav:
       - "Day 4. Bias-Variance, Regularization, and Soft-Thresholding": weeks/week-11-optimization/day-4-bias-variance-regularization-and-soft-thresholding.md
       - "Day 5. Lagrange Multipliers and KKT Conditions": weeks/week-11-optimization/day-5-lagrange-multipliers-and-kkt-conditions.md
       - "Day 6. Optimization Checkpoint": weeks/week-11-optimization/day-6-optimization-checkpoint.md
+      - "Reference sheet": weeks/week-11-optimization/reference.md
+      - "Computational lab": weeks/week-11-optimization/lab.md
+      - "Teaching guide": weeks/week-11-optimization/teaching-guide.md
     - "Week 12. Stochastic Processes and Estimation":
       - weeks/week-12-stochastic-processes-and-estimation/index.md
       - "Day 1. Markov Chains and Transition Matrices": weeks/week-12-stochastic-processes-and-estimation/day-1-markov-chains-and-transition-matrices.md
